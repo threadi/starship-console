@@ -1,0 +1,17 @@
+/*
+Theme Name: Starship Console
+Theme URI: https://github.com/threadi/starship-console
+Author: Thomas Zwirner
+Author URI: https://www.thomaszwirner.de
+Description: Block theme in the style of the LCARS interfaces from Star Trek: The Next Generation. Every page appears on the front end as a console screen with elbows, bars and pill-shaped navigation. The frame is built from core blocks and can be edited in the Site Editor. Unofficial fan design, not affiliated with Paramount or CBS.
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.2
+Version: @@VersionNumber@@
+License: GPL-3.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Update URI: https://github.com/threadi/starship-console
+Text Domain: starship-console
+Domain Path: /languages
+Tags: block-patterns, block-styles, custom-colors, custom-menu, editor-style, full-site-editing, style-variations, wide-blocks, translation-ready
+*/

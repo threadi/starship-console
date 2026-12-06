@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "LCARS Block",
+	"slug": "lcars-block",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"border": {
+			"radius": "0"
+		},
+		"dimensions": {
+			"minHeight": "3.25rem"
+		},
+		"spacing": {
+			"padding": {
+				"top": "1.5rem",
+				"right": "0.75rem",
+				"bottom": "0.35rem",
+				"left": "3rem"
+			}
+		},
+		"typography": {
+			"textAlign": "right",
+			"fontSize": "var:preset|font-size|small"
+		}
+	}
+}

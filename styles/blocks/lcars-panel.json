@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "LCARS Panel",
+	"slug": "lcars-panel",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|accent-6",
+			"text": "var:preset|color|base"
+		},
+		"border": {
+			"radius": {
+				"topLeft": "var(--wp--custom--lcars--radius-inner)",
+				"bottomLeft": "var(--wp--custom--lcars--radius-inner)"
+			}
+		},
+		"spacing": {
+			"padding": {
+				"top": "1rem",
+				"right": "1.5rem",
+				"bottom": "1rem",
+				"left": "2rem"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var:preset|color|base"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var:preset|color|base"
+				},
+				":hover": {
+					"color": {
+						"text": "var:preset|color|base"
+					}
+				}
+			}
+		}
+	}
+}

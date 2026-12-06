@@ -1,0 +1,1729 @@
+# Copyright (C) 2026 Thomas Zwirner
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Starship Console\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 18:42+0000\n"
+"PO-Revision-Date: 2026-12-06 18:42+0000\n"
+"Last-Translator: Thomas Zwirner\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: starship-console\n"
+
+#: app/Theme/Assets.php:148
+msgid "Back"
+msgstr "Zurück"
+
+#: app/Theme/Assets.php:149
+msgid "Menu"
+msgstr "Menü"
+
+#: app/Theme/Assets.php:150 patterns/sound-toggle.php:14
+msgid "Sound: on"
+msgstr "Ton: an"
+
+#: app/Theme/Assets.php:151
+msgid "Sound: off"
+msgstr "Ton: aus"
+
+#. translators: %s: a stardate, e.g. 47634.4
+#: app/Theme/Assets.php:153 app/Theme/Extras.php:201 app/Theme/Extras.php:228
+#: app/Theme/Extras.php:319
+#, php-format
+msgid "Stardate %s"
+msgstr "Sternzeit %s"
+
+#: app/Theme/Assets.php:154 patterns/red-alert-button.php:15
+msgid "Red alert"
+msgstr "Roter Alarm"
+
+#: app/Theme/Assets.php:155
+msgid "Cancel alert"
+msgstr "Alarm aufheben"
+
+#: app/Theme/Assets.php:156
+msgid "Red alert! All hands to battle stations."
+msgstr "Roter Alarm! Alle Mann auf Gefechtsstation."
+
+#: app/Theme/Assets.php:157
+msgid "Alert cancelled."
+msgstr "Alarm aufgehoben."
+
+#: app/Theme/Assets.php:158 patterns/404-content.php:23
+#: patterns/search-form.php:11
+msgid "Search the database …"
+msgstr "Datenbank durchsuchen …"
+
+#: app/Theme/Assets.php:159
+msgid "Computer, search for …"
+msgstr "Computer, suche nach …"
+
+#: app/Theme/Assets.php:160
+msgid "Working …"
+msgstr "Arbeite …"
+
+#: app/Theme/Assets.php:161 patterns/read-aloud.php:15
+msgid "Computer, read the log"
+msgstr "Computer, Logbuch vorlesen"
+
+#: app/Theme/Assets.php:162
+msgid "Computer, stop"
+msgstr "Computer, Stopp"
+
+#. translators: %d: seconds until the self-destruct
+#: app/Theme/Assets.php:164
+#, php-format
+msgid "Self-destruct in %d seconds"
+msgstr "Selbstzerstörung in %d Sekunden"
+
+#: app/Theme/Assets.php:165
+msgid "Self-destruct sequence aborted."
+msgstr "Selbstzerstörungssequenz abgebrochen."
+
+#: app/Theme/Assets.php:166
+msgid "Warp 9 – engage!"
+msgstr "Warp 9 – Energie!"
+
+#: app/Theme/Assets.php:168 patterns/frame-top-readouts.php:21
+msgid "Deflector array calibrated"
+msgstr "Deflektorschüssel kalibriert"
+
+#: app/Theme/Assets.php:169
+msgid "Inertial dampers nominal"
+msgstr "Trägheitsdämpfer im Normbereich"
+
+#: app/Theme/Assets.php:170
+msgid "Long-range sensors: no anomalies"
+msgstr "Langstreckensensoren: keine Anomalien"
+
+#: app/Theme/Assets.php:171
+msgid "Subspace relay online"
+msgstr "Subraumrelais online"
+
+#: app/Theme/Assets.php:172
+#, php-format
+msgid "Structural integrity at 100 %"
+msgstr "Strukturelle Integrität bei 100 %"
+
+#: app/Theme/Assets.php:173
+msgid "Replicator queue empty"
+msgstr "Replikator-Warteschlange leer"
+
+#: app/Theme/Assets.php:174
+msgid "Plasma conduits stable"
+msgstr "Plasmaleitungen stabil"
+
+#: app/Theme/Assets.php:175
+msgid "Library computer synchronized"
+msgstr "Bibliothekscomputer synchronisiert"
+
+#: app/Theme/Assets.php:176
+msgid "Holodeck program saved"
+msgstr "Holodeck-Programm gespeichert"
+
+#: app/Theme/Assets.php:177
+msgid "Shuttle bay doors sealed"
+msgstr "Shuttlehangar-Tore verriegelt"
+
+#: app/Theme/Demo.php:173 patterns/button-grid.php:15
+msgid "Bridge"
+msgstr "Brücke"
+
+#: app/Theme/Demo.php:175
+msgid ""
+"Welcome aboard. This front page is part of the Starship Console demo content"
+" and shows how panels, buttons and labels work together in the LCARS style."
+msgstr ""
+"Willkommen an Bord. Diese Startseite ist Teil der Demo-Daten von Starship "
+"Console und zeigt, wie Paneele, Schaltflächen und Beschriftungen im LCARS-"
+"Stil zusammenwirken."
+
+#: app/Theme/Demo.php:177
+msgid "Departments"
+msgstr "Abteilungen"
+
+#: app/Theme/Demo.php:182 patterns/button-grid.php:18
+msgid "Engineering"
+msgstr "Maschinenraum"
+
+#: app/Theme/Demo.php:184
+msgid ""
+"This page has sub-pages. In the navigation, the row of buttons rearranges "
+"itself when you click “Engineering”."
+msgstr ""
+"Diese Seite hat Unterseiten. In der Navigation ordnet sich die Knopfreihe "
+"bei einem Klick auf „Maschinenraum“ neu an."
+
+#: app/Theme/Demo.php:188 patterns/status-panel-live.php:22
+#: patterns/status-panel.php:22
+msgid "Warp core"
+msgstr "Warpkern"
+
+#: app/Theme/Demo.php:190
+msgid "Matter/antimatter reaction chamber. All values in the green range."
+msgstr "Materie-Antimaterie-Reaktionskammer. Alle Werte im grünen Bereich."
+
+#: app/Theme/Demo.php:193
+msgid "Transporter"
+msgstr "Transporter"
+
+#: app/Theme/Demo.php:195
+msgid "Transporter room 3 is ready for use. Pattern buffer checked."
+msgstr "Transporterraum 3 ist einsatzbereit. Musterpuffer geprüft."
+
+#: app/Theme/Demo.php:198
+msgid "Jefferies tubes"
+msgstr "Jefferies-Röhren"
+
+#: app/Theme/Demo.php:200
+msgid "Maintenance access to the ship’s systems."
+msgstr "Wartungszugänge zu den Systemen des Schiffs."
+
+#: app/Theme/Demo.php:203 patterns/button-grid.php:21
+msgid "Sickbay"
+msgstr "Krankenstation"
+
+#: app/Theme/Demo.php:205
+msgid "Status"
+msgstr "Status"
+
+#: app/Theme/Demo.php:206
+msgid "Biobeds available: 4 of 6. Next routine examination: deck 7."
+msgstr "Biobetten frei: 4 von 6. Nächste Routineuntersuchung: Deck 7."
+
+#: app/Theme/Demo.php:209 app/Theme/Demo.php:311 patterns/button-grid.php:30
+msgid "Log"
+msgstr "Logbuch"
+
+#: app/Theme/Demo.php:217
+msgid "Log, stardate 47634.4"
+msgstr "Logbuch, Sternzeit 47634,4"
+
+#: app/Theme/Demo.php:218
+msgid "We have reached orbit. The away mission is scheduled for 0900 hours."
+msgstr ""
+"Wir haben den Orbit erreicht. Die Außenmission ist für 0900 angesetzt."
+
+#: app/Theme/Demo.php:219
+msgid "Mission objectives"
+msgstr "Missionsziele"
+
+#: app/Theme/Demo.php:220
+msgid "Establish contact with the government"
+msgstr "Kontakt mit der Regierung herstellen"
+
+#: app/Theme/Demo.php:220
+msgid "Deliver medical supplies"
+msgstr "Medizinische Hilfsgüter übergeben"
+
+#: app/Theme/Demo.php:221
+msgid "The impossible is only impossible until someone does it."
+msgstr "Das Unmögliche ist nur so lange unmöglich, bis jemand es tut."
+
+#: app/Theme/Demo.php:224
+msgid "Status report deck 3"
+msgstr "Statusbericht Deck 3"
+
+#: app/Theme/Demo.php:225
+msgid ""
+"All systems on deck 3 are operating within normal parameters. The level 3 "
+"diagnostic was completed without findings."
+msgstr ""
+"Alle Systeme auf Deck 3 arbeiten innerhalb der normalen Parameter. Die "
+"Diagnose der Stufe 3 wurde ohne Befund abgeschlossen."
+
+#: app/Theme/Demo.php:228
+msgid "Maintenance schedule Jefferies tubes"
+msgstr "Wartungsplan Jefferies-Röhren"
+
+#: app/Theme/Demo.php:229
+msgid ""
+"Maintenance of tubes 12 to 19 starts after the shift change. Please observe "
+"the barriers."
+msgstr ""
+"Die Wartung der Röhren 12 bis 19 beginnt nach dem Schichtwechsel. Bitte die "
+"Absperrungen beachten."
+
+#: app/Theme/Demo.php:233
+msgid "New star charts have arrived"
+msgstr "Neue Sternkarten eingetroffen"
+
+#: app/Theme/Demo.php:234
+msgid ""
+"Astrometrics has received updated charts of the sector. They are now "
+"available in the library."
+msgstr ""
+"Die Astrometrie hat aktualisierte Karten des Sektors erhalten. Sie stehen ab"
+" sofort in der Bibliothek zur Verfügung."
+
+#: app/Theme/Demo.php:369
+msgid "LCARS demo menu"
+msgstr "LCARS-Demo-Menü"
+
+#: app/Theme/Demo.php:435 app/Theme/Demo.php:450
+msgid "You are not allowed to do this."
+msgstr "Dazu bist du nicht berechtigt."
+
+#: app/Theme/Demo.php:487
+msgid ""
+"The demo content has been installed. The front page is now “Bridge”, the "
+"posts appear under “Log”."
+msgstr ""
+"Die Demo-Daten wurden installiert. Startseite ist jetzt „Brücke“, die "
+"Beiträge erscheinen unter „Logbuch“."
+
+#: app/Theme/Demo.php:488
+msgid "The demo content has been removed and the previous state restored."
+msgstr ""
+"Die Demo-Daten wurden entfernt und der vorherige Stand wiederhergestellt."
+
+#: app/Theme/Demo.php:489
+msgid "The action could not be carried out."
+msgstr "Die Aktion konnte nicht ausgeführt werden."
+
+#: app/Theme/Extras.php:92 app/Theme/Settings.php:337
+#: patterns/frame-top-readouts.php:15 patterns/status-panel-live.php:121
+msgid "Stardate"
+msgstr "Sternzeit"
+
+#: app/Theme/Patterns.php:75
+msgid "LCARS"
+msgstr "LCARS"
+
+#: app/Theme/Patterns.php:76
+msgid "Panels and buttons in the LCARS style."
+msgstr "Paneele und Schaltflächen im LCARS-Stil."
+
+#: app/Theme/Settings.php:130
+msgid ""
+"Starship Console: The theme settings are not available because the Composer "
+"dependencies are missing. Please run “composer install” in the theme "
+"directory."
+msgstr ""
+"Starship Console: Die Theme-Einstellungen sind nicht verfügbar, weil die "
+"Composer-Abhängigkeiten fehlen. Bitte im Theme-Verzeichnis „composer "
+"install“ ausführen."
+
+#. Name of the theme
+#: app/Theme/Settings.php:160 style.css
+msgid "Starship Console"
+msgstr "Starship Console"
+
+#: app/Theme/Settings.php:161
+msgid "Starship Console – Settings"
+msgstr "Starship Console – Einstellungen"
+
+#: app/Theme/Settings.php:178
+msgid "Sound"
+msgstr "Töne"
+
+#: app/Theme/Settings.php:182
+msgid "Signal tones"
+msgstr "Signaltöne"
+
+#: app/Theme/Settings.php:189
+msgid "Enable sounds"
+msgstr "Töne aktivieren"
+
+#: app/Theme/Settings.php:190
+msgid ""
+"Clicks on controls play short signal tones. If this option is off, there are"
+" no sounds and no sound toggle."
+msgstr ""
+"Klicks auf Bedienelemente erzeugen kurze Signaltöne. Ist diese Option aus, "
+"gibt es keine Töne und keinen Ton-Schalter."
+
+#: app/Theme/Settings.php:198
+msgid "Default for visitors"
+msgstr "Voreinstellung für Besucher"
+
+#: app/Theme/Settings.php:199
+msgid ""
+"Applies as long as a visitor has not used the sound toggle. Their own choice"
+" always takes precedence."
+msgstr ""
+"Gilt, solange ein Besucher den Ton-Schalter nicht selbst benutzt hat. Seine "
+"eigene Wahl hat immer Vorrang."
+
+#: app/Theme/Settings.php:203
+msgid "Sound on"
+msgstr "Ton an"
+
+#: app/Theme/Settings.php:204
+msgid "Sounds are switched on for the first visit."
+msgstr "Töne sind beim ersten Besuch eingeschaltet."
+
+#: app/Theme/Settings.php:207
+msgid "Sound off"
+msgstr "Ton aus"
+
+#: app/Theme/Settings.php:208
+msgid "Visitors switch the sounds on themselves if they like."
+msgstr "Besucher schalten die Töne bei Bedarf selbst ein."
+
+#: app/Theme/Settings.php:220
+msgid "Volume"
+msgstr "Lautstärke"
+
+#: app/Theme/Settings.php:221
+msgid "From 1 (very quiet) to 100 (loud). Default: 40."
+msgstr "Von 1 (sehr leise) bis 100 (laut). Standard: 40."
+
+#: app/Theme/Settings.php:233
+msgid "Delay before page change (ms)"
+msgstr "Verzögerung beim Seitenwechsel (ms)"
+
+#: app/Theme/Settings.php:234
+msgid ""
+"How long a link waits so that its sound is not cut off. 0 disables the "
+"delay. Default: 110."
+msgstr ""
+"So lange wartet ein Link, damit sein Ton nicht abgeschnitten wird. 0 "
+"schaltet die Verzögerung ab. Standard: 110."
+
+#: app/Theme/Settings.php:245
+msgid "Navigation"
+msgstr "Navigation"
+
+#: app/Theme/Settings.php:248
+msgid "Submenus"
+msgstr "Untermenüs"
+
+#: app/Theme/Settings.php:255
+msgid "Submenu behavior"
+msgstr "Verhalten der Untermenüs"
+
+#: app/Theme/Settings.php:259
+msgid "Rearrange (LCARS)"
+msgstr "Neuanordnung (LCARS)"
+
+#: app/Theme/Settings.php:260
+msgid ""
+"Clicking a menu item with sub-items replaces the row of buttons with “Back”,"
+" the parent item and the sub-items."
+msgstr ""
+"Ein Klick auf einen Menüpunkt mit Unterpunkten ersetzt die Knopfreihe durch "
+"„Zurück“, den Elternpunkt und die Unterpunkte."
+
+#: app/Theme/Settings.php:263
+msgid "Dropdown"
+msgstr "Aufklappmenü"
+
+#: app/Theme/Settings.php:264
+msgid "Sub-items open as pills below the menu item, as usual in WordPress."
+msgstr ""
+"Unterpunkte klappen als Pillen unter dem Menüpunkt auf, wie bei WordPress "
+"üblich."
+
+#: app/Theme/Settings.php:275
+msgid "Fade-in animation"
+msgstr "Einblend-Animation"
+
+#: app/Theme/Settings.php:276
+msgid ""
+"The pills blink in one after another when the row is rearranged. Visitors "
+"who prefer reduced motion in their system settings never see the animation."
+msgstr ""
+"Die Pillen blinken bei der Neuanordnung nacheinander ein. Besucher, die in "
+"ihrem System reduzierte Bewegung eingestellt haben, sehen die Animation nie."
+
+#: app/Theme/Settings.php:283
+msgid "Display"
+msgstr "Anzeige"
+
+#: app/Theme/Settings.php:286
+msgid "Console details"
+msgstr "Konsolen-Details"
+
+#: app/Theme/Settings.php:293
+msgid "Random numbers"
+msgstr "Zufallszahlen"
+
+#: app/Theme/Settings.php:294
+msgid ""
+"Codes in the panels and the number block (CSS class “lcars-random”) get new "
+"digits on every page view."
+msgstr ""
+"Codes in den Paneelen und der Zahlenblock (CSS-Klasse „lcars-random“) "
+"bekommen bei jedem Seitenaufruf neue Ziffern."
+
+#: app/Theme/Settings.php:301
+msgid "Ship"
+msgstr "Schiff"
+
+#: app/Theme/Settings.php:304
+msgid "Ship identity"
+msgstr "Schiffsidentität"
+
+#: app/Theme/Settings.php:311 app/Theme/Site_Status.php:152
+msgid "Ship name"
+msgstr "Schiffsname"
+
+#. translators: %s: the default name
+#: app/Theme/Settings.php:313
+#, php-format
+msgid "Every website is its own ship. Empty: %s (from the site title)."
+msgstr ""
+"Jede Website ist ihr eigenes Schiff. Leer: %s (aus dem Titel der Website)."
+
+#: app/Theme/Settings.php:322 app/Theme/Site_Status.php:156
+msgid "Registry number"
+msgstr "Registriernummer"
+
+#. translators: %s: the default registry number
+#: app/Theme/Settings.php:324
+#, php-format
+msgid "Empty: %s (generated from the address of the website)."
+msgstr "Leer: %s (aus der Adresse der Website erzeugt)."
+
+#: app/Theme/Settings.php:328
+msgid "Show in the frame"
+msgstr "Im Rahmen anzeigen"
+
+#: app/Theme/Settings.php:328
+msgid ""
+"Name and registry number appear in the header (CSS class “lcars-ship”). The "
+"pattern “LCARS status panel (live)” and the panel “Attributes” of a block "
+"offer them as well."
+msgstr ""
+"Name und Registriernummer erscheinen im Kopfbereich (CSS-Klasse „lcars-"
+"ship“). Das Pattern „LCARS-Statuspanel (live)“ und das Panel „Attribute“ "
+"eines Blocks bieten sie ebenfalls an."
+
+#: app/Theme/Settings.php:334
+msgid "Extras"
+msgstr "Extras"
+
+#: app/Theme/Settings.php:338
+msgid "Stardate clock"
+msgstr "Sternzeit-Uhr"
+
+#: app/Theme/Settings.php:338
+msgid ""
+"A running stardate in the frame above the content (CSS class “lcars-"
+"stardate-clock”)."
+msgstr ""
+"Eine laufende Sternzeit im Rahmen über dem Inhalt (CSS-Klasse „lcars-"
+"stardate-clock“)."
+
+#: app/Theme/Settings.php:339
+msgid "All post dates as stardate"
+msgstr "Alle Beitragsdaten als Sternzeit"
+
+#: app/Theme/Settings.php:339
+msgid ""
+"Without this option, only dates with the block style “Stardate” are shown as"
+" stardate."
+msgstr ""
+"Ohne diese Option erscheinen nur Daten mit dem Blockstil „Sternzeit“ als "
+"Sternzeit."
+
+#: app/Theme/Settings.php:342
+msgid "Alerts"
+msgstr "Alarmstufen"
+
+#: app/Theme/Settings.php:343
+msgid "Red alert button"
+msgstr "Knopf „Roter Alarm“"
+
+#: app/Theme/Settings.php:343
+msgid ""
+"The button in the header (and the pattern “LCARS red alert button”) switches"
+" the console to red alert for a few seconds, with a klaxon if sounds are on."
+msgstr ""
+"Der Knopf im Kopfbereich (und das Pattern „LCARS-Knopf Roter Alarm“) "
+"schaltet die Konsole für einige Sekunden auf Roten Alarm, mit Alarmsirene, "
+"wenn die Töne an sind."
+
+#: app/Theme/Settings.php:344
+msgid "Yellow alert on the 404 page"
+msgstr "Gelber Alarm auf der 404-Seite"
+
+#: app/Theme/Settings.php:344
+msgid "Unknown coordinates: the page “not found” is shown in yellow."
+msgstr "Unbekannte Koordinaten: Die Seite „nicht gefunden“ erscheint in Gelb."
+
+#: app/Theme/Settings.php:345
+msgid "Alert level from Site Health"
+msgstr "Alarmstufe aus dem Website-Zustand"
+
+#: app/Theme/Settings.php:345
+msgid ""
+"Only for administrators: yellow alert if Site Health should be improved, red"
+" alert if it found critical issues. Visitors never see it."
+msgstr ""
+"Nur für Administratoren: Gelber Alarm, wenn der Website-Zustand verbessert "
+"werden sollte, Roter Alarm bei kritischen Problemen. Besucher sehen das nie."
+
+#: app/Theme/Settings.php:348
+msgid "Atmosphere"
+msgstr "Atmosphäre"
+
+#: app/Theme/Settings.php:349
+msgid "Page transitions"
+msgstr "Seitenübergänge"
+
+#: app/Theme/Settings.php:349
+msgid ""
+"The content is wiped out and in when changing pages (in browsers with View "
+"Transitions, not with reduced motion)."
+msgstr ""
+"Der Inhalt wird beim Seitenwechsel aus- und eingeblendet wie auf einer "
+"Konsole (in Browsern mit View Transitions, nicht bei reduzierter Bewegung)."
+
+#: app/Theme/Settings.php:350
+msgid "“Computer, …” search"
+msgstr "Suche „Computer, …“"
+
+#: app/Theme/Settings.php:350
+msgid ""
+"Search fields address the computer, the search button confirms with a tone "
+"and shows “Working …”."
+msgstr ""
+"Suchfelder sprechen den Computer an, der Suchknopf bestätigt mit einem Ton "
+"und zeigt „Arbeite …“."
+
+#: app/Theme/Settings.php:351
+msgid "Read aloud"
+msgstr "Vorlesen"
+
+#: app/Theme/Settings.php:351
+msgid ""
+"A button above posts lets the computer read the post with the speech output "
+"of the browser (CSS class “lcars-read-aloud”). Voices installed on the "
+"device are preferred; some browsers also offer online voices of their "
+"vendor."
+msgstr ""
+"Ein Knopf über Beiträgen lässt den Computer den Beitrag mit der "
+"Sprachausgabe des Browsers vorlesen (CSS-Klasse „lcars-read-aloud“). "
+"Bevorzugt werden auf dem Gerät installierte Stimmen; manche Browser bieten "
+"zusätzlich Online-Stimmen ihres Herstellers an."
+
+#: app/Theme/Settings.php:352
+msgid "Bridge hum"
+msgstr "Brücken-Brummen"
+
+#: app/Theme/Settings.php:352
+msgid ""
+"A quiet hum generated by the browser, as long as sounds are on. Starts with "
+"the first click or key press."
+msgstr ""
+"Ein leises, vom Browser erzeugtes Brummen, solange die Töne an sind. Beginnt"
+" mit dem ersten Klick oder Tastendruck."
+
+#: app/Theme/Settings.php:355 app/Theme/Settings.php:357
+msgid "Easter eggs"
+msgstr "Easter Eggs"
+
+#: app/Theme/Settings.php:356
+msgid "Status messages"
+msgstr "Statusmeldungen"
+
+#: app/Theme/Settings.php:356
+msgid ""
+"Changing ship messages in the frame above the content (CSS class “lcars-"
+"status-messages”)."
+msgstr ""
+"Wechselnde Schiffsmeldungen im Rahmen über dem Inhalt (CSS-Klasse „lcars-"
+"status-messages“)."
+
+#: app/Theme/Settings.php:357
+msgid ""
+"A warp jump after the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) and a self-destruct "
+"countdown on the 404 page."
+msgstr ""
+"Ein Warpsprung nach dem Konami-Code (↑ ↑ ↓ ↓ ← → ← → B A) und ein "
+"Selbstzerstörungs-Countdown auf der 404-Seite."
+
+#: app/Theme/Settings.php:363
+msgid "Demo content"
+msgstr "Demo-Daten"
+
+#: app/Theme/Settings.php:367
+msgid "Sample content"
+msgstr "Beispielinhalte"
+
+#: app/Theme/Settings.php:375
+msgid "What happens"
+msgstr "Was passiert"
+
+#: app/Theme/Settings.php:378
+msgid ""
+"The demo content is installed. Removing it deletes all demo pages, demo "
+"posts, the demo category and the demo menu, even if you have edited them "
+"since. The front page and the posts page are reset to their state before the"
+" installation. Your own content stays untouched."
+msgstr ""
+"Die Demo-Daten sind installiert. Beim Entfernen werden alle Demo-Seiten, "
+"Demo-Beiträge, die Demo-Kategorie und das Demo-Menü gelöscht, auch wenn du "
+"sie inzwischen bearbeitet hast. Startseite und Beitragsseite werden auf den "
+"Stand vor der Installation zurückgesetzt. Deine eigenen Inhalte bleiben "
+"unberührt."
+
+#: app/Theme/Settings.php:379
+msgid ""
+"Creates sample pages (Bridge, Engineering with three sub-pages, Sickbay, "
+"Log), four posts in the category “Log” and a menu with a submenu. “Bridge” "
+"becomes the front page, “Log” the posts page. The theme remembers everything"
+" it creates or changes, so the previous state can be restored with one "
+"click."
+msgstr ""
+"Legt Beispielseiten (Brücke, Maschinenraum mit drei Unterseiten, "
+"Krankenstation, Logbuch), vier Beiträge in der Kategorie „Logbuch“ und ein "
+"Menü mit Untermenü an. „Brücke“ wird zur Startseite, „Logbuch“ zur "
+"Beitragsseite. Alles, was dabei angelegt oder geändert wird, merkt sich das "
+"Theme. So lässt sich der vorherige Stand mit einem Klick wiederherstellen."
+
+#: app/Theme/Settings.php:385
+msgid "Remove demo content?"
+msgstr "Demo-Daten entfernen?"
+
+#: app/Theme/Settings.php:385
+msgid "Install demo content?"
+msgstr "Demo-Daten installieren?"
+
+#: app/Theme/Settings.php:388
+msgid ""
+"All demo content will be deleted permanently, including edited items. The "
+"front page and the posts page will be restored."
+msgstr ""
+"Alle Demo-Inhalte werden endgültig gelöscht, auch bearbeitete. Startseite "
+"und Beitragsseite werden wiederhergestellt."
+
+#: app/Theme/Settings.php:389
+msgid ""
+"Pages, posts, a category and a menu will be created. The front page and the "
+"posts page will be changed; the current state will be saved."
+msgstr ""
+"Es werden Seiten, Beiträge, eine Kategorie und ein Menü angelegt. Startseite"
+" und Beitragsseite werden geändert; der bisherige Stand wird gespeichert."
+
+#: app/Theme/Settings.php:395
+msgid "Yes, remove"
+msgstr "Ja, entfernen"
+
+#: app/Theme/Settings.php:395
+msgid "Yes, install"
+msgstr "Ja, installieren"
+
+#: app/Theme/Settings.php:400 app/Theme/Settings.php:544
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: app/Theme/Settings.php:409
+msgid "Action"
+msgstr "Aktion"
+
+#: app/Theme/Settings.php:410
+msgid "Remove and restore previous state"
+msgstr "Entfernen und vorherigen Stand wiederherstellen"
+
+#: app/Theme/Settings.php:410
+msgid "Install demo content"
+msgstr "Demo-Daten installieren"
+
+#: app/Theme/Settings.php:420
+msgid "About & licenses"
+msgstr "Über & Lizenzen"
+
+#: app/Theme/Settings.php:424
+msgid "What is LCARS?"
+msgstr "Was ist LCARS?"
+
+#: app/Theme/Settings.php:430
+msgid "Origin and design"
+msgstr "Herkunft und Gestaltung"
+
+#: app/Theme/Settings.php:432
+msgid ""
+"LCARS stands for “Library Computer Access/Retrieval System”. It is the name "
+"of the user interface of the on-board computers in Star Trek. It first "
+"appeared in “Star Trek: The Next Generation” (from 1987) and later also in "
+"“Deep Space Nine”, “Voyager” and “Picard”."
+msgstr ""
+"LCARS steht für „Library Computer Access/Retrieval System“. So heißt die "
+"Bedienoberfläche der Bordcomputer in Star Trek. Zu sehen war sie zuerst in "
+"„Star Trek: The Next Generation“ (ab 1987), später auch in „Deep Space "
+"Nine“, „Voyager“ und „Picard“."
+
+#: app/Theme/Settings.php:433
+msgid ""
+"It was designed by Michael Okuda, scenic artist and technical consultant of "
+"the series. Gene Roddenberry asked for consoles that look uncluttered and "
+"show technology far beyond that of the original series. The screens of the "
+"series are also called “Okudagrams” after him."
+msgstr ""
+"Entworfen hat sie Michael Okuda, Grafikdesigner und technischer Berater der "
+"Serien. Die Vorgabe von Gene Roddenberry war, dass die Konsolen aufgeräumt "
+"wirken und eine Technik zeigen, die weit über die der Originalserie "
+"hinausgeht. Die Bildschirme der Serie werden nach ihm auch „Okudagramme“ "
+"genannt."
+
+#: app/Theme/Settings.php:434
+msgid ""
+"Typical elements are flat color areas on a black background, bars that merge"
+" into rounded “elbows”, pill-shaped buttons, short labels in capital letters"
+" and decorative number codes."
+msgstr ""
+"Typisch sind flache Farbflächen auf schwarzem Grund, Balken, die in "
+"abgerundeten „Ellbogen“ ineinander übergehen, Schaltflächen in Pillenform, "
+"kurze Beschriftungen in Großbuchstaben und dekorative Zahlencodes."
+
+#: app/Theme/Settings.php:439
+msgid "Note on trademarks and rights"
+msgstr "Hinweis zu Marken und Rechten"
+
+#: app/Theme/Settings.php:445
+msgid "Fan design"
+msgstr "Fan-Design"
+
+#: app/Theme/Settings.php:447
+msgid ""
+"Starship Console is an unofficial fan design and is not affiliated with "
+"Paramount, CBS Studios or the rights holders of Star Trek. “Star Trek” is a "
+"registered trademark of CBS Studios. The theme contains no original "
+"graphics, logos, fonts or sound recordings from the series. All shapes are "
+"recreated with blocks and CSS; the sounds are generated by the browser "
+"itself."
+msgstr ""
+"Starship Console ist ein inoffizielles Fan-Design und steht in keiner "
+"Verbindung zu Paramount, CBS Studios oder den Rechteinhabern von Star Trek. "
+"„Star Trek“ ist eine eingetragene Marke von CBS Studios. Das Theme enthält "
+"keine Original-Grafiken, Logos, Schriften oder Tonaufnahmen aus den Serien. "
+"Alle Formen sind mit Blöcken und CSS nachempfunden, die Töne erzeugt der "
+"Browser selbst."
+
+#: app/Theme/Settings.php:452
+msgid "Font: Antonio"
+msgstr "Schriftart: Antonio"
+
+#: app/Theme/Settings.php:458
+msgid "Origin and license"
+msgstr "Herkunft und Lizenz"
+
+#: app/Theme/Settings.php:460
+msgid ""
+"The theme uses the font Antonio for all texts. It is a narrow, tall sans-"
+"serif typeface that comes close to the look of LCARS labels. Antonio was "
+"created by Vernon Adams (2013) as a refinement of his typeface Anton with "
+"additional weights. The theme uses the variable version with weights from "
+"100 to 700."
+msgstr ""
+"Für alle Texte nutzt das Theme die Schrift Antonio. Das ist eine schmale, "
+"hohe Groteskschrift, die dem Look der LCARS-Beschriftungen nahekommt. "
+"Antonio stammt von Vernon Adams (2013) und ist eine Weiterentwicklung seiner"
+" Schrift Anton, ergänzt um weitere Strichstärken. Das Theme nutzt die "
+"variable Fassung mit Strichstärken von 100 bis 700."
+
+#: app/Theme/Settings.php:461
+msgid ""
+"License: SIL Open Font License 1.1. Copyright 2013 The Antonio Project "
+"Authors. The font is included in the theme under assets/fonts/ (with the "
+"license text OFL.txt) and is loaded from there, not from external servers. "
+"This also makes sense with regard to data protection (GDPR)."
+msgstr ""
+"Lizenz: SIL Open Font License 1.1. Copyright 2013 The Antonio Project "
+"Authors. Die Schrift liegt im Theme unter assets/fonts/ (mit Lizenztext "
+"OFL.txt) und wird von dort geladen, nicht von externen Servern. Das ist auch"
+" mit Blick auf die DSGVO sinnvoll."
+
+#: app/Theme/Settings.php:462
+msgid "Source of the font"
+msgstr "Quelle der Schrift"
+
+#: app/Theme/Settings.php:462
+msgid "SIL Open Font License"
+msgstr "SIL Open Font License"
+
+#: app/Theme/Settings.php:467
+msgid "Theme and packages used"
+msgstr "Theme und verwendete Pakete"
+
+#: app/Theme/Settings.php:473
+msgid "License"
+msgstr "Lizenz"
+
+#: app/Theme/Settings.php:475
+msgid ""
+"Starship Console is licensed under the GNU General Public License, version 3"
+" or later. The settings use the Composer packages “Easy Settings for "
+"WordPress” and “Easy Dialog for WordPress” by Thomas Zwirner, also licensed "
+"under the GPL."
+msgstr ""
+"Starship Console steht unter der GNU General Public License, Version 3 oder "
+"neuer. Die Einstellungen nutzen die Composer-Pakete „Easy Settings for "
+"WordPress“ und „Easy Dialog for WordPress“ von Thomas Zwirner, ebenfalls "
+"unter der GPL."
+
+#: app/Theme/Settings.php:476
+msgid "GNU General Public License v3"
+msgstr "GNU General Public License v3"
+
+#: app/Theme/Settings.php:541
+msgid "A required file is missing"
+msgstr "Eine benötigte Datei fehlt"
+
+#: app/Theme/Settings.php:542
+msgid "Please choose a JSON file with settings to import."
+msgstr "Bitte wähle eine JSON-Datei mit Einstellungen für den Import."
+
+#: app/Theme/Settings.php:543
+msgid "OK"
+msgstr "OK"
+
+#: app/Theme/Settings.php:545
+msgid "Import"
+msgstr "Import"
+
+#: app/Theme/Settings.php:546
+msgid "Error during import"
+msgstr "Fehler beim Import"
+
+#: app/Theme/Settings.php:547
+msgid "The file could not be imported!"
+msgstr "Die Datei konnte nicht importiert werden!"
+
+#: app/Theme/Settings.php:548
+msgid "No file was uploaded."
+msgstr "Es wurde keine Datei hochgeladen."
+
+#: app/Theme/Settings.php:549
+msgid "The uploaded file is empty."
+msgstr "Die hochgeladene Datei ist leer."
+
+#: app/Theme/Settings.php:550
+msgid "The uploaded file is not a valid JSON file."
+msgstr "Die hochgeladene Datei ist keine gültige JSON-Datei."
+
+#: app/Theme/Settings.php:551
+msgid "The uploaded file does not have the file extension <i>.json</i>."
+msgstr "Die hochgeladene Datei hat nicht die Dateiendung <i>.json</i>."
+
+#: app/Theme/Settings.php:552
+msgid ""
+"The uploaded file could not be saved. Contact your hoster about this "
+"problem."
+msgstr ""
+"Die hochgeladene Datei konnte nicht gespeichert werden. Wende dich deswegen "
+"an deinen Hoster."
+
+#: app/Theme/Settings.php:553
+msgid ""
+"The uploaded file is not a valid JSON file with settings for this theme."
+msgstr ""
+"Die hochgeladene Datei ist keine gültige JSON-Datei mit Einstellungen für "
+"dieses Theme."
+
+#: app/Theme/Settings.php:554
+msgid "Settings have been imported"
+msgstr "Die Einstellungen wurden importiert"
+
+#: app/Theme/Settings.php:555
+msgid "The import ran successfully."
+msgstr "Der Import war erfolgreich."
+
+#: app/Theme/Settings.php:556
+msgid ""
+"The new settings are now active. Click the button below to reload the page "
+"and see the settings."
+msgstr ""
+"Die neuen Einstellungen sind jetzt aktiv. Klicke auf die Schaltfläche unten,"
+" um die Seite neu zu laden und die Einstellungen zu sehen."
+
+#: app/Theme/Settings.php:557
+msgid "Click the button below to export the current settings."
+msgstr ""
+"Klicke auf die Schaltfläche unten, um die aktuellen Einstellungen zu "
+"exportieren."
+
+#: app/Theme/Settings.php:558
+msgid "You can import this JSON file in other projects that use this theme."
+msgstr ""
+"Du kannst diese JSON-Datei in anderen Projekten importieren, die dieses "
+"Theme nutzen."
+
+#: app/Theme/Settings.php:559
+msgid "Options"
+msgstr "Optionen"
+
+#: app/Theme/Settings.php:560
+msgid "Entry"
+msgstr "Eintrag"
+
+#: app/Theme/Settings.php:561
+msgid "No entries found."
+msgstr "Keine Einträge gefunden."
+
+#: app/Theme/Settings.php:562
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: app/Theme/Settings.php:563
+msgid "Add file"
+msgstr "Datei hinzufügen"
+
+#: app/Theme/Settings.php:564
+msgid "Choose file"
+msgstr "Datei auswählen"
+
+#: app/Theme/Settings.php:565
+msgid "Upload or choose image"
+msgstr "Bild hochladen oder auswählen"
+
+#: app/Theme/Settings.php:566
+msgid "Hold to drag & drop"
+msgstr "Gedrückt halten zum Verschieben"
+
+#: app/Theme/Settings.php:567
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: app/Theme/Settings.php:568
+msgid "Settings saved. You will be redirected."
+msgstr "Einstellungen gespeichert. Du wirst weitergeleitet."
+
+#: app/Theme/Settings.php:569
+msgid "Settings saved. The page will reload."
+msgstr "Einstellungen gespeichert. Die Seite wird neu geladen."
+
+#: app/Theme/Settings.php:570
+msgid "Settings could not be saved."
+msgstr "Die Einstellungen konnten nicht gespeichert werden."
+
+#: app/Theme/Settings.php:571
+msgid "Details:"
+msgstr "Details:"
+
+#: app/Theme/Settings.php:572
+msgid "Save"
+msgstr "Speichern"
+
+#: app/Theme/Settings.php:573
+msgid "DataView configuration error:"
+msgstr "Fehler in der DataView-Konfiguration:"
+
+#: app/Theme/Settings.php:574
+msgid "DataView configuration error: JSON encoding failed."
+msgstr "Fehler in der DataView-Konfiguration: JSON-Kodierung fehlgeschlagen."
+
+#: app/Theme/Settings.php:575
+msgid "A value is stored. Leave the field empty to keep it."
+msgstr "Ein Wert ist gespeichert. Lass das Feld leer, um ihn zu behalten."
+
+#: app/Theme/Settings.php:576
+msgid "Delete stored value"
+msgstr "Gespeicherten Wert löschen"
+
+#: app/Theme/Settings.php:577
+msgid "The stored value will be deleted when saving."
+msgstr "Der gespeicherte Wert wird beim Speichern gelöscht."
+
+#: app/Theme/Settings.php:578
+msgid "Show value"
+msgstr "Wert anzeigen"
+
+#: app/Theme/Settings.php:579
+msgid "Hide value"
+msgstr "Wert verbergen"
+
+#: app/Theme/Settings.php:580
+msgid "Choose color"
+msgstr "Farbe wählen"
+
+#: app/Theme/Settings.php:581
+msgid "Minimum"
+msgstr "Minimum"
+
+#: app/Theme/Settings.php:582
+msgid "Maximum"
+msgstr "Maximum"
+
+#: app/Theme/Settings.php:583
+msgid "Remove file"
+msgstr "Datei entfernen"
+
+#: app/Theme/Settings.php:584
+msgid "Move up"
+msgstr "Nach oben"
+
+#: app/Theme/Settings.php:585
+msgid "Move down"
+msgstr "Nach unten"
+
+#: app/Theme/Settings.php:586 app/Theme/Settings.php:587
+msgid "Search settings"
+msgstr "Einstellungen durchsuchen"
+
+#: app/Theme/Settings.php:588
+msgid "No setting found."
+msgstr "Keine Einstellung gefunden."
+
+#: app/Theme/Settings.php:589
+msgid "No matches in this tab."
+msgstr "Keine Treffer in diesem Tab."
+
+#. translators: %1$d will be replaced by a number.
+#: app/Theme/Settings.php:591
+#, php-format
+msgid "Matches in other tabs (%1$d)"
+msgstr "Treffer in anderen Tabs (%1$d)"
+
+#. translators: %1$d will be replaced by a number.
+#: app/Theme/Settings.php:593
+#, php-format
+msgid "Search results (%1$d)"
+msgstr "Suchergebnisse (%1$d)"
+
+#. translators: %1$s will be replaced by the title of a setting.
+#: app/Theme/Settings.php:595
+#, php-format
+msgid "Only visible if \"%1$s\" is set accordingly."
+msgstr "Nur sichtbar, wenn „%1$s“ entsprechend gesetzt ist."
+
+#. translators: %1$s will be replaced by the title of a setting.
+#: app/Theme/Settings.php:597
+#, php-format
+msgid "Only visible if \"%1$s\" is enabled."
+msgstr "Nur sichtbar, wenn „%1$s“ aktiviert ist."
+
+#. translators: %1$s will be replaced by the title of a setting.
+#: app/Theme/Settings.php:599
+#, php-format
+msgid "Go to \"%1$s\""
+msgstr "Zu „%1$s“ wechseln"
+
+#: app/Theme/Settings.php:600
+msgid "Open tab"
+msgstr "Tab öffnen"
+
+#. translators: %1$s will be replaced by the title of a setting.
+#: app/Theme/Settings.php:602
+#, php-format
+msgid "Settings: %1$s"
+msgstr "Einstellungen: %1$s"
+
+#: app/Theme/Site_Status.php:94 patterns/status-panel-live.php:15
+msgid "Site status"
+msgstr "Website-Status"
+
+#: app/Theme/Site_Status.php:108
+msgid "WordPress version"
+msgstr "WordPress-Version"
+
+#: app/Theme/Site_Status.php:112
+msgid "PHP version"
+msgstr "PHP-Version"
+
+#: app/Theme/Site_Status.php:116
+msgid "Available updates"
+msgstr "Verfügbare Aktualisierungen"
+
+#: app/Theme/Site_Status.php:120
+msgid "Site Health status"
+msgstr "Status des Website-Zustands"
+
+#: app/Theme/Site_Status.php:124
+msgid "Online since"
+msgstr "Online seit"
+
+#: app/Theme/Site_Status.php:128
+msgid "Number of posts"
+msgstr "Anzahl der Beiträge"
+
+#: app/Theme/Site_Status.php:132
+msgid "Number of pages"
+msgstr "Anzahl der Seiten"
+
+#: app/Theme/Site_Status.php:136
+msgid "Number of comments"
+msgstr "Anzahl der Kommentare"
+
+#: app/Theme/Site_Status.php:140
+msgid "Date of the latest post"
+msgstr "Datum des neuesten Beitrags"
+
+#: app/Theme/Site_Status.php:144
+msgid "Stardate of the latest post"
+msgstr "Sternzeit des neuesten Beitrags"
+
+#: app/Theme/Site_Status.php:148
+msgid "Current stardate"
+msgstr "Aktuelle Sternzeit"
+
+#: app/Theme/Site_Status.php:160
+msgid "Ship name and registry number"
+msgstr "Schiffsname und Registriernummer"
+
+#: app/Theme/Site_Status.php:198
+msgid "Access denied"
+msgstr "Zugriff verweigert"
+
+#: app/Theme/Site_Status.php:249
+msgid "Good"
+msgstr "Gut"
+
+#: app/Theme/Site_Status.php:250 app/Theme/Site_Status.php:251
+msgid "Should be improved"
+msgstr "Sollte verbessert werden"
+
+#: app/Theme/Site_Status.php:252
+msgid "Not checked yet"
+msgstr "Noch nicht geprüft"
+
+#: app/Theme/Site_Status.php:341 app/Theme/Site_Status.php:358
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: patterns/404-content.php:12
+msgid "Error 404"
+msgstr "Fehler 404"
+
+#: patterns/404-content.php:15
+msgid "Record not found"
+msgstr "Datensatz nicht gefunden"
+
+#: patterns/404-content.php:18
+msgid ""
+"The requested record is not listed in the library. Please enter a new search"
+" query."
+msgstr ""
+"Der angeforderte Datensatz ist in der Bibliothek nicht verzeichnet. Bitte "
+"eine neue Suchanfrage eingeben."
+
+#: patterns/404-content.php:21
+msgid "Self-destruct sequence armed."
+msgstr "Selbstzerstörungssequenz aktiviert."
+
+#: patterns/404-content.php:23 patterns/search-form.php:11
+msgid "Search"
+msgstr "Suchen"
+
+#: patterns/404-content.php
+msgctxt "Pattern title"
+msgid "404 content (LCARS)"
+msgstr "404-Inhalt (LCARS)"
+
+#: patterns/button-grid.php:24
+msgid "Holodeck"
+msgstr "Holodeck"
+
+#: patterns/button-grid.php:27
+msgid "Astrometrics"
+msgstr "Astrometrie"
+
+#: patterns/button-grid.php
+msgctxt "Pattern title"
+msgid "LCARS buttons"
+msgstr "LCARS-Schaltflächen"
+
+#: patterns/button-grid.php
+msgctxt "Pattern description"
+msgid "Row of LCARS block buttons in different colors."
+msgstr "Reihe aus LCARS-Blockschaltflächen in verschiedenen Farben."
+
+#: patterns/comments.php:14 patterns/status-panel-live.php:111
+msgid "Comments"
+msgstr "Kommentare"
+
+#: patterns/comments.php
+msgctxt "Pattern title"
+msgid "Comments (LCARS)"
+msgstr "Kommentare (LCARS)"
+
+#: patterns/footer-credit.php:12
+msgid "Powered by WordPress"
+msgstr "Mit WordPress betrieben"
+
+#: patterns/footer-credit.php
+msgctxt "Pattern title"
+msgid "Footer credit (LCARS)"
+msgstr "Fußzeilen-Hinweis (LCARS)"
+
+#: patterns/frame-top-readouts.php
+msgctxt "Pattern title"
+msgid "Frame readouts (LCARS)"
+msgstr "Rahmenanzeigen (LCARS)"
+
+#: patterns/info-panel.php:15
+msgid "Notice"
+msgstr "Hinweis"
+
+#: patterns/info-panel.php:18
+msgid ""
+"This panel uses the block style “LCARS Panel”. Color, spacing and corners "
+"can be adjusted directly in the editor."
+msgstr ""
+"Dieses Paneel nutzt den Blockstil „LCARS-Paneel“. Farbe, Abstände und Ecken "
+"lassen sich im Editor direkt anpassen."
+
+#: patterns/info-panel.php
+msgctxt "Pattern title"
+msgid "LCARS info panel"
+msgstr "LCARS-Info-Paneel"
+
+#: patterns/info-panel.php
+msgctxt "Pattern description"
+msgid "Colored panel for notices."
+msgstr "Farbig hinterlegtes Paneel für Hinweise."
+
+#: patterns/post-footer.php:11
+msgid "Tags: "
+msgstr "Schlagwörter: "
+
+#: patterns/post-footer.php:14
+msgid "Previous entry"
+msgstr "Vorheriger Eintrag"
+
+#: patterns/post-footer.php:15
+msgid "Next entry"
+msgstr "Nächster Eintrag"
+
+#: patterns/post-footer.php
+msgctxt "Pattern title"
+msgid "Post footer (LCARS)"
+msgstr "Beitragsabschluss (LCARS)"
+
+#: patterns/post-loop.php:24
+msgid "Read more"
+msgstr "Weiterlesen"
+
+#: patterns/post-loop.php:29
+msgid "Newer entries"
+msgstr "Neuere Einträge"
+
+#: patterns/post-loop.php:31
+msgid "Older entries"
+msgstr "Ältere Einträge"
+
+#: patterns/post-loop.php:35
+msgid "No records found."
+msgstr "Keine Datensätze gefunden."
+
+#: patterns/post-loop.php
+msgctxt "Pattern title"
+msgid "Post list (LCARS)"
+msgstr "Beitragsliste (LCARS)"
+
+#: patterns/read-aloud.php
+msgctxt "Pattern title"
+msgid "LCARS read aloud button"
+msgstr "LCARS-Knopf Vorlesen"
+
+#: patterns/read-aloud.php
+msgctxt "Pattern description"
+msgid ""
+"Button that lets the computer read the post with the speech output of the "
+"browser (CSS class “lcars-read-aloud”). Hidden in browsers without speech "
+"output and if switched off under Appearance → Starship Console → Extras."
+msgstr ""
+"Knopf, mit dem der Computer den Beitrag mit der Sprachausgabe des Browsers "
+"vorliest (CSS-Klasse „lcars-read-aloud“). Ausgeblendet in Browsern ohne "
+"Sprachausgabe und wenn unter Design → Starship Console → Extras "
+"abgeschaltet."
+
+#: patterns/red-alert-button.php
+msgctxt "Pattern title"
+msgid "LCARS red alert button"
+msgstr "LCARS-Knopf Roter Alarm"
+
+#: patterns/red-alert-button.php
+msgctxt "Pattern description"
+msgid ""
+"Button that switches the console to red alert for a few seconds (CSS class "
+"“lcars-red-alert-toggle”). Can be switched off under Appearance → Starship "
+"Console → Extras."
+msgstr ""
+"Knopf, der die Konsole für einige Sekunden auf Roten Alarm schaltet (CSS-"
+"Klasse „lcars-red-alert-toggle“). Abschaltbar unter Design → Starship "
+"Console → Extras."
+
+#: patterns/search-form.php
+msgctxt "Pattern title"
+msgid "Search form (LCARS)"
+msgstr "Suchformular (LCARS)"
+
+#: patterns/sound-toggle.php
+msgctxt "Pattern title"
+msgid "Sound toggle (LCARS)"
+msgstr "Ton-Schalter (LCARS)"
+
+#: patterns/status-panel-live.php:27
+msgid "WordPress"
+msgstr "WordPress"
+
+#: patterns/status-panel-live.php:37
+msgid "PHP"
+msgstr "PHP"
+
+#: patterns/status-panel-live.php:47
+msgid "Commissioned"
+msgstr "In Dienst seit"
+
+#: patterns/status-panel-live.php:59 patterns/status-panel.php:32
+msgid "Shields"
+msgstr "Schilde"
+
+#: patterns/status-panel-live.php:64
+msgid "Site Health"
+msgstr "Website-Zustand"
+
+#: patterns/status-panel-live.php:74
+msgid "Updates"
+msgstr "Aktualisierungen"
+
+#: patterns/status-panel-live.php:86 patterns/status-panel.php:42
+msgid "Life support"
+msgstr "Lebenserhaltung"
+
+#: patterns/status-panel-live.php:91
+msgid "Posts"
+msgstr "Beiträge"
+
+#: patterns/status-panel-live.php:101
+msgid "Pages"
+msgstr "Seiten"
+
+#: patterns/status-panel-live.php
+msgctxt "Pattern title"
+msgid "LCARS status panel (live)"
+msgstr "LCARS-Statuspanel (live)"
+
+#: patterns/status-panel-live.php
+msgctxt "Pattern description"
+msgid ""
+"Bracket panel with live values of this website: versions, Site Health, "
+"updates and content. Versions and updates are only shown to administrators."
+msgstr ""
+"Klammer-Panel mit aktuellen Werten dieser Website: Versionen, Website-"
+"Zustand, Aktualisierungen und Inhalte. Versionen und Aktualisierungen sehen "
+"nur Administratoren."
+
+#: patterns/status-panel.php:15
+msgid "System status"
+msgstr "Systemstatus"
+
+#: patterns/status-panel.php:25
+#, php-format
+msgid "Output 98.4 %"
+msgstr "Leistung 98,4 %"
+
+#: patterns/status-panel.php:25
+msgid "Temperature 2,410 K"
+msgstr "Temperatur 2 410 K"
+
+#: patterns/status-panel.php:35
+msgid "Status: ready"
+msgstr "Status: bereit"
+
+#: patterns/status-panel.php:35
+msgid "Frequency 257.4 MHz"
+msgstr "Frequenz 257,4 MHz"
+
+#: patterns/status-panel.php:45
+msgid "All decks nominal"
+msgstr "Alle Decks nominal"
+
+#: patterns/status-panel.php:45
+#, php-format
+msgid "O₂ 21.0 %"
+msgstr "O₂ 21,0 %"
+
+#: patterns/status-panel.php
+msgctxt "Pattern title"
+msgid "LCARS status panel"
+msgstr "LCARS-Statuspaneel"
+
+#: patterns/status-panel.php
+msgctxt "Pattern description"
+msgid "Bracket panel with a heading and three status columns."
+msgstr "Klammer-Paneel mit Überschrift und drei Statusspalten."
+
+#. Description of the theme
+#: style.css
+msgid ""
+"Block theme in the style of the LCARS interfaces from Star Trek: The Next "
+"Generation. Every page appears on the front end as a console screen with "
+"elbows, bars and pill-shaped navigation. The frame is built from core blocks"
+" and can be edited in the Site Editor. Unofficial fan design, not affiliated"
+" with Paramount or CBS."
+msgstr ""
+"Block-Theme im Stil der LCARS-Oberflächen aus Star Trek: The Next "
+"Generation. Jede Seite erscheint im Frontend als Konsolen-Ausgabe mit "
+"Ellbogen, Balken und Pillen-Navigation. Der Rahmen besteht aus Kern-Blöcken "
+"und lässt sich im Website-Editor bearbeiten. Inoffizielles Fan-Design, nicht"
+" verbunden mit Paramount oder CBS."
+
+#. Author of the theme
+#: style.css
+msgid "Thomas Zwirner"
+msgstr "Thomas Zwirner"
+
+#: styles/blocks/lcars-block-button.json
+msgctxt "Style variation name"
+msgid "LCARS Block"
+msgstr "LCARS-Block"
+
+#: styles/blocks/lcars-bracket.json
+msgctxt "Style variation name"
+msgid "LCARS Bracket"
+msgstr "LCARS-Klammer"
+
+#: styles/blocks/lcars-label.json
+msgctxt "Style variation name"
+msgid "LCARS Label"
+msgstr "LCARS-Label"
+
+#: styles/blocks/lcars-panel.json
+msgctxt "Style variation name"
+msgid "LCARS Panel"
+msgstr "LCARS-Paneel"
+
+#: styles/blue.json
+msgctxt "Style variation name"
+msgid "Blue"
+msgstr "Blau"
+
+#: styles/blue.json styles/red-alert.json theme.json
+msgctxt "Color name"
+msgid "Black"
+msgstr "Schwarz"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Light Blue"
+msgstr "Hellblau"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Sky Blue"
+msgstr "Himmelblau"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Ice Blue"
+msgstr "Eisblau"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Cobalt"
+msgstr "Kobalt"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Royal Blue"
+msgstr "Königsblau"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Steel Blue"
+msgstr "Stahlblau"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Dove Blue"
+msgstr "Taubenblau"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Pastel Blue"
+msgstr "Pastellblau"
+
+#: styles/blue.json
+msgctxt "Color name"
+msgid "Gold"
+msgstr "Gold"
+
+#: styles/blue.json theme.json
+msgctxt "Color name"
+msgid "Alert"
+msgstr "Alarm"
+
+#: styles/red-alert.json
+msgctxt "Style variation name"
+msgid "Red Alert"
+msgstr "Roter Alarm"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Rose"
+msgstr "Rosé"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Light Red"
+msgstr "Hellrot"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Salmon"
+msgstr "Lachs"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Carmine"
+msgstr "Karmin"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Signal Red"
+msgstr "Signalrot"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Brick"
+msgstr "Ziegel"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Rust"
+msgstr "Rost"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Coral"
+msgstr "Koralle"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "Pink"
+msgstr "Rosa"
+
+#: styles/red-alert.json
+msgctxt "Color name"
+msgid "White"
+msgstr "Weiß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Code"
+msgstr "Code"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Klein"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Normal"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Groß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Large"
+msgstr "Sehr groß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr "Riesig"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Antonio"
+msgstr "Antonio"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light Lavender"
+msgstr "Lavendel hell"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Orange"
+msgstr "Orange"
+
+#: theme.json
+msgctxt "Color name"
+msgid "African Violet"
+msgstr "Afrikanisch Violett"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Bluey"
+msgstr "Bluey"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Red"
+msgstr "Rot"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Butterscotch"
+msgstr "Butterscotch"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Almond"
+msgstr "Mandel"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Barley"
+msgstr "Gerste"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Mauve"
+msgstr "Mauve"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "LCARS Gap"
+msgstr "LCARS-Fuge"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr "Klein"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr "Normal"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr "Groß"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Extra Large"
+msgstr "Sehr groß"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page without title"
+msgstr "Seite ohne Titel"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Kopfbereich"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Sidebar (left frame)"
+msgstr "Seitenleiste (Rahmen links)"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Frame top"
+msgstr "Rahmen oben"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Frame bottom (footer)"
+msgstr "Rahmen unten (Fußbereich)"

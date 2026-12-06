@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="StarshipConsole" namespace="StarshipConsoleCS\StarshipConsole" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/squizlabs/PHP_CodeSniffer/master/phpcs.xsd">
+
+    <description>Starship Console Coding Standards</description>
+
+    <!--
+        Only scan files with .php extension.
+    -->
+    <arg name="extensions" value="php" />
+
+    <!--
+        Directories to exclude.
+    -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/dist/*</exclude-pattern>
+    <exclude-pattern>*/releases/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/languages/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+
+    <!-- Use additional rulesets -->
+    <rule ref="WordPress-Docs"/>
+    <rule ref="WordPress-Extra"/>
+    <rule ref="WordPress">
+        <!-- Excluded in favor to match PSR-4-namings of classes. -->
+        <exclude name="WordPress.Files.FileName"/>
+    </rule>
+
+    <!-- Prefixes of this theme. -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="starship_console"/>
+                <element value="StarshipConsole"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Text domain of this theme. -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="starship-console"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Minimum WordPress version. -->
+    <config name="minimum_wp_version" value="6.6"/>
+</ruleset>

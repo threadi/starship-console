@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="starship-console" basedir="." default="help">
+
+    <!-- Include config file containing the slug, the version and the path to composer. -->
+    <loadproperties srcFile="build.properties" />
+
+    <!-- Sets variables, which can later be used. -->
+    <property name="src.dir" location="../" />
+    <property name="build.dir" location="../releases" />
+    <property name="log.dir" location="./" />
+
+    <!-- check for necessary vars -->
+    <fail unless="theme.slug" />
+    <fail unless="theme.version" />
+    <fail unless="composer.path" />
+    <fail message="Do not run as root!">
+        <condition>
+            <equals arg1="root" arg2="${user.name}"/>
+        </condition>
+    </fail>
+
+    <!-- install composer -->
+    <target name="composer-install">
+        <delete file="${log.dir}/composer-install.txt"/>
+        <exec dir="${src.dir}" failonerror="true" executable="${composer.path}" output="${log.dir}/composer-install.txt">
+            <arg line="install --no-interaction"/>
+        </exec>
+    </target>
+
+    <!-- check WCS compatibility -->
+    <target name="check-wcs" depends="composer-install">
+        <exec dir="${src.dir}" failonerror="false" executable="vendor/bin/phpcbf">
+            <arg line="."/>
+        </exec>
+        <exec dir="${src.dir}" failonerror="true" executable="vendor/bin/phpcs">
+            <arg line="."/>
+        </exec>
+    </target>
+
+    <!-- check PHPStan -->
+    <target name="check-phpstan" depends="composer-install">
+        <exec dir="${src.dir}" failonerror="true" executable="vendor/bin/phpstan">
+            <arg line="analyse --no-progress"/>
+        </exec>
+    </target>
+
+    <!-- check PHPCompatibility, like the GitHub Action "Testing" -->
+    <target name="check-php-compatibility" depends="composer-install">
+        <exec dir="${src.dir}" failonerror="true" executable="vendor/bin/phpcs">
+            <arg line="-p app functions.php patterns --standard=PHPCompatibilityWP --runtime-set testVersion 8.2-"/>
+        </exec>
+    </target>
+
+    <!-- generate the autoloader for development -->
+    <target name="autoloader-generation-dev">
+        <delete file="${log.dir}/autoloader-generation-dev.txt"/>
+        <exec dir="${src.dir}" failonerror="true" executable="${composer.path}" output="${log.dir}/autoloader-generation-dev.txt">
+            <arg line="dump-autoload -oa"/>
+        </exec>
+    </target>
+
+    <!-- PHP Unit Tests -->
+    <target name="php-unit-tests" depends="composer-install">
+        <delete file="${log.dir}/php-unit-tests-1.txt"/>
+        <delete file="${log.dir}/php-unit-tests-2.txt"/>
+        <exec dir="${src.dir}" failonerror="true" executable="${composer.path}" output="${log.dir}/php-unit-tests-1.txt">
+            <arg line="test-install-during-build"/>
+        </exec>
+        <exec dir="${src.dir}" failonerror="false" executable="${composer.path}" output="${log.dir}/php-unit-tests-2.txt" resultproperty="php-unit-tests.result">
+            <arg line="test"/>
+        </exec>
+        <fail message="PHP Unit Tests failed, see ${log.dir}/php-unit-tests-2.txt">
+            <condition>
+                <not>
+                    <equals arg1="${php-unit-tests.result}" arg2="0"/>
+                </not>
+            </condition>
+        </fail>
+    </target>
+
+    <!-- init project -->
+    <target name="init" description="Initialize the project" depends="composer-install,autoloader-generation-dev" />
+
+    <!-- create the release-zip with the same script as the GitHub Action "Build release zip" (used by "release-zip" and "build") -->
+    <target name="create-release-zip">
+        <delete file="${build.dir}/${theme.slug}_${theme.version}.zip"/>
+
+        <!-- install the PHP packages without dev packages and generate the release autoloader -->
+        <exec dir="${src.dir}" failonerror="true" executable="bash">
+            <env key="RELEASE_SLUG" value="${theme.slug}"/>
+            <env key="COMPOSER_BIN" value="${composer.path}"/>
+            <arg line="bin/build-release.sh prepare"/>
+        </exec>
+
+        <!-- collect the files of the release in dist/ and set the version number -->
+        <exec dir="${src.dir}" failonerror="true" executable="bash">
+            <env key="RELEASE_SLUG" value="${theme.slug}"/>
+            <env key="COMPOSER_BIN" value="${composer.path}"/>
+            <arg value="bin/build-release.sh"/>
+            <arg value="collect"/>
+            <arg value="${theme.version}"/>
+        </exec>
+
+        <!-- create the zip -->
+        <exec dir="${src.dir}" failonerror="true" executable="bash">
+            <env key="RELEASE_SLUG" value="${theme.slug}"/>
+            <env key="COMPOSER_BIN" value="${composer.path}"/>
+            <arg value="bin/build-release.sh"/>
+            <arg value="zip"/>
+            <arg value="${build.dir}/${theme.slug}_${theme.version}.zip"/>
+        </exec>
+
+        <!-- get the dev packages back for development -->
+        <exec dir="${src.dir}" failonerror="true" executable="bash">
+            <env key="COMPOSER_BIN" value="${composer.path}"/>
+            <arg line="bin/build-release.sh restore"/>
+        </exec>
+        <antcall target="autoloader-generation-dev" />
+    </target>
+
+    <!-- create only the release-zip, without tests and checks -->
+    <target name="release-zip" description="Creates the release-zip without tests and checks" depends="init">
+        <antcall target="create-release-zip" />
+    </target>
+
+    <!-- create release-zip -->
+    <target name="build" description="Builds a new release" depends="init,php-unit-tests,check-phpstan,check-php-compatibility,check-wcs">
+        <!-- the checks above need the dev packages, so the release-zip is created afterwards -->
+        <antcall target="create-release-zip" />
+    </target>
+
+    <target name="help">
+        <java classname="org.apache.tools.ant.Main">
+            <arg value="-projecthelp" />
+            <arg value="-buildfile" />
+            <arg value="build.xml" />
+        </java>
+    </target>
+
+</project>

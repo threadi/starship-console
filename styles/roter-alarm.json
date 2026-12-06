@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Roter Alarm",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Schwarz",
+					"color": "#000000"
+				},
+				{
+					"slug": "contrast",
+					"name": "Rosé",
+					"color": "#ffd6d0"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Hellrot",
+					"color": "#ff5544"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Lachs",
+					"color": "#ff9988"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Karmin",
+					"color": "#cc2222"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Signalrot",
+					"color": "#ff3333"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Ziegel",
+					"color": "#dd4444"
+				},
+				{
+					"slug": "accent-6",
+					"name": "Rost",
+					"color": "#aa3333"
+				},
+				{
+					"slug": "accent-7",
+					"name": "Koralle",
+					"color": "#ff7766"
+				},
+				{
+					"slug": "accent-8",
+					"name": "Rosa",
+					"color": "#ffaaaa"
+				},
+				{
+					"slug": "alert",
+					"name": "Weiß",
+					"color": "#ffffff"
+				}
+			]
+		}
+	}
+}

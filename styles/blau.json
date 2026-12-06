@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Blau (Sternenflotte spät)",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Schwarz",
+					"color": "#000000"
+				},
+				{
+					"slug": "contrast",
+					"name": "Hellblau",
+					"color": "#cfe1ff"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Himmelblau",
+					"color": "#99ccff"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Eisblau",
+					"color": "#ccddff"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Kobalt",
+					"color": "#5566ff"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Königsblau",
+					"color": "#3366cc"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Stahlblau",
+					"color": "#6688cc"
+				},
+				{
+					"slug": "accent-6",
+					"name": "Taubenblau",
+					"color": "#7799bb"
+				},
+				{
+					"slug": "accent-7",
+					"name": "Pastellblau",
+					"color": "#aaccee"
+				},
+				{
+					"slug": "accent-8",
+					"name": "Gold",
+					"color": "#ffcc66"
+				},
+				{
+					"slug": "alert",
+					"name": "Alarm",
+					"color": "#ff3333"
+				}
+			]
+		}
+	}
+}

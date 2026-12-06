@@ -1,0 +1,14 @@
+/.idea
+*.zip
+/vendor/
+/node_modules/
+/dist/
+/releases/
+.phpunit.result.cache
+composer.lock
+.DS_Store
+*.log
+/build/build.properties
+/build/*.txt
+/playwright-report/
+/test-results/

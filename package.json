@@ -1,0 +1,17 @@
+{
+  "name": "starship-console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WordPress block theme in the style of the LCARS interfaces.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@wp-playground/cli": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

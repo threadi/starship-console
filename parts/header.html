@@ -1,0 +1,67 @@
+<!-- wp:group {"metadata":{"name":"LCARS header frame"},"className":"lcars-frame lcars-frame\u002d\u002dheader","style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"stretch"}} -->
+<div class="wp-block-group lcars-frame lcars-frame--header">
+<!-- wp:group {"metadata":{"name":"Left column"},"style":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dside)"},"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"metadata":{"name":"Panel with sound toggle"},"style":{"dimensions":{"minHeight":"clamp(3.5rem, 8vw, 8rem)"},"spacing":{"padding":{"top":"0.35rem","right":"0.35rem","bottom":"0.35rem","left":"0.35rem"}}},"backgroundColor":"accent-2","layout":{"type":"flex","orientation":"vertical","justifyContent":"right","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group has-accent-2-background-color has-background" style="min-height:clamp(3.5rem, 8vw, 8rem);padding-top:0.35rem;padding-right:0.35rem;padding-bottom:0.35rem;padding-left:0.35rem">
+<!-- wp:pattern {"slug":"starship-console/sound-toggle"} /-->
+<!-- wp:pattern {"slug":"starship-console/red-alert-button"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"0.35rem","right":"0.6rem","bottom":"0.35rem","left":"0.6rem"}},"border":{"radius":{"bottomLeft":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dradius-outer)"}},"layout":{"selfStretch":"fill","flexSize":null},"dimensions":{"minHeight":"calc(var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dradius-outer) + var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dbar) + 1rem)"}},"backgroundColor":"accent-3","layout":{"type":"flex","orientation":"vertical","justifyContent":"right","verticalAlignment":"top"}} -->
+<div class="wp-block-group has-accent-3-background-color has-background" style="border-bottom-left-radius:var(--wp--custom--lcars--radius-outer);min-height:calc(var(--wp--custom--lcars--radius-outer) + var(--wp--custom--lcars--bar) + 1rem);padding-top:0.35rem;padding-right:0.6rem;padding-bottom:0.35rem;padding-left:0.6rem">
+<!-- wp:paragraph {"className":"lcars-random","style":{"typography":{"textAlign":"right","lineHeight":"1","textTransform":"uppercase"}},"textColor":"base","fontSize":"x-small"} -->
+<p class="has-base-color has-text-color has-text-align-right has-x-small-font-size lcars-random" style="line-height:1;text-transform:uppercase">02-262411</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"Right column"},"style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"blockGap":"0px"},"dimensions":{"minWidth":"0px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group" style="min-width:0px">
+<!-- wp:group {"metadata":{"name":"Header content"},"style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"padding":{"top":"0.25rem","bottom":"1rem","left":"1.25rem"},"blockGap":"0.75rem"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group" style="padding-top:0.25rem;padding-bottom:1rem;padding-left:1.25rem">
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"starship-console/site-status","args":{"key":"ship_identity"}}},"name":"Ship"},"className":"lcars-ship","style":{"typography":{"textAlign":"right","lineHeight":"1","letterSpacing":"0.06em","textTransform":"uppercase"}},"textColor":"accent-1","fontSize":"x-small"} -->
+<p class="has-accent-1-color has-text-color has-text-align-right has-x-small-font-size lcars-ship" style="line-height:1;letter-spacing:0.06em;text-transform:uppercase">USS Starship Console</p>
+<!-- /wp:paragraph -->
+<!-- wp:site-title {"level":0,"style":{"typography":{"textAlign":"right"}}} /-->
+<!-- wp:group {"metadata":{"name":"Numbers and navigation"},"style":{"spacing":{"blockGap":"1.25rem"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"metadata":{"name":"Number block","blockVisibility":{"viewport":{"mobile":false,"tablet":false}}},"className":"lcars-random","style":{"typography":{"textAlign":"right","lineHeight":"1.25","letterSpacing":"0.04em"}},"textColor":"accent-1","fontSize":"x-small"} -->
+<p class="has-accent-1-color has-text-color has-text-align-right has-x-small-font-size lcars-random" style="line-height:1.25;letter-spacing:0.04em">93 &nbsp; 21509 &nbsp; 585101 &nbsp; 2107853 &nbsp; 33 &nbsp; 0223<br>1853 &nbsp; 68417 &nbsp; 25403 &nbsp; 1220197 &nbsp; 56 &nbsp; 688<br>24109 &nbsp; 80 &nbsp; 31219 &nbsp; 2448725 &nbsp; 04 &nbsp; 28471<br>7 &nbsp; 2048 &nbsp; 752 &nbsp; 30412 &nbsp; 69 &nbsp; 21366<br>7024 &nbsp; 319825 &nbsp; 0684 &nbsp; 98 &nbsp; 41 &nbsp; 8654</p>
+<!-- /wp:paragraph -->
+<!-- wp:navigation {"overlayMenu":"never","className":"lcars-nav","style":{"spacing":{"blockGap":"0.5rem"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"Elbow bottom"},"style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"metadata":{"name":"Inner curve"},"style":{"color":{"gradient":"radial-gradient(circle farthest-side at 100% 0, transparent 98%, var(\u002d\u002dwp\u002d\u002dpreset\u002d\u002dcolor\u002d\u002daccent-3) 100%)"},"dimensions":{"minHeight":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dradius-inner)","minWidth":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dradius-inner)"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group has-background" style="background:radial-gradient(circle farthest-side at 100% 0, transparent 98%, var(--wp--preset--color--accent-3) 100%);min-height:var(--wp--custom--lcars--radius-inner);min-width:var(--wp--custom--lcars--radius-inner)"></div>
+<!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"Header bar"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"},"dimensions":{"minWidth":"100%"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group" style="min-width:100%">
+<!-- wp:group {"style":{"dimensions":{"minHeight":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dbar)"},"layout":{"selfStretch":"fixed","flexSize":"40%"}},"backgroundColor":"accent-3","layout":{"type":"default"}} -->
+<div class="wp-block-group has-accent-3-background-color has-background" style="min-height:var(--wp--custom--lcars--bar)"></div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"dimensions":{"minHeight":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dbar)"},"layout":{"selfStretch":"fixed","flexSize":"4%"}},"backgroundColor":"accent-1","layout":{"type":"default"}} -->
+<div class="wp-block-group has-accent-1-background-color has-background" style="min-height:var(--wp--custom--lcars--bar)"></div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"dimensions":{"minHeight":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dbar)"},"layout":{"selfStretch":"fixed","flexSize":"17%"}},"backgroundColor":"accent-2","layout":{"type":"default"}} -->
+<div class="wp-block-group has-accent-2-background-color has-background" style="min-height:var(--wp--custom--lcars--bar)"></div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"dimensions":{"minHeight":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dbar)"},"layout":{"selfStretch":"fill","flexSize":null}},"backgroundColor":"accent-2","layout":{"type":"default"}} -->
+<div class="wp-block-group has-accent-2-background-color has-background" style="min-height:var(--wp--custom--lcars--bar)"></div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"dimensions":{"minHeight":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dbar)"},"layout":{"selfStretch":"fixed","flexSize":"4%"}},"backgroundColor":"accent-4","layout":{"type":"default"}} -->
+<div class="wp-block-group has-accent-4-background-color has-background" style="min-height:var(--wp--custom--lcars--bar)"></div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

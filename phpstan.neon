@@ -1,0 +1,7 @@
+parameters:
+  level: 8
+  reportUnmatchedIgnoredErrors: false
+  paths:
+    - app
+    - functions.php
+    - patterns

@@ -1,0 +1,30 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"metadata":{"name":"LCARS main frame"},"className":"lcars-frame lcars-frame\u002d\u002dmain","style":{"spacing":{"blockGap":"0px","margin":{"top":"var:preset|spacing|10"}},"dimensions":{"minHeight":"75vh"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"stretch"}} -->
+<div class="wp-block-group lcars-frame lcars-frame--main" style="min-height:75vh;margin-top:var(--wp--preset--spacing--10)">
+<!-- wp:template-part {"slug":"sidebar","className":"lcars-side"} /-->
+<!-- wp:group {"metadata":{"name":"Right column"},"style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"blockGap":"0px"},"dimensions":{"minWidth":"0px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group" style="min-width:0px">
+<!-- wp:template-part {"slug":"frame-top"} /-->
+<!-- wp:group {"metadata":{"name":"Content"},"style":{"layout":{"selfStretch":"fill","flexSize":null},"spacing":{"padding":{"top":"0.5rem","right":"clamp(0.75rem, 3vw, 2.5rem)","bottom":"2rem","left":"clamp(0.75rem, 2.5vw, 2rem)"}}},"layout":{"type":"constrained","justifyContent":"left"},"tagName":"main"} -->
+<main class="wp-block-group" style="padding-top:0.5rem;padding-right:clamp(0.75rem, 3vw, 2.5rem);padding-bottom:2rem;padding-left:clamp(0.75rem, 2.5vw, 2rem)">
+<!-- wp:post-title {"level":1} /-->
+<!-- wp:group {"metadata":{"name":"Post meta"},"style":{"spacing":{"blockGap":"0.4rem 1.25rem"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group">
+<!-- wp:post-date {"format":"d.m.Y"} /-->
+<!-- wp:post-author-name /-->
+<!-- wp:post-terms {"term":"category"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:pattern {"slug":"starship-console/read-aloud"} /-->
+<!-- wp:post-featured-image {"style":{"border":{"radius":{"topLeft":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dradius-inner)","bottomRight":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dlcars\u002d\u002dradius-inner)"}}}} /-->
+<!-- wp:post-content {"layout":{"type":"constrained","justifyContent":"left"}} /-->
+<!-- wp:pattern {"slug":"starship-console/post-footer"} /-->
+<!-- wp:pattern {"slug":"starship-console/comments"} /-->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"frame-bottom"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

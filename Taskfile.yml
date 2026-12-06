@@ -1,0 +1,43 @@
+version: '3'
+
+tasks:
+  default:
+    - task: prepare
+
+  prepare:
+    cmds:
+      - composer install
+      - npm i
+
+  check:
+    cmds:
+      - vendor/bin/phpstan analyse
+      - vendor/bin/phpcbf .
+      - vendor/bin/phpcs .
+
+  test:
+    cmds:
+      - composer test
+      - composer test-multisite
+
+  test_e2e:
+    cmds:
+      - npm run test:e2e
+
+  # creates releases/starship-console_<version>.zip, e.g. with "task build_zip -- 1.0.0".
+  # uses bin/build-release.sh like the GitHub Action "Build release zip", so both create the same zip.
+  build_zip:
+    cmds:
+      # get the dev packages back at the end, also if one of the following steps fails.
+      - defer: bash bin/build-release.sh restore
+      - bash bin/build-release.sh prepare
+      - bash bin/build-release.sh collect {{.CLI_ARGS}}
+      - bash bin/build-release.sh zip releases/starship-console_{{.CLI_ARGS}}.zip
+
+  # runs the checks and creates the release zip, e.g. with "task release -- 1.0.0".
+  release:
+    cmds:
+      - task: prepare
+      - task: check
+      - task: build_zip
+      - echo 'Release file generated'

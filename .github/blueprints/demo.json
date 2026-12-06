@@ -1,0 +1,37 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Starship Console",
+		"description": "Shows the website with the theme Starship Console of the latest release and its demo content.",
+		"author": "threadi",
+		"categories": [ "Theme" ]
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.4",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://github.com/threadi/starship-console/releases/latest/download/starship-console.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "USS Starship Console"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; \\StarshipConsole\\Theme\\Demo::get_instance()->install();"
+		}
+	]
+}

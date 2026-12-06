@@ -1,0 +1,63 @@
+{
+    "name": "threadi/starship-console",
+    "description": "WordPress block theme in the style of the LCARS interfaces.",
+    "type": "wordpress-theme",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Thomas Zwirner",
+            "homepage": "https://www.thomaszwirner.de"
+        }
+    ],
+    "scripts": {
+        "phpstan": "vendor/bin/phpstan clear-result-cache && vendor/bin/phpstan analyze",
+        "phpcs": "vendor/bin/phpcs .",
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpunit"
+        ],
+        "test-multisite": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv WP_MULTISITE=1",
+            "phpunit"
+        ],
+        "test-coverage": "php -d pcov.enabled=1 -d pcov.directory=. vendor/bin/phpunit --coverage-filter app --coverage-filter functions.php --coverage-text",
+        "test-install": "bash bin/install-wp-tests.sh wordpress_test root 'debian' 127.0.0.1 latest",
+        "test-install-during-build": "bash bin/install-wp-tests.sh wordpress_test root 'debian' 127.0.0.1 latest false true"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        },
+        "optimize-autoloader": true,
+        "classmap-authoritative": true,
+        "prepend-autoloader": false,
+        "platform-check": false
+    },
+    "autoload": {
+        "psr-4": {
+            "StarshipConsole\\": "app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "StarshipConsole\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.4.1",
+        "automattic/vipwpcs": "^3.1",
+        "phpstan/phpstan": "^2.2",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "phpstan/extension-installer": "^1.4",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "yoast/phpunit-polyfills": "^1.0",
+        "wp-phpunit/wp-phpunit": "^7.1"
+    },
+    "require": {
+        "php": ">=8.2",
+        "threadi/easy-settings-for-wordpress": "^3.11"
+    }
+}

@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "LCARS Bracket",
+	"slug": "lcars-bracket",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"border": {
+			"left": {
+				"color": "var:preset|color|accent-3",
+				"style": "solid",
+				"width": "var(--wp--custom--lcars--bar)"
+			},
+			"radius": {
+				"topLeft": "var(--wp--custom--lcars--radius-inner)",
+				"bottomLeft": "var(--wp--custom--lcars--radius-inner)"
+			}
+		},
+		"spacing": {
+			"padding": {
+				"top": "0.75rem",
+				"right": "0.5rem",
+				"bottom": "0.75rem",
+				"left": "1.5rem"
+			}
+		}
+	}
+}

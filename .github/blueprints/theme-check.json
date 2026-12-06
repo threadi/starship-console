@@ -1,0 +1,15 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "preferredVersions": { "php": "8.4", "wp": "latest" },
+    "login": true,
+    "steps": [
+        {
+            "step": "activateTheme",
+            "themeFolderName": "starship-console"
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php require_once '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/admin.php'; require '/wordpress/wp-content/plugins/theme-check/checkbase.php'; $theme = wp_get_theme( 'starship-console' ); run_themechecks_against_theme( $theme, 'starship-console' ); global $themechecks; $messages = array(); foreach ( $themechecks as $check ) { if ( $check instanceof themecheck ) { $messages = array_merge( $messages, (array) $check->getError() ); } } $lines = array(); foreach ( array_unique( $messages ) as $message ) { $lines[] = trim( (string) preg_replace( '/\\s+/', ' ', html_entity_decode( wp_strip_all_tags( $message ), ENT_QUOTES ) ) ); } file_put_contents( '/wordpress/wp-content/theme-check-result/result.txt', implode( PHP_EOL, $lines ) . PHP_EOL . 'THEME_CHECK_DONE' . PHP_EOL );"
+        }
+    ]
+}

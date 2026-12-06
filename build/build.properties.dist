@@ -1,0 +1,8 @@
+# Theme-Slug
+theme.slug=starship-console
+
+# version number to use
+theme.version=
+
+# set path to composer-binary
+composer.path=

@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Red Alert",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Black",
+					"color": "#000000"
+				},
+				{
+					"slug": "contrast",
+					"name": "Rose",
+					"color": "#ffd6d0"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Light Red",
+					"color": "#ff5544"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Salmon",
+					"color": "#ff9988"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Carmine",
+					"color": "#cc2222"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Signal Red",
+					"color": "#ff3333"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Brick",
+					"color": "#dd4444"
+				},
+				{
+					"slug": "accent-6",
+					"name": "Rust",
+					"color": "#aa3333"
+				},
+				{
+					"slug": "accent-7",
+					"name": "Coral",
+					"color": "#ff7766"
+				},
+				{
+					"slug": "accent-8",
+					"name": "Pink",
+					"color": "#ffaaaa"
+				},
+				{
+					"slug": "alert",
+					"name": "White",
+					"color": "#ffffff"
+				}
+			]
+		}
+	}
+}

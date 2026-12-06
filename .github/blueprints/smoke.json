@@ -1,0 +1,15 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "preferredVersions": { "php": "8.4", "wp": "latest" },
+    "login": true,
+    "steps": [
+        {
+            "step": "activateTheme",
+            "themeFolderName": "starship-console"
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php require_once '/wordpress/wp-load.php'; if ( 'starship-console' !== get_template() ) { throw new Exception( 'theme not active' ); } if ( str_starts_with( wp_get_theme()->get( 'Version' ), '@@' ) ) { throw new Exception( 'version number not set' ); } if ( ! \\StarshipConsole\\Theme\\Settings::get_instance()->is_package_available() ) { throw new Exception( 'package for the settings missing' ); } $header = do_blocks( '<!-- wp:template-part {\"slug\":\"header\",\"theme\":\"starship-console\"} /-->' ); if ( ! str_contains( $header, 'lcars-nav' ) ) { throw new Exception( 'header does not render' ); } if ( ! \\StarshipConsole\\Theme\\Demo::get_instance()->install() || ! \\StarshipConsole\\Theme\\Demo::get_instance()->remove() ) { throw new Exception( 'demo content failed' ); } file_put_contents( '/wordpress/wp-content/themes/starship-console/smoke-result.txt', 'SMOKE_OK' );"
+        }
+    ]
+}

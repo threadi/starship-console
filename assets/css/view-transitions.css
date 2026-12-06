@@ -1,0 +1,43 @@
+/**
+ * Starship Console – page transitions (Appearance → Starship Console → Extras).
+ *
+ * In browsers with cross-document View Transitions the content is wiped out and in like on a console;
+ * the frame stays. Other browsers and visitors who prefer reduced motion change pages as usual.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	.lcars-frame--main main {
+		view-transition-name: lcars-content;
+	}
+
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
+
+	::view-transition-old(lcars-content) {
+		animation: 0.28s steps(5, end) both lcars-wipe-out;
+	}
+
+	::view-transition-new(lcars-content) {
+		animation: 0.42s steps(8, end) 0.05s both lcars-wipe-in;
+	}
+}
+
+@keyframes lcars-wipe-out {
+	to {
+		clip-path: inset(0 0 100% 0);
+	}
+}
+
+@keyframes lcars-wipe-in {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
