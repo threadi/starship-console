@@ -344,6 +344,14 @@ test('The Konami code starts the warp jump', async ({ page, wp }) => {
     await page.clock.fastForward(3000);
     await expect(warp).toHaveCount(0);
 
+    // with capital letters: Shift does not interrupt the code.
+    for (const key of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'Shift+B', 'Shift+A']) {
+        await page.keyboard.press(key);
+    }
+    await expect(warp).toBeVisible();
+    await page.clock.fastForward(3000);
+    await expect(warp).toHaveCount(0);
+
     // not while typing.
     await page.goto(`${wp.url}/unknown-coordinates/`);
     await page.locator('main input[type="search"]').focus();

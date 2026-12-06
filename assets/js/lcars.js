@@ -1010,6 +1010,10 @@ function initEasterEggs() {
 		if ( event.target.closest?.( 'input, textarea, select, [contenteditable="true"]' ) ) {
 			return;
 		}
+		// Modifier keys (e.g. Shift for a capital B) and held keys do not count.
+		if ( event.repeat || [ 'Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock' ].includes( event.key ) ) {
+			return;
+		}
 		const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
 		if ( key === KONAMI[ konamiPosition ] ) {
 			konamiPosition++;
