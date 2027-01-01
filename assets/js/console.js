@@ -1,15 +1,15 @@
 /**
- * Starship Console – LCARS behavior on the front end.
+ * Starship Console – Console behavior on the front end.
  *
  * 1. Navigation: instead of dropdowns, the row of buttons is rearranged.
  *    Clicking a menu item with sub-items shows its sub-items as a new row,
- *    together with “Back” and the parent item as a link.
+ *    together with "Back" and the parent item as a link.
  *    Without JavaScript, the regular (black) submenus remain.
  * 2. Sounds: short signal tones on clicks on controls, generated in the
  *    browser (Web Audio API, no audio files). Can be switched off with a
- *    button that has the CSS class “lcars-sound-toggle”.
- * 3. Random numbers in elements with the CSS class “lcars-random”.
- * 4. Extras: stardate clock, red alert, “Computer, …” search, read aloud,
+ *    button that has the CSS class "starship-sound-toggle".
+ * 3. Random numbers in elements with the CSS class "starship-random".
+ * 4. Extras: stardate clock, red alert, "Computer, …" search, read aloud,
  *    bridge hum, status messages and easter eggs (warp jump, self-destruct).
  *
  * All features can be configured under Appearance → Starship Console.
@@ -46,7 +46,7 @@ const CONFIG = ( () => {
 			menu: 'Menu',
 			soundOn: 'Sound: on',
 			soundOff: 'Sound: off',
-			stardate: 'Stardate %s',
+			stardate: 'Mission date %s',
 			redAlert: 'Red alert',
 			cancelAlert: 'Cancel alert',
 			redAlertActive: 'Red alert! All hands to battle stations.',
@@ -58,12 +58,12 @@ const CONFIG = ( () => {
 			stopReading: 'Computer, stop',
 			selfDestruct: 'Self-destruct in %d seconds',
 			selfDestructCancel: 'Self-destruct sequence aborted.',
-			engage: 'Warp 9 – engage!',
+			engage: 'Light speed – go!',
 			statusMessages: [],
 		},
 	};
 	try {
-		const el = document.getElementById( 'wp-script-module-data-starship-console-lcars' );
+		const el = document.getElementById( 'wp-script-module-data-starship-console-frontend' );
 		const data = el ? JSON.parse( el.textContent ) : {};
 		return { ...defaults, ...data, i18n: { ...defaults.i18n, ...( data.i18n || {} ) } };
 	} catch ( e ) {
@@ -192,13 +192,13 @@ const CONTROL_SELECTOR =
 	'a[href], button, input[type="submit"], input[type="button"], input[type="reset"], input[type="checkbox"], input[type="radio"], select, summary, [role="button"]';
 
 function toneFor( el ) {
-	if ( el.closest( '.lcars-sound-toggle, .lcars-red-alert-toggle' ) ) {
+	if ( el.closest( '.starship-sound-toggle, .starship-red-alert-toggle' ) ) {
 		return null; // These buttons play their own tones.
 	}
 	if ( CONFIG.computerSearch && el.closest( 'form.wp-block-search' ) && el.matches( 'button, input[type="submit"]' ) ) {
 		return null; // The search confirms with its own tone when the form is sent.
 	}
-	if ( el.closest( '.lcars-nav' ) ) {
+	if ( el.closest( '.starship-nav' ) ) {
 		return TONES.nav;
 	}
 	if ( el.matches( 'a[href]' ) && ! el.matches( '.wp-element-button, .wp-block-button__link' ) ) {
@@ -256,7 +256,7 @@ function playAndFollow( event, link, tone ) {
 document.addEventListener( 'click', ( event ) => {
 	// The rearranged navigation plays its own tones. composedPath() also works
 	// if the row of buttons has already been replaced during the click.
-	if ( event.composedPath().some( ( node ) => node.classList?.contains( 'lcars-nav-row' ) ) ) {
+	if ( event.composedPath().some( ( node ) => node.classList?.contains( 'starship-nav-row' ) ) ) {
 		return;
 	}
 	const el = event.target.closest( CONTROL_SELECTOR );
@@ -275,7 +275,7 @@ document.addEventListener( 'click', ( event ) => {
 } );
 
 function initSoundToggles() {
-	document.querySelectorAll( '.lcars-sound-toggle' ).forEach( ( wrapper ) => {
+	document.querySelectorAll( '.starship-sound-toggle' ).forEach( ( wrapper ) => {
 		const control = wrapper.matches( 'button, a' ) ? wrapper : wrapper.querySelector( 'button, a' );
 		if ( ! control ) {
 			return;
@@ -376,18 +376,18 @@ function initNavigation( nav ) {
 	}
 
 	const row = document.createElement( 'ul' );
-	row.className = original.className + ' lcars-nav-row';
+	row.className = original.className + ' starship-nav-row';
 	row.setAttribute( 'aria-label', original.getAttribute( 'aria-label' ) || CONFIG.i18n.menu );
 	original.hidden = true;
 	original.after( row );
-	nav.classList.add( 'lcars-js' );
+	nav.classList.add( 'starship-js' );
 
 	const stack = findCurrentPath( tree ) || [];
 
 	const pill = ( className, inner, index ) => {
 		const li = document.createElement( 'li' );
 		li.className = 'wp-block-navigation-item ' + className;
-		li.style.setProperty( '--lcars-i', index );
+		li.style.setProperty( '--starship-i', index );
 		li.append( inner );
 		return li;
 	};
@@ -420,8 +420,8 @@ function initNavigation( nav ) {
 				TONES.back();
 				render( true );
 			} );
-			nodes.push( pill( 'lcars-back', back, i++ ) );
-			nodes.push( pill( 'lcars-parent' + ( parent.current ? ' current-menu-item' : '' ), linkEl( parent ), i++ ) );
+			nodes.push( pill( 'starship-back', back, i++ ) );
+			nodes.push( pill( 'starship-parent' + ( parent.current ? ' current-menu-item' : '' ), linkEl( parent ), i++ ) );
 		}
 
 		for ( const item of level ) {
@@ -436,7 +436,7 @@ function initNavigation( nav ) {
 					TONES.open();
 					render( true );
 				} );
-				nodes.push( pill( 'lcars-has-sub', btn, i++ ) );
+				nodes.push( pill( 'starship-has-sub', btn, i++ ) );
 			} else {
 				nodes.push( pill( item.current ? 'current-menu-item' : '', linkEl( item ), i++ ) );
 			}
@@ -488,11 +488,11 @@ function controlOf( wrapper ) {
  * @param {string} text The message.
  */
 function announce( text ) {
-	let region = document.getElementById( 'lcars-announcer' );
+	let region = document.getElementById( 'starship-announcer' );
 	if ( ! region ) {
 		region = document.createElement( 'div' );
-		region.id = 'lcars-announcer';
-		region.className = 'lcars-sr-only';
+		region.id = 'starship-announcer';
+		region.className = 'starship-sr-only';
 		region.setAttribute( 'aria-live', 'assertive' );
 		document.body.append( region );
 	}
@@ -545,22 +545,22 @@ function siteDateParts( date ) {
 
 /**
  * Format a date as stardate, with the same formula as PHP (Site_Status::format_stardate()):
- * 1000 units per year, 1987 (the first season of TNG) starts at 41000.
+ * 1000 units per year, counted from 1970.
  *
  * @param {Date} date The date.
- * @return {string} The stardate, e.g. "47634.4".
+ * @return {string} The stardate, e.g. "23634.4".
  */
 function formatStardate( date ) {
 	const { year, month, day, hour, minute } = siteDateParts( date );
 	const dayOfYear = ( Date.UTC( year, month - 1, day ) - Date.UTC( year, 0, 1 ) ) / 86400000;
 	const days = ( year % 4 === 0 && year % 100 !== 0 ) || year % 400 === 0 ? 366 : 365;
 	const progress = ( dayOfYear + ( hour * 60 + minute ) / 1440 ) / days;
-	const stardate = ( year - 1946 ) * 1000 + Math.floor( progress * 10000 ) / 10;
+	const stardate = ( year - 1970 ) * 1000 + Math.floor( progress * 10000 ) / 10;
 	return stardate.toFixed( 1 ).replace( '.', CONFIG.decimalPoint || '.' );
 }
 
 function initStardateClock() {
-	const clocks = document.querySelectorAll( '.lcars-stardate-clock' );
+	const clocks = document.querySelectorAll( '.starship-stardate-clock' );
 	if ( ! CONFIG.stardateClock || ! clocks.length ) {
 		return;
 	}
@@ -587,7 +587,7 @@ let redAlertTimer = null;
  * @return {boolean} Whether a red alert is active.
  */
 function redAlertActive() {
-	return document.body.classList.contains( 'lcars-red-alert' ) || document.body.classList.contains( 'lcars-alert-red' );
+	return document.body.classList.contains( 'starship-red-alert' ) || document.body.classList.contains( 'starship-alert-red' );
 }
 
 /**
@@ -595,7 +595,7 @@ function redAlertActive() {
  */
 function renderRedAlertButtons() {
 	const on = redAlertActive();
-	document.querySelectorAll( '.lcars-red-alert-toggle' ).forEach( ( wrapper ) => {
+	document.querySelectorAll( '.starship-red-alert-toggle' ).forEach( ( wrapper ) => {
 		const control = controlOf( wrapper );
 		if ( control ) {
 			control.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
@@ -613,15 +613,15 @@ function renderRedAlertButtons() {
 function setRedAlert( on ) {
 	window.clearTimeout( redAlertTimer );
 	if ( on ) {
-		document.body.classList.add( 'lcars-red-alert' );
+		document.body.classList.add( 'starship-red-alert' );
 		announce( CONFIG.i18n.redAlertActive );
 		TONES.klaxon();
 		redAlertTimer = window.setTimeout( () => {
-			document.body.classList.remove( 'lcars-red-alert' );
+			document.body.classList.remove( 'starship-red-alert' );
 			renderRedAlertButtons();
 		}, RED_ALERT_SECONDS * 1000 );
 	} else {
-		document.body.classList.remove( 'lcars-red-alert', 'lcars-alert-red', 'lcars-alert-yellow' );
+		document.body.classList.remove( 'starship-red-alert', 'starship-alert-red', 'starship-alert-yellow' );
 		announce( CONFIG.i18n.alertCancelled );
 		TONES.back();
 	}
@@ -632,7 +632,7 @@ function initRedAlert() {
 	if ( ! CONFIG.redAlert ) {
 		return;
 	}
-	document.querySelectorAll( '.lcars-red-alert-toggle' ).forEach( ( wrapper ) => {
+	document.querySelectorAll( '.starship-red-alert-toggle' ).forEach( ( wrapper ) => {
 		const control = controlOf( wrapper );
 		if ( control ) {
 			control.addEventListener( 'click', ( event ) => {
@@ -659,7 +659,7 @@ function initComputerSearch() {
 		const label = button ? button.innerHTML : '';
 
 		form.addEventListener( 'submit', ( event ) => {
-			if ( form.dataset.lcarsSending ) {
+			if ( form.dataset.starshipSending ) {
 				return;
 			}
 			if ( button ) {
@@ -671,14 +671,14 @@ function initComputerSearch() {
 			TONES.acknowledge();
 			if ( soundEnabled() && CONFIG.delay > 0 ) {
 				event.preventDefault();
-				form.dataset.lcarsSending = '1';
+				form.dataset.starshipSending = '1';
 				window.setTimeout( () => form.submit(), CONFIG.delay + 150 );
 			}
 		} );
 
 		// Coming back with the back button: show the button as before.
 		window.addEventListener( 'pageshow', () => {
-			delete form.dataset.lcarsSending;
+			delete form.dataset.starshipSending;
 			if ( button ) {
 				button.classList.remove( 'is-working' );
 				button.innerHTML = label;
@@ -746,11 +746,11 @@ function readableText( scope ) {
 /**
  * Return a voice installed on the device for the language of the page, if there is one.
  *
- * Some browsers (e.g. Chrome) also offer online voices of their vendor, which send the text to its servers;
- * voices of the device are preferred.
+ * Some browsers (e.g. Chrome) also offer online voices of their vendor, which send the text to its servers.
+ * They are never used.
  *
  * @param {SpeechSynthesis} synth The speech output.
- * @return {SpeechSynthesisVoice|null} The voice, or null for the default voice of the browser.
+ * @return {SpeechSynthesisVoice|null} The voice, or null if the device has none.
  */
 function localVoice( synth ) {
 	const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : [];
@@ -765,7 +765,7 @@ function localVoice( synth ) {
 }
 
 function initReadAloud() {
-	const wrappers = document.querySelectorAll( '.lcars-read-aloud' );
+	const wrappers = document.querySelectorAll( '.starship-read-aloud' );
 	if ( ! wrappers.length ) {
 		return;
 	}
@@ -778,7 +778,10 @@ function initReadAloud() {
 
 	let reading = false;
 	const render = () => {
+		// Without a voice of the device there is no button. Some browsers load their voices later (see below).
+		const available = !! localVoice( synth );
 		wrappers.forEach( ( wrapper ) => {
+			wrapper.style.display = available ? '' : 'none';
 			const control = controlOf( wrapper );
 			if ( control ) {
 				control.setAttribute( 'aria-pressed', reading ? 'true' : 'false' );
@@ -803,20 +806,22 @@ function initReadAloud() {
 				stop();
 				return;
 			}
+			const voice = localVoice( synth );
+			if ( ! voice ) {
+				render();
+				return;
+			}
 			const chunks = splitIntoChunks( readableText( wrapper.closest( 'main, article' ) || document ) );
 			if ( ! chunks.length ) {
 				return;
 			}
 			synth.cancel();
-			const voice = localVoice( synth );
 			reading = true;
 			render();
 			chunks.forEach( ( chunk, index ) => {
 				const utterance = new window.SpeechSynthesisUtterance( chunk );
 				utterance.lang = document.documentElement.lang || '';
-				if ( voice ) {
-					utterance.voice = voice;
-				}
+				utterance.voice = voice;
 				if ( index === chunks.length - 1 ) {
 					utterance.onend = () => {
 						reading = false;
@@ -832,6 +837,7 @@ function initReadAloud() {
 		} );
 	} );
 	render();
+	synth.addEventListener?.( 'voiceschanged', render );
 	window.addEventListener( 'pagehide', () => synth.cancel() );
 }
 
@@ -910,7 +916,7 @@ function stopHum() {
 /* -------------------------------------------------------- Status messages */
 
 function initStatusMessages() {
-	const elements = document.querySelectorAll( '.lcars-status-messages' );
+	const elements = document.querySelectorAll( '.starship-status-messages' );
 	const messages = CONFIG.i18n.statusMessages || [];
 	if ( ! CONFIG.statusMessages || ! elements.length || ! messages.length ) {
 		return;
@@ -939,18 +945,18 @@ const KONAMI = [ 'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'A
 let konamiPosition = 0;
 
 /**
- * Jump to warp: stars streak past, with a rising tone.
+ * Jump to light speed: stars streak past, with a rising tone.
  */
 function warp() {
-	if ( document.querySelector( '.lcars-warp' ) ) {
+	if ( document.querySelector( '.starship-warp' ) ) {
 		return;
 	}
 	TONES.warp();
 	const overlay = document.createElement( 'div' );
-	overlay.className = 'lcars-warp';
+	overlay.className = 'starship-warp';
 	overlay.setAttribute( 'aria-hidden', 'true' );
 	const label = document.createElement( 'p' );
-	label.className = 'lcars-warp__label';
+	label.className = 'starship-warp__label';
 	label.textContent = CONFIG.i18n.engage;
 
 	let frame = 0;
@@ -1026,7 +1032,7 @@ function initEasterEggs() {
 		}
 	} );
 
-	document.querySelectorAll( '.lcars-self-destruct' ).forEach( ( element ) => {
+	document.querySelectorAll( '.starship-self-destruct' ).forEach( ( element ) => {
 		let seconds = 10;
 		const tick = () => {
 			if ( seconds > 0 ) {
@@ -1045,11 +1051,11 @@ function initEasterEggs() {
 /* --------------------------------------------------------- Random numbers */
 
 /**
- * Re-roll the digits in elements with the CSS class “lcars-random”.
- * Format and length stay the same. A leading panel number such as “03-”
+ * Re-roll the digits in elements with the CSS class "starship-random".
+ * Format and length stay the same. A leading panel number such as "03-"
  * is kept so that the panels keep their order.
  *
- * @param {Element} root Element with the class lcars-random.
+ * @param {Element} root Element with the class starship-random.
  */
 function randomizeDigits( root ) {
 	const walker = document.createTreeWalker( root, NodeFilter.SHOW_TEXT );
@@ -1071,10 +1077,10 @@ function randomizeDigits( root ) {
 
 function init() {
 	if ( CONFIG.randomNumbers ) {
-		document.querySelectorAll( '.lcars-random' ).forEach( randomizeDigits );
+		document.querySelectorAll( '.starship-random' ).forEach( randomizeDigits );
 	}
 	if ( CONFIG.navMode === 'rearrange' ) {
-		document.querySelectorAll( '.wp-block-navigation.lcars-nav' ).forEach( initNavigation );
+		document.querySelectorAll( '.wp-block-navigation.starship-nav' ).forEach( initNavigation );
 	}
 	initSoundToggles();
 	initStardateClock();

@@ -53,13 +53,13 @@ async function checkContrast(page, elements): Promise<string[]> {
 // @ts-ignore
 test('Navigation is readable on hover and focus, on both levels', async ({ page, wp }) => {
     await page.goto(`${wp.url}/`);
-    const entries = page.locator('nav.lcars-nav .lcars-nav-row .wp-block-navigation-item__content');
+    const entries = page.locator('nav.starship-nav .starship-nav-row .wp-block-navigation-item__content');
 
     // first level.
     expect(await checkContrast(page, entries)).toEqual([]);
 
     // second level.
-    await page.locator('nav.lcars-nav .lcars-nav-row').getByRole('button', { name: 'Engineering' }).click();
+    await page.locator('nav.starship-nav .starship-nav-row').getByRole('button', { name: 'Engineering' }).click();
     expect(await checkContrast(page, entries)).toEqual([]);
 });
 
@@ -67,11 +67,11 @@ test('Navigation is readable on hover and focus, on both levels', async ({ page,
 test('Buttons, labels and the sound toggle are readable', async ({ page, wp }) => {
     await page.goto(`${wp.url}/`);
 
-    expect(await checkContrast(page, page.locator('.lcars-sound-toggle button'))).toEqual([]);
-    expect(await checkContrast(page, page.locator('.is-style-lcars-block .wp-block-button__link'))).toEqual([]);
+    expect(await checkContrast(page, page.locator('.starship-sound-toggle button'))).toEqual([]);
+    expect(await checkContrast(page, page.locator('.is-style-starship-block .wp-block-button__link'))).toEqual([]);
 
     // labels are no controls: only their normal state.
-    const labels = page.locator('.is-style-lcars-label');
+    const labels = page.locator('.is-style-starship-label');
     const problems: string[] = [];
     for (let i = 0; i < (await labels.count()); i++) {
         const result = await contrastOf(labels.nth(i));

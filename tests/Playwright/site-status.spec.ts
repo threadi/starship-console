@@ -1,5 +1,5 @@
 /**
- * The pattern "LCARS status panel (live)" with the block bindings source "starship-console/site-status".
+ * The pattern "Console status panel (live)" with the block bindings source "starship-console/site-status".
  */
 import { test, expect } from './fixtures';
 
@@ -39,9 +39,9 @@ test('Visitors see the content values, but no versions', async ({ browser, wp })
     await page.goto(pageUrl);
     await expect(page.locator('body')).not.toHaveClass(/logged-in/);
 
-    const panel = page.locator('.is-style-lcars-bracket', { hasText: 'Site status' });
+    const panel = page.locator('.is-style-starship-bracket', { hasText: 'Site status' });
     await expect(panel).toBeVisible();
-    await expect(panel).toContainText('Warp core');
+    await expect(panel).toContainText('Main reactor');
 
     // versions and updates are hidden.
     const html = await panel.innerHTML();
@@ -58,7 +58,7 @@ test('Visitors see the content values, but no versions', async ({ browser, wp })
 // @ts-ignore
 test('Administrators see the versions', async ({ page, wp }) => {
     await page.goto(pageUrl);
-    const panel = page.locator('.is-style-lcars-bracket', { hasText: 'Site status' });
+    const panel = page.locator('.is-style-starship-bracket', { hasText: 'Site status' });
     await expect(panel).toContainText(await wp.php("echo get_bloginfo( 'version' );"));
     await expect(panel).toContainText(await wp.php('echo PHP_VERSION;'));
     await expect(panel.getByText('Access denied')).toHaveCount(0);
@@ -85,7 +85,7 @@ test('The editor shows the values and offers the fields', async ({ page, wp }) =
     await page.goto(wp.adminUrl(`post.php?post=${pageId}&action=edit`));
     const canvas = page.frameLocator('iframe[name="editor-canvas"]');
     await expect(canvas.getByText(version, { exact: true })).toBeVisible();
-    await expect(canvas.getByText('Warp core')).toBeVisible();
+    await expect(canvas.getByText('Main reactor')).toBeVisible();
 
     // all blocks of the pattern are valid.
     const invalid = await page.evaluate(() => {

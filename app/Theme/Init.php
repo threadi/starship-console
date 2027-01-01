@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Almost everything comes from theme.json, the templates and the block style files in styles/blocks/.
  * The PHP code only loads the translations, the additional CSS, the script for navigation, sounds and
- * random numbers, the theme settings, the demo content, the pattern category and the updates.
+ * random numbers, the theme settings and the pattern category.
  */
 class Init {
 
@@ -61,11 +61,10 @@ class Init {
 
 		Assets::get_instance()->init();
 		Settings::get_instance()->init();
-		Demo::get_instance()->init();
 		Patterns::get_instance()->init();
 		Site_Status::get_instance()->init();
 		Extras::get_instance()->init();
-		Updates::get_instance()->init();
+		Legacy_Markup::get_instance()->init();
 	}
 
 	/**
@@ -75,6 +74,6 @@ class Init {
 	 */
 	public function setup(): void {
 		load_theme_textdomain( Helper::SLUG, get_template_directory() . '/languages' );
-		add_editor_style( 'assets/css/lcars.css' );
+		add_editor_style( 'assets/css/console.css' );
 	}
 }

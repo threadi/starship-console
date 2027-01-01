@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 use WP_HTML_Tag_Processor;
 
 /**
- * Object for the extras which need PHP. The behavior in the browser is in assets/js/lcars.js.
+ * Object for the extras which need PHP. The behavior in the browser is in assets/js/console.js.
  *
  * Every extra can be switched off under Appearance → Starship Console → Ship and Extras.
  */
@@ -21,7 +21,7 @@ class Extras {
 	/**
 	 * Name of the block style for dates shown as stardate.
 	 */
-	public const STARDATE_STYLE = 'lcars-stardate';
+	public const STARDATE_STYLE = 'starship-stardate';
 
 	/**
 	 * Handle of the stylesheet for the page transitions.
@@ -80,7 +80,7 @@ class Extras {
 	}
 
 	/**
-	 * Register the block style "Stardate" for the date block.
+	 * Register the block style "Mission date" for the date block.
 	 *
 	 * @return void
 	 */
@@ -89,7 +89,7 @@ class Extras {
 			'core/post-date',
 			array(
 				'name'  => self::STARDATE_STYLE,
-				'label' => __( 'Stardate', 'starship-console' ),
+				'label' => __( 'Mission date', 'starship-console' ),
 			)
 		);
 	}
@@ -100,12 +100,12 @@ class Extras {
 	 * @return string
 	 */
 	public function get_ship_name(): string {
-		$name = trim( (string) get_option( 'starship_console_ship_name', '' ) );
+		$name = trim( (string) Settings::get_instance()->get( 'ship_name' ) );
 		return '' !== $name ? $name : $this->get_default_ship_name();
 	}
 
 	/**
-	 * Return the default name of the ship: the site title with the prefix "USS" (if it has no prefix yet).
+	 * Return the default name of the ship: the site title with the prefix "Starship" (if it has no prefix yet).
 	 *
 	 * @return string
 	 */
@@ -114,10 +114,10 @@ class Extras {
 		if ( '' === $title ) {
 			$title = 'Starship Console';
 		}
-		if ( 1 === preg_match( '/^(USS|U\.S\.S\.)\s/i', $title ) ) {
+		if ( 1 === preg_match( '/^Starship\s/i', $title ) ) {
 			return $title;
 		}
-		return 'USS ' . $title;
+		return 'Starship ' . $title;
 	}
 
 	/**
@@ -126,7 +126,7 @@ class Extras {
 	 * @return string
 	 */
 	public function get_ship_registry(): string {
-		$registry = trim( (string) get_option( 'starship_console_ship_registry', '' ) );
+		$registry = trim( (string) Settings::get_instance()->get( 'ship_registry' ) );
 		return '' !== $registry ? $registry : $this->get_default_ship_registry();
 	}
 
@@ -136,7 +136,7 @@ class Extras {
 	 * @return string
 	 */
 	public function get_default_ship_registry(): string {
-		return 'NCC-' . ( crc32( (string) home_url() ) % 90000 + 10000 );
+		return 'SC-' . ( crc32( (string) home_url() ) % 90000 + 10000 );
 	}
 
 	/**
@@ -162,7 +162,7 @@ class Extras {
 	}
 
 	/**
-	 * Show a date block as stardate: with the block style "Stardate" or for all dates (setting).
+	 * Show a date block as stardate: with the block style "Mission date" or for all dates (setting).
 	 *
 	 * The date stays in the attribute "datetime" and is shown as tooltip.
 	 *
@@ -195,10 +195,10 @@ class Extras {
 			$date = trim( $matches[1] );
 		}
 		$tags->set_attribute( 'title', html_entity_decode( $date, ENT_QUOTES ) );
-		$tags->add_class( 'lcars-stardate' );
+		$tags->add_class( 'starship-stardate' );
 
-		/* translators: %s: a stardate, e.g. 47634.4 */
-		$stardate = sprintf( __( 'Stardate %s', 'starship-console' ), Site_Status::get_instance()->format_stardate( $timestamp ) );
+		/* translators: %s: a stardate, e.g. 23634.4 */
+		$stardate = sprintf( __( 'Mission date %s', 'starship-console' ), Site_Status::get_instance()->format_stardate( $timestamp ) );
 
 		return (string) preg_replace_callback(
 			'#(<time\b[^>]*>(?:\s*<a\b[^>]*>)?)[^<]*#',
@@ -209,9 +209,9 @@ class Extras {
 	}
 
 	/**
-	 * Fill the stardate clock (paragraph with the CSS class "lcars-stardate-clock") with the current stardate.
+	 * Fill the stardate clock (paragraph with the CSS class "starship-stardate-clock") with the current stardate.
 	 *
-	 * The browser keeps the clock running (assets/js/lcars.js).
+	 * The browser keeps the clock running (assets/js/console.js).
 	 *
 	 * @param string              $block_content The HTML of the block.
 	 * @param array<string,mixed> $block         The block.
@@ -220,12 +220,12 @@ class Extras {
 	 */
 	public function fill_stardate_clock( string $block_content, array $block ): string {
 		$class_name = $block['attrs']['className'] ?? '';
-		if ( ! is_string( $class_name ) || ! str_contains( $class_name, 'lcars-stardate-clock' ) ) {
+		if ( ! is_string( $class_name ) || ! str_contains( $class_name, 'starship-stardate-clock' ) ) {
 			return $block_content;
 		}
 
-		/* translators: %s: a stardate, e.g. 47634.4 */
-		$text = sprintf( __( 'Stardate %s', 'starship-console' ), Site_Status::get_instance()->format_stardate( time() ) );
+		/* translators: %s: a stardate, e.g. 23634.4 */
+		$text = sprintf( __( 'Mission date %s', 'starship-console' ), Site_Status::get_instance()->format_stardate( time() ) );
 		return (string) preg_replace( '#(<p\b[^>]*>).*?(</p>)#s', '$1' . esc_html( $text ) . '$2', $block_content, 1 );
 	}
 
@@ -267,7 +267,7 @@ class Extras {
 	public function add_alert_class( array $classes ): array {
 		$level = $this->get_alert_level();
 		if ( '' !== $level ) {
-			$classes[] = 'lcars-alert-' . $level;
+			$classes[] = 'starship-alert-' . $level;
 		}
 		return $classes;
 	}
@@ -315,8 +315,8 @@ class Extras {
 			'window.starshipConsoleStardate = ' . wp_json_encode(
 				array(
 					'all'          => Settings::get_instance()->is_enabled( 'stardate_posts' ),
-					/* translators: %s: a stardate, e.g. 47634.4 */
-					'label'        => __( 'Stardate %s', 'starship-console' ),
+					/* translators: %s: a stardate, e.g. 23634.4 */
+					'label'        => __( 'Mission date %s', 'starship-console' ),
 					'decimalPoint' => $wp_locale instanceof \WP_Locale ? $wp_locale->number_format['decimal_point'] : '.',
 				)
 			) . ';',

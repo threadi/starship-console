@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
 	"version": 3,
-	"title": "LCARS Label",
-	"slug": "lcars-label",
+	"title": "Console Label",
+	"slug": "starship-label",
 	"blockTypes": [
 		"core/heading",
 		"core/paragraph"

@@ -26,12 +26,20 @@
 		{
 			"step": "setSiteOptions",
 			"options": {
-				"blogname": "USS Starship Console"
+				"blogname": "Starship Console"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/demo-content.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/threadi/starship-console/master/.github/blueprints/demo-content.php"
 			}
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php'; \\StarshipConsole\\Theme\\Demo::get_instance()->install();"
+			"code": "<?php require_once '/wordpress/wp-load.php'; require_once '/tmp/demo-content.php'; starship_console_demo_install();"
 		}
 	]
 }

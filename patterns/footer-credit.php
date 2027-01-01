@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Footer credit (LCARS)
+ * Title: Footer credit
  * Slug: starship-console/footer-credit
  * Inserter: no
  *

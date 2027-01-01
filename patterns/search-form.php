@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Search form (LCARS)
+ * Title: Search form
  * Slug: starship-console/search-form
  * Inserter: no
  *

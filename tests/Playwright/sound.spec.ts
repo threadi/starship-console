@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 // @ts-ignore
 test('Controls play their tones', async ({ page, wp }) => {
     await page.goto(`${wp.url}/`);
-    const row = page.locator('nav.lcars-nav .lcars-nav-row');
+    const row = page.locator('nav.starship-nav .starship-nav-row');
 
     // open the sub-items, go back.
     await row.getByRole('button', { name: 'Engineering' }).click();
@@ -43,8 +43,8 @@ test('Controls play their tones', async ({ page, wp }) => {
 // @ts-ignore
 test('The sound toggle switches the sounds off and on for the visitor', async ({ page, wp }) => {
     await page.goto(`${wp.url}/`);
-    const toggle = page.locator('.lcars-sound-toggle button');
-    const row = page.locator('nav.lcars-nav .lcars-nav-row');
+    const toggle = page.locator('.starship-sound-toggle button');
+    const row = page.locator('nav.starship-nav .starship-nav-row');
 
     await expect(toggle).toHaveText('Sound: on');
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -74,8 +74,8 @@ test('Default "Sound off" for visitors', async ({ page, wp }) => {
     await wp.setOptions({ starship_console_sound_default: 'off' });
     try {
         await page.goto(`${wp.url}/`);
-        await expect(page.locator('.lcars-sound-toggle button')).toHaveText('Sound: off');
-        await page.locator('nav.lcars-nav .lcars-nav-row').getByRole('button', { name: 'Engineering' }).click();
+        await expect(page.locator('.starship-sound-toggle button')).toHaveText('Sound: off');
+        await page.locator('nav.starship-nav .starship-nav-row').getByRole('button', { name: 'Engineering' }).click();
         await page.waitForTimeout(300);
         expect(await playedTones(page)).toEqual([]);
     } finally {
@@ -88,8 +88,8 @@ test('Without sounds there is no sound toggle', async ({ page, wp }) => {
     await wp.setOptions({ starship_console_sound_enabled: 0 });
     try {
         await page.goto(`${wp.url}/`);
-        await expect(page.locator('.lcars-sound-toggle')).toHaveCount(0);
-        await page.locator('nav.lcars-nav .lcars-nav-row').getByRole('button', { name: 'Engineering' }).click();
+        await expect(page.locator('.starship-sound-toggle')).toHaveCount(0);
+        await page.locator('nav.starship-nav .starship-nav-row').getByRole('button', { name: 'Engineering' }).click();
         await page.waitForTimeout(300);
         expect(await playedTones(page)).toEqual([]);
     } finally {

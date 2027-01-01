@@ -1,0 +1,28 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Starship Console with the Theme Unit Test Data",
+		"description": "For local checks: shows the theme of this directory with the official test content for themes.",
+		"author": "threadi",
+		"categories": [ "Theme" ]
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.4",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "activateTheme",
+			"themeFolderName": "starship-console"
+		},
+		{
+			"step": "importWxr",
+			"file": {
+				"resource": "vfs",
+				"path": "/wordpress/wp-content/themes/starship-console/tests/data/themeunittestdata.wordpress.xml"
+			}
+		}
+	]
+}

@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Post list (LCARS)
+ * Title: Post list
  * Slug: starship-console/post-loop
  * Inserter: no
  *
@@ -11,8 +11,8 @@
 <!-- wp:query {"queryId":0,"query":{"inherit":true,"perPage":10},"layout":{"type":"default"}} -->
 <div class="wp-block-query">
 <!-- wp:post-template {"style":{"spacing":{"blockGap":"2rem"}},"layout":{"type":"default"}} -->
-<!-- wp:group {"className":"is-style-lcars-bracket","layout":{"type":"constrained","justifyContent":"left"}} -->
-<div class="wp-block-group is-style-lcars-bracket">
+<!-- wp:group {"className":"is-style-starship-bracket","layout":{"type":"constrained","justifyContent":"left"}} -->
+<div class="wp-block-group is-style-starship-bracket">
 <!-- wp:post-title {"level":2,"isLink":true} /-->
 <!-- wp:group {"metadata":{"name":"Post meta"},"style":{"spacing":{"blockGap":"0.4rem 1.25rem"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group">

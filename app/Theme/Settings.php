@@ -10,7 +10,6 @@ namespace StarshipConsole\Theme;
 // prevent direct access.
 defined( 'ABSPATH' ) || exit;
 
-use easySettingsForWordPress\Fields\Button;
 use easySettingsForWordPress\Fields\Cards;
 use easySettingsForWordPress\Fields\Checkbox;
 use easySettingsForWordPress\Fields\Number;
@@ -24,8 +23,8 @@ use easySettingsForWordPress\Settings as Settings_Object;
  * Object for the settings of this theme.
  *
  * Uses the Composer package threadi/easy-settings-for-wordpress and shows the settings under
- * Appearance → Starship Console in the DataView. Values are read with get_option() as usual.
- * Without the package (no "composer install"), the theme uses the default values.
+ * Appearance → Starship Console in the DataView. All values are saved in one option (OPTION) and read
+ * with get(). Without the package (no "composer install"), the theme uses the default values.
  */
 class Settings {
 
@@ -35,7 +34,32 @@ class Settings {
 	public const PAGE = 'starship-console';
 
 	/**
-	 * The switches for the extras with their default values (option name without the prefix "starship_console_").
+	 * The name of the only option of this theme: an array with all settings.
+	 */
+	public const OPTION = 'starship_console_settings';
+
+	/**
+	 * The prefix of the names of the settings in the option.
+	 */
+	private const PREFIX = 'starship_console_';
+
+	/**
+	 * The settings (without the switches for the extras) with their default values (without the prefix).
+	 */
+	public const DEFAULTS = array(
+		'sound_enabled'  => 1,
+		'sound_default'  => 'on',
+		'sound_volume'   => 40,
+		'sound_delay'    => 110,
+		'nav_mode'       => 'rearrange',
+		'nav_animation'  => 1,
+		'random_numbers' => 1,
+		'ship_name'      => '',
+		'ship_registry'  => '',
+	);
+
+	/**
+	 * The switches for the extras with their default values (without the prefix).
 	 */
 	public const EXTRAS = array(
 		'ship_show'         => 1,
@@ -97,6 +121,8 @@ class Settings {
 	 * @return void
 	 */
 	public function init(): void {
+		add_action( 'init', array( $this, 'merge_single_options' ), 5 );
+
 		// without the package, tell administrators about the missing dependencies.
 		if ( ! $this->is_package_available() ) {
 			add_action( 'admin_notices', array( $this, 'show_missing_package_notice' ) );
@@ -104,6 +130,7 @@ class Settings {
 		}
 
 		add_action( 'init', array( $this, 'register' ) );
+		add_filter( 'starship_console_settings_option_name', static fn(): string => self::OPTION );
 		add_filter( 'starship_console_enqueue_styles_and_scripts', array( $this, 'enqueue_on_settings_page' ), 10, 2 );
 	}
 
@@ -126,8 +153,8 @@ class Settings {
 			return;
 		}
 		printf(
-			'<div class="notice notice-warning"><p>%s</p></div>',
-			esc_html__( 'Starship Console: The theme settings are not available because the Composer dependencies are missing. Please run “composer install” in the theme directory.', 'starship-console' )
+			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+			esc_html__( 'Starship Console: The theme settings are not available because the Composer dependencies are missing. Please run "composer install" in the theme directory.', 'starship-console' )
 		);
 	}
 
@@ -163,7 +190,8 @@ class Settings {
 		$settings_obj->set_menu_parent_slug( 'themes.php' );
 		$settings_obj->set_capability( 'edit_theme_options' );
 		$settings_obj->set_view( 'dataview' );
-		$settings_obj->set_update_version( Helper::get_version() );
+		// all settings in one option; no version of the theme is set, as the package would save it in a second option.
+		$settings_obj->set_method( 'one' );
 		$settings_obj->set_translations( $this->get_translations() );
 
 		$page = $settings_obj->get_page( $settings_obj->get_menu_slug() );
@@ -256,8 +284,8 @@ class Settings {
 		$field->set_options(
 			array(
 				'rearrange' => array(
-					'label'       => __( 'Rearrange (LCARS)', 'starship-console' ),
-					'description' => __( 'Clicking a menu item with sub-items replaces the row of buttons with “Back”, the parent item and the sub-items.', 'starship-console' ),
+					'label'       => __( 'Rearrange', 'starship-console' ),
+					'description' => __( 'Clicking a menu item with sub-items replaces the row of buttons with "Back", the parent item and the sub-items.', 'starship-console' ),
 				),
 				'dropdown'  => array(
 					'label'       => __( 'Dropdown', 'starship-console' ),
@@ -291,7 +319,7 @@ class Settings {
 		$setting->set_default( 1 );
 		$field = new Checkbox( $settings_obj );
 		$field->set_title( __( 'Random numbers', 'starship-console' ) );
-		$field->set_description( __( 'Codes in the panels and the number block (CSS class “lcars-random”) get new digits on every page view.', 'starship-console' ) );
+		$field->set_description( __( 'Codes in the panels and the number block (CSS class "starship-random") get new digits on every page view.', 'starship-console' ) );
 		$setting->set_field( $field );
 
 		/*
@@ -325,7 +353,7 @@ class Settings {
 		$field->set_placeholder( Extras::get_instance()->get_default_ship_registry() );
 		$setting->set_field( $field );
 
-		$this->add_switch( $ship_section, 'ship_show', __( 'Show in the frame', 'starship-console' ), __( 'Name and registry number appear in the header (CSS class “lcars-ship”). The pattern “LCARS status panel (live)” and the panel “Attributes” of a block offer them as well.', 'starship-console' ) );
+		$this->add_switch( $ship_section, 'ship_show', __( 'Show in the frame', 'starship-console' ), __( 'Name and registry number appear in the header (CSS class "starship-ship"). The pattern "Console status panel (live)" and the panel "Attributes" of a block offer them as well.', 'starship-console' ) );
 
 		/*
 		 * Tab: Extras.
@@ -334,84 +362,27 @@ class Settings {
 		$extras_tab->set_title( __( 'Extras', 'starship-console' ) );
 
 		$section = $extras_tab->add_section( 'starship_console_extras_stardate', 10 );
-		$section->set_title( __( 'Stardate', 'starship-console' ) );
-		$this->add_switch( $section, 'stardate_clock', __( 'Stardate clock', 'starship-console' ), __( 'A running stardate in the frame above the content (CSS class “lcars-stardate-clock”).', 'starship-console' ) );
-		$this->add_switch( $section, 'stardate_posts', __( 'All post dates as stardate', 'starship-console' ), __( 'Without this option, only dates with the block style “Stardate” are shown as stardate.', 'starship-console' ) );
+		$section->set_title( __( 'Mission date', 'starship-console' ) );
+		$this->add_switch( $section, 'stardate_clock', __( 'Mission date clock', 'starship-console' ), __( 'A running mission date in the frame above the content (CSS class "starship-stardate-clock").', 'starship-console' ) );
+		$this->add_switch( $section, 'stardate_posts', __( 'All post dates as mission date', 'starship-console' ), __( 'Without this option, only dates with the block style "Mission date" are shown as mission date.', 'starship-console' ) );
 
 		$section = $extras_tab->add_section( 'starship_console_extras_alerts', 20 );
 		$section->set_title( __( 'Alerts', 'starship-console' ) );
-		$this->add_switch( $section, 'red_alert', __( 'Red alert button', 'starship-console' ), __( 'The button in the header (and the pattern “LCARS red alert button”) switches the console to red alert for a few seconds, with a klaxon if sounds are on.', 'starship-console' ) );
-		$this->add_switch( $section, 'alert_404', __( 'Yellow alert on the 404 page', 'starship-console' ), __( 'Unknown coordinates: the page “not found” is shown in yellow.', 'starship-console' ) );
+		$this->add_switch( $section, 'red_alert', __( 'Red alert button', 'starship-console' ), __( 'The button in the header (and the pattern "Console red alert button") switches the console to red alert for a few seconds, with a klaxon if sounds are on.', 'starship-console' ) );
+		$this->add_switch( $section, 'alert_404', __( 'Yellow alert on the 404 page', 'starship-console' ), __( 'Unknown coordinates: the page "not found" is shown in yellow.', 'starship-console' ) );
 		$this->add_switch( $section, 'alert_site_health', __( 'Alert level from Site Health', 'starship-console' ), __( 'Only for administrators: yellow alert if Site Health should be improved, red alert if it found critical issues. Visitors never see it.', 'starship-console' ) );
 
 		$section = $extras_tab->add_section( 'starship_console_extras_atmosphere', 30 );
 		$section->set_title( __( 'Atmosphere', 'starship-console' ) );
 		$this->add_switch( $section, 'view_transitions', __( 'Page transitions', 'starship-console' ), __( 'The content is wiped out and in when changing pages (in browsers with View Transitions, not with reduced motion).', 'starship-console' ) );
-		$this->add_switch( $section, 'computer_search', __( '“Computer, …” search', 'starship-console' ), __( 'Search fields address the computer, the search button confirms with a tone and shows “Working …”.', 'starship-console' ) );
-		$this->add_switch( $section, 'read_aloud', __( 'Read aloud', 'starship-console' ), __( 'A button above posts lets the computer read the post with the speech output of the browser (CSS class “lcars-read-aloud”). Voices installed on the device are preferred; some browsers also offer online voices of their vendor.', 'starship-console' ) );
+		$this->add_switch( $section, 'computer_search', __( '"Computer, …" search', 'starship-console' ), __( 'Search fields address the computer, the search button confirms with a tone and shows "Working …".', 'starship-console' ) );
+		$this->add_switch( $section, 'read_aloud', __( 'Read aloud', 'starship-console' ), __( 'A button above posts lets the computer read the post with the speech output of the browser (CSS class "starship-read-aloud"). Only voices installed on the device are used, so no text leaves the browser; without such a voice the button is hidden.', 'starship-console' ) );
 		$this->add_switch( $section, 'ambient_hum', __( 'Bridge hum', 'starship-console' ), __( 'A quiet hum generated by the browser, as long as sounds are on. Starts with the first click or key press.', 'starship-console' ) );
 
 		$section = $extras_tab->add_section( 'starship_console_extras_eggs', 40 );
 		$section->set_title( __( 'Easter eggs', 'starship-console' ) );
-		$this->add_switch( $section, 'status_messages', __( 'Status messages', 'starship-console' ), __( 'Changing ship messages in the frame above the content (CSS class “lcars-status-messages”).', 'starship-console' ) );
-		$this->add_switch( $section, 'easter_eggs', __( 'Easter eggs', 'starship-console' ), __( 'A warp jump after the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) and a self-destruct countdown on the 404 page.', 'starship-console' ) );
-
-		/*
-		 * Tab: Demo content.
-		 */
-		$demo_tab = $page->add_tab( 'starship_console_demo', 40 );
-		$demo_tab->set_title( __( 'Demo content', 'starship-console' ) );
-		$demo_tab->set_hide_save( true );
-
-		$demo_section = $demo_tab->add_section( 'starship_console_demo_section', 10 );
-		$demo_section->set_title( __( 'Sample content', 'starship-console' ) );
-
-		$installed = Demo::get_instance()->is_installed();
-
-		$setting = $settings_obj->add_setting( 'starship_console_demo_info' );
-		$setting->set_section( $demo_section );
-		$setting->prevent_export( true );
-		$field = new TextInfo( $settings_obj );
-		$field->set_title( __( 'What happens', 'starship-console' ) );
-		$field->set_description(
-			$installed
-				? __( 'The demo content is installed. Removing it deletes all demo pages, demo posts, the demo category and the demo menu, even if you have edited them since. The front page and the posts page are reset to their state before the installation. Your own content stays untouched.', 'starship-console' )
-				: __( 'Creates sample pages (Bridge, Engineering with three sub-pages, Sickbay, Log), four posts in the category “Log” and a menu with a submenu. “Bridge” becomes the front page, “Log” the posts page. The theme remembers everything it creates or changes, so the previous state can be restored with one click.', 'starship-console' )
-		);
-		$setting->set_field( $field );
-
-		$action = $installed ? 'remove' : 'install';
-		$dialog = array(
-			'title'   => $installed ? __( 'Remove demo content?', 'starship-console' ) : __( 'Install demo content?', 'starship-console' ),
-			'texts'   => array(
-				'<p>' . ( $installed
-					? esc_html__( 'All demo content will be deleted permanently, including edited items. The front page and the posts page will be restored.', 'starship-console' )
-					: esc_html__( 'Pages, posts, a category and a menu will be created. The front page and the posts page will be changed; the current state will be saved.', 'starship-console' ) ) . '</p>',
-			),
-			'buttons' => array(
-				array(
-					'action'  => 'location.href = ' . wp_json_encode( Demo::get_instance()->get_action_url( $action ) ) . ';',
-					'variant' => 'primary',
-					'text'    => $installed ? __( 'Yes, remove', 'starship-console' ) : __( 'Yes, install', 'starship-console' ),
-				),
-				array(
-					'action'  => 'closeDialog();',
-					'variant' => 'secondary',
-					'text'    => __( 'Cancel', 'starship-console' ),
-				),
-			),
-		);
-
-		$setting = $settings_obj->add_setting( 'starship_console_demo_button' );
-		$setting->set_section( $demo_section );
-		$setting->prevent_export( true );
-		$field = new Button( $settings_obj );
-		$field->set_title( __( 'Action', 'starship-console' ) );
-		$field->set_button_title( $installed ? __( 'Remove and restore previous state', 'starship-console' ) : __( 'Install demo content', 'starship-console' ) );
-		$field->set_button_url( '#' );
-		$field->add_class( 'easy-dialog-for-wordpress' );
-		$field->add_data( 'dialog', (string) wp_json_encode( $dialog ) );
-		$setting->set_field( $field );
+		$this->add_switch( $section, 'status_messages', __( 'Status messages', 'starship-console' ), __( 'Changing ship messages in the frame above the content (CSS class "starship-status-messages").', 'starship-console' ) );
+		$this->add_switch( $section, 'easter_eggs', __( 'Easter eggs', 'starship-console' ), __( 'A light-speed jump after the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) and a self-destruct countdown on the 404 page.', 'starship-console' ) );
 
 		/*
 		 * Tab: About & licenses.
@@ -420,18 +391,18 @@ class Settings {
 		$about_tab->set_title( __( 'About & licenses', 'starship-console' ) );
 		$about_tab->set_hide_save( true );
 
-		$about_section = $about_tab->add_section( 'starship_console_about_lcars', 10 );
+		$about_section = $about_tab->add_section( 'starship_console_about_origin', 10 );
 		$about_section->set_title( __( 'What is LCARS?', 'starship-console' ) );
 
-		$setting = $settings_obj->add_setting( 'starship_console_about_lcars_text' );
+		$setting = $settings_obj->add_setting( 'starship_console_about_origin_text' );
 		$setting->set_section( $about_section );
 		$setting->prevent_export( true );
 		$field = new TextInfo( $settings_obj );
 		$field->set_title( __( 'Origin and design', 'starship-console' ) );
 		$field->set_description(
-			'<p>' . esc_html__( 'LCARS stands for “Library Computer Access/Retrieval System”. It is the name of the user interface of the on-board computers in Star Trek. It first appeared in “Star Trek: The Next Generation” (from 1987) and later also in “Deep Space Nine”, “Voyager” and “Picard”.', 'starship-console' ) . '</p>'
-			. '<p>' . esc_html__( 'It was designed by Michael Okuda, scenic artist and technical consultant of the series. Gene Roddenberry asked for consoles that look uncluttered and show technology far beyond that of the original series. The screens of the series are also called “Okudagrams” after him.', 'starship-console' ) . '</p>'
-			. '<p>' . esc_html__( 'Typical elements are flat color areas on a black background, bars that merge into rounded “elbows”, pill-shaped buttons, short labels in capital letters and decorative number codes.', 'starship-console' ) . '</p>'
+			'<p>' . esc_html__( 'LCARS stands for "Library Computer Access/Retrieval System". It is the name of the user interface of the on-board computers in Star Trek. It first appeared in "Star Trek: The Next Generation" (from 1987) and later also in "Deep Space Nine", "Voyager" and "Picard".', 'starship-console' ) . '</p>'
+			. '<p>' . esc_html__( 'It was designed by Michael Okuda, scenic artist and technical consultant of the series. Gene Roddenberry asked for consoles that look uncluttered and show technology far beyond that of the original series. The screens of the series are also called "Okudagrams" after him.', 'starship-console' ) . '</p>'
+			. '<p>' . esc_html__( 'Typical elements are flat color areas on a black background, bars that merge into rounded "elbows", pill-shaped buttons, short labels in capital letters and decorative number codes.', 'starship-console' ) . '</p>'
 		);
 		$setting->set_field( $field );
 
@@ -444,7 +415,7 @@ class Settings {
 		$field = new TextInfo( $settings_obj );
 		$field->set_title( __( 'Fan design', 'starship-console' ) );
 		$field->set_description(
-			'<p>' . esc_html__( 'Starship Console is an unofficial fan design and is not affiliated with Paramount, CBS Studios or the rights holders of Star Trek. “Star Trek” is a registered trademark of CBS Studios. The theme contains no original graphics, logos, fonts or sound recordings from the series. All shapes are recreated with blocks and CSS; the sounds are generated by the browser itself.', 'starship-console' ) . '</p>'
+			'<p>' . esc_html__( 'Starship Console is an unofficial fan design and is not affiliated with Paramount, CBS Studios or the rights holders of Star Trek. "Star Trek" is a registered trademark of CBS Studios. The theme contains no original graphics, logos, fonts or sound recordings from the series. All shapes are recreated with blocks and CSS; the sounds are generated by the browser itself.', 'starship-console' ) . '</p>'
 		);
 		$setting->set_field( $field );
 
@@ -472,8 +443,8 @@ class Settings {
 		$field = new TextInfo( $settings_obj );
 		$field->set_title( __( 'License', 'starship-console' ) );
 		$field->set_description(
-			'<p>' . esc_html__( 'Starship Console is licensed under the GNU General Public License, version 3 or later. The settings use the Composer packages “Easy Settings for WordPress” and “Easy Dialog for WordPress” by Thomas Zwirner, also licensed under the GPL.', 'starship-console' ) . '</p>'
-			. '<p><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">' . esc_html__( 'GNU General Public License v3', 'starship-console' ) . '</a></p>'
+			'<p>' . esc_html__( 'Starship Console is licensed under the GNU General Public License, version 3 or later. The settings use the Composer packages "Easy Settings for WordPress" and "Easy Dialog for WordPress" by Thomas Zwirner, also licensed under the GPL.', 'starship-console' ) . '</p>'
+			. '<p><a href="https://github.com/threadi/easy-settings-for-wordpress" target="_blank" rel="noopener noreferrer">Easy Settings for WordPress</a> · <a href="https://github.com/threadi/easy-dialog-for-wordpress" target="_blank" rel="noopener noreferrer">Easy Dialog for WordPress</a> · <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">' . esc_html__( 'GNU General Public License v3', 'starship-console' ) . '</a></p>'
 		);
 		$setting->set_field( $field );
 
@@ -500,7 +471,7 @@ class Settings {
 	 * Add a switch (checkbox) of the extras.
 	 *
 	 * @param Section $section     The section.
-	 * @param string  $name        The name of the option without the prefix "starship_console_" (key of EXTRAS).
+	 * @param string  $name        The name of the setting without the prefix (key of EXTRAS).
 	 * @param string  $title       The title.
 	 * @param string  $description The description.
 	 *
@@ -508,7 +479,7 @@ class Settings {
 	 */
 	private function add_switch( Section $section, string $name, string $title, string $description ): void {
 		$settings_obj = $this->get_settings_object();
-		$setting      = $settings_obj->add_setting( 'starship_console_' . $name );
+		$setting      = $settings_obj->add_setting( self::PREFIX . $name );
 		$setting->set_section( $section );
 		$setting->set_type( 'integer' );
 		$setting->set_default( self::EXTRAS[ $name ] );
@@ -519,16 +490,59 @@ class Settings {
 	}
 
 	/**
+	 * Return the value of a setting or its default value. Works without the package as well.
+	 *
+	 * @param string $name The name of the setting without the prefix (key of DEFAULTS or EXTRAS).
+	 *
+	 * @return int|string
+	 */
+	public function get( string $name ): int|string {
+		$default  = self::DEFAULTS[ $name ] ?? self::EXTRAS[ $name ] ?? 0;
+		$settings = get_option( self::OPTION );
+		$value    = is_array( $settings ) ? ( $settings[ self::PREFIX . $name ] ?? $default ) : $default;
+
+		return is_scalar( $value ) ? ( is_int( $default ) ? (int) $value : (string) $value ) : $default;
+	}
+
+	/**
+	 * Move the settings of version 1.0.0, which were saved in one option each, into the only option of the theme.
+	 *
+	 * Uses the options WordPress has loaded anyway, so websites without them have no additional queries.
+	 *
+	 * @return void
+	 */
+	public function merge_single_options(): void {
+		$found = array();
+		foreach ( wp_load_alloptions() as $option => $value ) {
+			if ( ! str_starts_with( (string) $option, self::PREFIX ) ) {
+				continue;
+			}
+			$name = substr( (string) $option, strlen( self::PREFIX ) );
+			if ( isset( self::DEFAULTS[ $name ] ) || isset( self::EXTRAS[ $name ] ) ) {
+				$found[ $option ] = is_int( self::DEFAULTS[ $name ] ?? self::EXTRAS[ $name ] ?? '' ) ? (int) $value : (string) $value;
+			}
+		}
+		if ( array() === $found ) {
+			return;
+		}
+
+		// values in the new option win.
+		$settings = get_option( self::OPTION );
+		update_option( self::OPTION, is_array( $settings ) ? array_merge( $found, $settings ) : $found );
+		foreach ( array_keys( $found ) as $option ) {
+			delete_option( $option );
+		}
+	}
+
+	/**
 	 * Return whether a switch of the extras is on.
 	 *
-	 * Works without the package as well: get_option() then returns the default value.
-	 *
-	 * @param string $name The name of the option without the prefix "starship_console_" (key of EXTRAS).
+	 * @param string $name The name of the setting without the prefix (key of EXTRAS).
 	 *
 	 * @return bool
 	 */
 	public function is_enabled( string $name ): bool {
-		return (bool) get_option( 'starship_console_' . $name, self::EXTRAS[ $name ] ?? 0 );
+		return isset( self::EXTRAS[ $name ] ) && (bool) $this->get( $name );
 	}
 
 	/**
@@ -606,19 +620,17 @@ class Settings {
 	/**
 	 * Return the settings the front-end script needs.
 	 *
-	 * Works without the package as well: get_option() then returns the default values.
-	 *
 	 * @return array{soundEnabled: bool, soundDefault: string, volume: int, delay: int, navMode: string, animation: bool, randomNumbers: bool, stardateClock: bool, redAlert: bool, computerSearch: bool, readAloud: bool, ambientHum: bool, statusMessages: bool, easterEggs: bool, timezone: array{name: string, offset: int}}
 	 */
 	public function get_frontend_config(): array {
 		return array(
-			'soundEnabled'   => (bool) get_option( 'starship_console_sound_enabled', 1 ),
-			'soundDefault'   => 'off' === get_option( 'starship_console_sound_default', 'on' ) ? 'off' : 'on',
-			'volume'         => max( 1, min( 100, (int) get_option( 'starship_console_sound_volume', 40 ) ) ),
-			'delay'          => max( 0, min( 400, (int) get_option( 'starship_console_sound_delay', 110 ) ) ),
-			'navMode'        => 'dropdown' === get_option( 'starship_console_nav_mode', 'rearrange' ) ? 'dropdown' : 'rearrange',
-			'animation'      => (bool) get_option( 'starship_console_nav_animation', 1 ),
-			'randomNumbers'  => (bool) get_option( 'starship_console_random_numbers', 1 ),
+			'soundEnabled'   => (bool) $this->get( 'sound_enabled' ),
+			'soundDefault'   => 'off' === $this->get( 'sound_default' ) ? 'off' : 'on',
+			'volume'         => max( 1, min( 100, (int) $this->get( 'sound_volume' ) ) ),
+			'delay'          => max( 0, min( 400, (int) $this->get( 'sound_delay' ) ) ),
+			'navMode'        => 'dropdown' === $this->get( 'nav_mode' ) ? 'dropdown' : 'rearrange',
+			'animation'      => (bool) $this->get( 'nav_animation' ),
+			'randomNumbers'  => (bool) $this->get( 'random_numbers' ),
 			'stardateClock'  => $this->is_enabled( 'stardate_clock' ),
 			'redAlert'       => $this->is_enabled( 'red_alert' ),
 			'computerSearch' => $this->is_enabled( 'computer_search' ),

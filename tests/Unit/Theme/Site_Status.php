@@ -218,7 +218,7 @@ class Site_Status extends starshipConsoleTests {
 		$this->assertSame( '2026-12-06', $status->get_value( 'latest_post' ) );
 
 		// 1000 units per year, day 340 of 365, noon.
-		$this->assertSame( '80930.1', $status->get_value( 'latest_post_stardate' ) );
+		$this->assertSame( '56930.1', $status->get_value( 'latest_post_stardate' ) );
 	}
 
 	/**
@@ -258,9 +258,9 @@ class Site_Status extends starshipConsoleTests {
 	 */
 	public static function provide_stardates(): array {
 		return array(
-			'first season of TNG' => array( '1987-01-01 00:00:00', '41000.0' ),
-			'end of a year'       => array( '1987-12-31 23:59:00', '41999.9' ),
-			'leap year'           => array( '2024-12-31 12:00:00', '78998.6' ),
+			'start of a year' => array( '1987-01-01 00:00:00', '17000.0' ),
+			'end of a year'       => array( '1987-12-31 23:59:00', '17999.9' ),
+			'leap year'           => array( '2024-12-31 12:00:00', '54998.6' ),
 		);
 	}
 
@@ -277,7 +277,7 @@ class Site_Status extends starshipConsoleTests {
 		update_option( 'timezone_string', 'Europe/Berlin' );
 
 		// 1986-12-31 23:30 UTC is already 1987 in Berlin.
-		$this->assertSame( '41000,0', Site_Status_Object::get_instance()->format_stardate( (int) strtotime( '1986-12-31 23:30:00 UTC' ) ) );
+		$this->assertSame( '17000,0', Site_Status_Object::get_instance()->format_stardate( (int) strtotime( '1986-12-31 23:30:00 UTC' ) ) );
 		$this->assertSame( 'Unknown', Site_Status_Object::get_instance()->format_stardate( null ) );
 
 		$wp_locale->number_format['decimal_point'] = $decimal_point;
@@ -371,11 +371,11 @@ class Site_Status extends starshipConsoleTests {
 		$status = Site_Status_Object::get_instance();
 		$this->assertSame( $status->format_stardate( time() ), $status->get_value( 'current_stardate' ) );
 
-		update_option( 'starship_console_ship_name', 'USS Testing' );
-		update_option( 'starship_console_ship_registry', 'NCC-12345' );
-		$this->assertSame( 'USS Testing', $status->get_value( 'ship_name' ) );
-		$this->assertSame( 'NCC-12345', $status->get_value( 'ship_registry' ) );
-		$this->assertSame( 'USS Testing · NCC-12345', $status->get_value( 'ship_identity' ) );
+		update_option( 'starship_console_ship_name', 'Testing' );
+		update_option( 'starship_console_ship_registry', 'AB-12345' );
+		$this->assertSame( 'Testing', $status->get_value( 'ship_name' ) );
+		$this->assertSame( 'AB-12345', $status->get_value( 'ship_registry' ) );
+		$this->assertSame( 'Testing · AB-12345', $status->get_value( 'ship_identity' ) );
 	}
 
 	/**
