@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: LCARS status panel
+ * Title: Console status panel
  * Slug: starship-console/status-panel
  * Categories: starship-console
  * Description: Bracket panel with a heading and three status columns.
@@ -9,17 +9,17 @@
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"Status panel"},"className":"is-style-lcars-bracket","layout":{"type":"constrained","justifyContent":"left"}} -->
-<div class="wp-block-group is-style-lcars-bracket">
-<!-- wp:heading {"level":2,"className":"is-style-lcars-label"} -->
-<h2 class="wp-block-heading is-style-lcars-label"><?php echo esc_html__( 'System status', 'starship-console' ); ?></h2>
+<!-- wp:group {"metadata":{"name":"Status panel"},"className":"is-style-starship-bracket","layout":{"type":"constrained","justifyContent":"left"}} -->
+<div class="wp-block-group is-style-starship-bracket">
+<!-- wp:heading {"level":2,"className":"is-style-starship-label"} -->
+<h2 class="wp-block-heading is-style-starship-label"><?php echo esc_html__( 'System status', 'starship-console' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"1.5rem"}}}} -->
 <div class="wp-block-columns">
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php echo esc_html__( 'Warp core', 'starship-console' ); ?></h3>
+<h3 class="wp-block-heading"><?php echo esc_html__( 'Main reactor', 'starship-console' ); ?></h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"accent-1","style":{"typography":{"textTransform":"uppercase"}}} -->
 <p class="has-accent-1-color has-text-color" style="text-transform:uppercase"><?php echo esc_html__( 'Output 98.4 %', 'starship-console' ); ?><br><?php echo esc_html__( 'Temperature 2,410 K', 'starship-console' ); ?></p>

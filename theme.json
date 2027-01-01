@@ -16,7 +16,7 @@
 				},
 				{
 					"slug": "contrast",
-					"name": "Light Lavender",
+					"name": "Light Violet",
 					"color": "#d9ccf2"
 				},
 				{
@@ -26,12 +26,12 @@
 				},
 				{
 					"slug": "accent-2",
-					"name": "African Violet",
+					"name": "Violet",
 					"color": "#baa4e5"
 				},
 				{
 					"slug": "accent-3",
-					"name": "Bluey",
+					"name": "Blue",
 					"color": "#8899ff"
 				},
 				{
@@ -41,22 +41,22 @@
 				},
 				{
 					"slug": "accent-5",
-					"name": "Butterscotch",
+					"name": "Salmon",
 					"color": "#ea9c72"
 				},
 				{
 					"slug": "accent-6",
-					"name": "Almond",
+					"name": "Tan",
 					"color": "#d29b7f"
 				},
 				{
 					"slug": "accent-7",
-					"name": "Barley",
+					"name": "Sand",
 					"color": "#edb378"
 				},
 				{
 					"slug": "accent-8",
-					"name": "Mauve",
+					"name": "Plum",
 					"color": "#c082a9"
 				},
 				{
@@ -67,7 +67,7 @@
 			]
 		},
 		"custom": {
-			"lcars": {
+			"starship": {
 				"side": "clamp(4.5rem, 16vw, 15rem)",
 				"bar": "clamp(0.75rem, 1.6vw, 1.75rem)",
 				"radiusOuter": "clamp(3rem, 10vw, 10rem)",
@@ -160,7 +160,7 @@
 			"spacingSizes": [
 				{
 					"slug": "10",
-					"name": "LCARS Gap",
+					"name": "Console Gap",
 					"size": "0.3rem"
 				},
 				{

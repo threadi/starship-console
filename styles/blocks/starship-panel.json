@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
 	"version": 3,
-	"title": "LCARS Panel",
-	"slug": "lcars-panel",
+	"title": "Console Panel",
+	"slug": "starship-panel",
 	"blockTypes": [
 		"core/group"
 	],
@@ -13,8 +13,8 @@
 		},
 		"border": {
 			"radius": {
-				"topLeft": "var(--wp--custom--lcars--radius-inner)",
-				"bottomLeft": "var(--wp--custom--lcars--radius-inner)"
+				"topLeft": "var(--wp--custom--starship--radius-inner)",
+				"bottomLeft": "var(--wp--custom--starship--radius-inner)"
 			}
 		},
 		"spacing": {

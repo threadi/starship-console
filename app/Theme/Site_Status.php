@@ -16,7 +16,7 @@ use WP_Block;
  * Object for the block bindings source "starship-console/site-status".
  *
  * Paragraphs, headings and buttons can show live values of this website (e.g. the number of posts) by
- * binding their content to this source, as the pattern "LCARS status panel (live)" does. Values which
+ * binding their content to this source, as the pattern "Console status panel (live)" does. Values which
  * would help attackers (versions, available updates) are only shown to users who can manage the options.
  */
 class Site_Status {
@@ -141,11 +141,11 @@ class Site_Status {
 				'restricted' => false,
 			),
 			'latest_post_stardate' => array(
-				'label'      => __( 'Stardate of the latest post', 'starship-console' ),
+				'label'      => __( 'Mission date of the latest post', 'starship-console' ),
 				'restricted' => false,
 			),
 			'current_stardate'     => array(
-				'label'      => __( 'Current stardate', 'starship-console' ),
+				'label'      => __( 'Current mission date', 'starship-console' ),
 				'restricted' => false,
 			),
 			'ship_name'            => array(
@@ -346,8 +346,8 @@ class Site_Status {
 	/**
 	 * Format a timestamp as stardate.
 	 *
-	 * Fan formula based on the broadcast of "Star Trek: The Next Generation": every year has 1000 units and
-	 * 1987 (the first season) starts at stardate 41000. The time zone of the website is used.
+	 * Every year has 1000 units, counted from 1970 (the start of the Unix time): 1 January 2027 is 57000.0.
+	 * The time zone of the website is used.
 	 *
 	 * @param int|null $timestamp Timestamp (UTC).
 	 *
@@ -362,9 +362,9 @@ class Site_Status {
 		$year     = (int) $date->format( 'Y' );
 		$days     = 365 + (int) $date->format( 'L' );
 		$progress = ( (int) $date->format( 'z' ) + ( (int) $date->format( 'G' ) * 60 + (int) $date->format( 'i' ) ) / 1440 ) / $days;
-		$stardate = ( $year - 1946 ) * 1000 + floor( $progress * 10000 ) / 10;
+		$stardate = ( $year - 1970 ) * 1000 + floor( $progress * 10000 ) / 10;
 
-		// with the decimal point of the language, but without thousands separator (like "47634.4").
+		// with the decimal point of the language, but without thousands separator (like "23634.4").
 		global $wp_locale;
 		$decimal_point = $wp_locale instanceof \WP_Locale ? $wp_locale->number_format['decimal_point'] : '.';
 		return number_format( $stardate, 1, $decimal_point, '' );

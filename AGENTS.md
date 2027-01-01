@@ -22,27 +22,28 @@ cd build && ant build        # the same with tests, version from build/build.pro
 
 | Path | Role |
 |------|------|
-| `style.css` | Theme headers; `Version` stays `@@VersionNumber@@`, `Update URI` points to GitHub |
+| `style.css` | Theme headers; `Version` stays `@@VersionNumber@@` |
 | `functions.php` | Bootstrap: autoloader (with a fallback without Composer), starts `Init` |
 | `app/Theme/Init.php` | Initialization, translations, editor style, starts the features |
 | `app/Theme/Assets.php` | CSS and script module on the front end, data for the script (own output before WordPress 6.7), removes elements that are switched off (`get_switchable_elements()`) |
 | `app/Theme/Settings.php` | Settings under Appearance → Starship Console (`threadi/easy-settings-for-wordpress`), values for the front end |
-| `app/Theme/Demo.php` | Demo content; the option `starship_console_demo` logs everything it creates or changes |
 | `app/Theme/Patterns.php` | Pattern category |
-| `app/Theme/Extras.php` | Ship identity, block style “Stardate” and stardate clock, alert levels (body classes), page transitions (`assets/css/view-transitions.css`); the switches are `Settings::EXTRAS` |
+| `app/Theme/Extras.php` | Ship identity, block style "Mission date" and its clock ("stardate" in the code), alert levels (body classes), page transitions (`assets/css/view-transitions.css`); the switches are `Settings::EXTRAS` |
 | `app/Theme/Site_Status.php` | Block bindings source `starship-console/site-status`; versions and updates only for `manage_options`; editor script `assets/js/site-status.js` (WordPress 6.7+) |
-| `app/Theme/Updates.php` | Updates from the GitHub releases; `TESTED`, `REQUIRES`, `REQUIRES_PHP` must match the headers (tested) |
+| `app/Theme/Legacy_Markup.php` | Current names for the CSS classes and variables in content saved with version 1.0.0 |
 | `app/Theme/Helper.php` | Slug, version, URLs, paths |
 | `theme.json`, `styles/`, `templates/`, `parts/`, `patterns/` | The block theme itself |
-| `assets/css/lcars.css`, `assets/js/lcars.js` | Additional CSS (only what blocks cannot do), navigation, sounds, random numbers, extras in the browser (clock, red alert, search, read aloud, hum, status messages, easter eggs) |
-| `languages/` | POT file and German translation (`de_DE.po`, `de_DE.mo`) |
+| `assets/css/console.css`, `assets/js/console.js` | Additional CSS (only what blocks cannot do), navigation, sounds, random numbers, extras in the browser (clock, red alert, search, read aloud, hum, status messages, easter eggs) |
+| `languages/` | POT file and German translation (`de_DE.po`, `de_DE.mo`), not part of the release |
+| `tests/data/` | Theme Unit Test Data (official test content, unchanged), used by `unit-test-data.spec.ts` and `.github/blueprints/unit-test-data.json` |
 | `tests/Unit/`, `tests/Playwright/` | PHPUnit tests (also in a multisite) and browser tests; a new feature gets tests in both where it shows in the browser |
 
 ## Principles
 
 - Use the features of blocks and theme.json as far as possible; additional CSS only for what blocks cannot do.
-- The option names (`starship_console_*`) and the demo log must stay compatible: existing settings and an installed demo must keep working after an update.
-- Removing the demo content restores the previous state exactly: only content with the meta `_starship_console_demo` is deleted, changed options get their previous value (or are deleted, if they did not exist).
+- All settings are in the option `starship_console_settings` (one option only, a rule of the theme directory). The names of the settings in it must stay compatible.
+- Follow the requirements of the theme directory: https://make.wordpress.org/themes/handbook/review/required/ (no demo import, no own updates, no external requests, no functions of plugins).
+- No names of brands, series, characters or fictional terms of a series in texts, names and comments. Only the tab "About & licenses" explains the origin of the design (tested).
 - Without the Composer packages the theme must keep working with the default values of its settings.
 
 ## Coding conventions
@@ -66,5 +67,5 @@ cd build && ant build        # the same with tests, version from build/build.pro
 - Delete anything without asking the author first.
 - Edit `vendor/` by hand.
 - Ship `AGENTS.md`, `tests/`, `bin/`, `build/` or the dev packages in the theme ZIP: `bin/build-release.sh` lists the shipped paths explicitly.
-- Rename the release asset `starship-console.zip`: the update check (`app/Theme/Updates.php`) and the Playground demo download it.
+- Rename the release asset `starship-console.zip`: the Playground demo and version 1.0.0 (update check) download it.
 - Put a PHP file without pattern headers into `patterns/`: WordPress registers every PHP file there as a pattern.

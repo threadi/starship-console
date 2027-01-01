@@ -21,6 +21,12 @@ const repositoryRoot = path.resolve(__dirname, '../..');
 const themeRoot = process.env.STARSHIP_PLAYGROUND_THEME_DIR ? path.resolve(process.env.STARSHIP_PLAYGROUND_THEME_DIR) : repositoryRoot;
 
 /**
+ * The PHP code with the functions for the demo content (without "<?php").
+ */
+// @ts-ignore
+const demoContent = readFileSync(path.join(repositoryRoot, '.github/blueprints/demo-content.php'), 'utf8').replace(/^<\?php/, '');
+
+/**
  * The slug of this theme (= the directory name in the Playground).
  */
 export const themeSlug = 'starship-console';
@@ -44,7 +50,7 @@ export function themeVersion(): string {
 }
 
 /**
- * Return the PHP files of the theme, which the autoloader must know (relative to the repository, e.g. "app/Theme/Demo.php").
+ * Return the PHP files of the theme, which the autoloader must know (relative to the repository, e.g. "app/Theme/Init.php").
  */
 function classFiles(): string[] {
     const files: string[] = [];
@@ -155,22 +161,21 @@ export class WordPress {
      * Reset all settings of the theme to their default values.
      */
     async resetSettings(): Promise<void> {
-        // the default values, as the settings package saves them when the theme is loaded for the first time.
-        await this.php("foreach ( array( 'sound_enabled' => 1, 'sound_default' => 'on', 'sound_volume' => 40, 'sound_delay' => 110, 'nav_mode' => 'rearrange', 'nav_animation' => 1, 'random_numbers' => 1, 'ship_name' => '', 'ship_registry' => '' ) + \\StarshipConsole\\Theme\\Settings::EXTRAS as $name => $value ) { update_option( 'starship_console_' . $name, $value ); }");
+        await this.php("foreach ( \\StarshipConsole\\Theme\\Settings::DEFAULTS + \\StarshipConsole\\Theme\\Settings::EXTRAS as $name => $value ) { update_option( 'starship_console_' . $name, $value ); }");
     }
 
     /**
      * Install the demo content (if it is not installed).
      */
     async installDemo(): Promise<void> {
-        await this.php('\\StarshipConsole\\Theme\\Demo::get_instance()->install();');
+        await this.php(`${demoContent} starship_console_demo_install();`);
     }
 
     /**
      * Remove the demo content (if it is installed).
      */
     async removeDemo(): Promise<void> {
-        await this.php('\\StarshipConsole\\Theme\\Demo::get_instance()->remove();');
+        await this.php(`${demoContent} starship_console_demo_remove();`);
     }
 
     /**
@@ -196,11 +201,15 @@ export class WordPress {
     }
 }
 
-export const test = base.extend<{}, { cli: CliServer; wp: WordPress }>({
+export const test = base.extend<{}, { unitTestData: boolean; cli: CliServer; wp: WordPress }>({
+    // import the Theme Unit Test Data (tests/data)? With "test.use({ unitTestData: true })" a spec gets its own
+    // WordPress with this content, so it does not influence the other specs.
+    unitTestData: [false, { option: true, scope: 'worker' }],
+
     // worker-scoped: runs once per test worker, not per test.
     cli: [
         // @ts-ignore
-        async ({}, use) => {
+        async ({ unitTestData }, use) => {
             ensureComposerDeps();
 
             // a local WordPress (without internet access) is copied, so each run starts with a new database.
@@ -232,6 +241,10 @@ export const test = base.extend<{}, { cli: CliServer; wp: WordPress }>({
                     steps: [
                         { step: 'activateTheme', themeFolderName: themeSlug },
                         { step: 'setSiteOptions', options: { blogname: siteName } },
+                        // without the images, so the tests do not depend on another website.
+                        ...(unitTestData
+                            ? [{ step: 'importWxr', fetchAttachments: false, file: { resource: 'literal', name: 'unit-test-data.xml', contents: readFileSync(path.join(repositoryRoot, 'tests/data/themeunittestdata.wordpress.xml'), 'utf8') } }]
+                            : []),
                     ],
                 },
             });
@@ -243,7 +256,8 @@ export const test = base.extend<{}, { cli: CliServer; wp: WordPress }>({
                 rmSync(tempDir, { recursive: true, force: true });
             }
         },
-        { scope: 'worker' },
+        // the import of the Theme Unit Test Data needs more time than a test.
+        { scope: 'worker', timeout: 240_000 },
     ],
 
     // helper to prepare the WordPress for single tests.

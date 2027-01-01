@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
 	"version": 3,
-	"title": "LCARS Bracket",
-	"slug": "lcars-bracket",
+	"title": "Console Bracket",
+	"slug": "starship-bracket",
 	"blockTypes": [
 		"core/group"
 	],
@@ -11,11 +11,11 @@
 			"left": {
 				"color": "var:preset|color|accent-3",
 				"style": "solid",
-				"width": "var(--wp--custom--lcars--bar)"
+				"width": "var(--wp--custom--starship--bar)"
 			},
 			"radius": {
-				"topLeft": "var(--wp--custom--lcars--radius-inner)",
-				"bottomLeft": "var(--wp--custom--lcars--radius-inner)"
+				"topLeft": "var(--wp--custom--starship--radius-inner)",
+				"bottomLeft": "var(--wp--custom--starship--radius-inner)"
 			}
 		},
 		"spacing": {

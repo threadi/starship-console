@@ -30,7 +30,7 @@ class Helper extends starshipConsoleTests {
 	 * @return void
 	 */
 	public function test_get_url(): void {
-		$this->assertSame( get_template_directory_uri() . '/assets/css/lcars.css', Helper_Object::get_url( 'assets/css/lcars.css' ) );
+		$this->assertSame( get_template_directory_uri() . '/assets/css/console.css', Helper_Object::get_url( 'assets/css/console.css' ) );
 	}
 
 	/**

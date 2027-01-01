@@ -1,5 +1,5 @@
 /**
- * The extras: ship identity, stardate, alerts, “Computer, …” search, read aloud, bridge hum,
+ * The extras: ship identity, stardate, alerts, "Computer, …" search, read aloud, bridge hum,
  * status messages, page transitions and easter eggs.
  */
 import { test, expect, RECORD_TONES, playedTones } from './fixtures';
@@ -31,7 +31,7 @@ Object.defineProperty(window, 'speechSynthesis', {
 /**
  * The URL of the demo post.
  */
-const POST = '/log-stardate-47634-4/';
+const POST = '/arrival-in-orbit/';
 
 // @ts-ignore
 test.beforeAll(async ({ wp }) => {
@@ -55,14 +55,14 @@ test.beforeEach(async ({ page, wp }) => {
 // @ts-ignore
 test('The ship shows its name and registry number in the header', async ({ page, wp }) => {
     await page.goto(`${wp.url}/`);
-    const ship = page.locator('.lcars-ship');
+    const ship = page.locator('.starship-ship');
     const registry = await wp.php('echo \\StarshipConsole\\Theme\\Extras::get_instance()->get_default_ship_registry();');
-    expect(registry).toMatch(/^NCC-\d{5}$/);
-    await expect(ship).toHaveText(`USS Starship Console Tests · ${registry}`);
+    expect(registry).toMatch(/^SC-\d{5}$/);
+    await expect(ship).toHaveText(`Starship Console Tests · ${registry}`);
 
-    await wp.setOptions({ starship_console_ship_name: 'USS Testing', starship_console_ship_registry: 'NCC-12345' });
+    await wp.setOptions({ starship_console_ship_name: 'Testing', starship_console_ship_registry: 'AB-12345' });
     await page.reload();
-    await expect(ship).toHaveText('USS Testing · NCC-12345');
+    await expect(ship).toHaveText('Testing · AB-12345');
 
     await wp.setOptions({ starship_console_ship_show: 0 });
     await page.reload();
@@ -76,12 +76,12 @@ test('The stardate clock shows the current stardate and keeps running', async ({
     await page.goto(`${wp.url}/`);
 
     // 2026-12-06 11:00 UTC: day 340 of 365.
-    const clock = page.locator('.lcars-stardate-clock');
-    await expect(clock).toHaveText('Stardate 80930.0');
+    const clock = page.locator('.starship-stardate-clock');
+    await expect(clock).toHaveText('Mission date 56930.0');
 
     // 7 hours later.
     await page.clock.fastForward('07:00:00');
-    await expect(clock).toHaveText('Stardate 80930.8');
+    await expect(clock).toHaveText('Mission date 56930.8');
 
     await wp.setOptions({ timezone_string: null, starship_console_stardate_clock: 0 });
     await page.reload();
@@ -92,17 +92,17 @@ test('The stardate clock shows the current stardate and keeps running', async ({
 test('Post dates can be shown as stardate', async ({ page, wp }) => {
     await page.goto(`${wp.url}${POST}`);
     const date = page.locator('main .wp-block-post-date time');
-    await expect(date).not.toContainText('Stardate');
+    await expect(date).not.toContainText('Mission date');
 
     await wp.setOptions({ starship_console_stardate_posts: 1 });
     await page.reload();
-    await expect(date).toHaveText(/^Stardate \d{5}\.\d$/);
+    await expect(date).toHaveText(/^Mission date \d{5}\.\d$/);
     await expect(date).toHaveAttribute('title', /\d/);
 });
 
 // @ts-ignore
 test('The editor shows dates as stardate as well', async ({ page, wp }) => {
-    const postId = await wp.php(`echo wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Stardate test', 'post_date' => '1987-01-01 12:00:00', 'post_content' => '<!-- wp:post-date {"className":"is-style-lcars-stardate"} /--><!-- wp:post-date {"className":"plain-date"} /-->' ) );`);
+    const postId = await wp.php(`echo wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Mission date test', 'post_date' => '1987-01-01 12:00:00', 'post_content' => '<!-- wp:post-date {"className":"is-style-starship-stardate"} /--><!-- wp:post-date {"className":"plain-date"} /-->' ) );`);
 
     // close the welcome guide of the editor whenever it shows up.
     const guide = page.locator('.edit-post-welcome-guide');
@@ -116,11 +116,11 @@ test('The editor shows dates as stardate as well', async ({ page, wp }) => {
     // the editor canvas is a frame in newer versions of WordPress.
     const iframe = page.locator('iframe[name="editor-canvas"]');
     const canvas = (await iframe.count()) > 0 ? page.frameLocator('iframe[name="editor-canvas"]') : page.locator('body');
-    const stardate = canvas.locator('.wp-block-post-date.is-style-lcars-stardate time');
+    const stardate = canvas.locator('.wp-block-post-date.is-style-starship-stardate time');
     const plain = canvas.locator('.wp-block-post-date.plain-date time');
     // 1 January 1987, around noon (depending on the time zone of the test site).
-    await expect(stardate).toHaveText(/^Stardate 4100[01]\.\d$/);
-    await expect(plain).not.toContainText('Stardate');
+    await expect(stardate).toHaveText(/^Mission date 1700[01]\.\d$/);
+    await expect(plain).not.toContainText('Mission date');
 
     // without the block style the date comes back.
     await page.evaluate(() => {
@@ -129,7 +129,7 @@ test('The editor shows dates as stardate as well', async ({ page, wp }) => {
         const block = select('core/block-editor').getBlocks()[0];
         dispatch('core/block-editor').updateBlockAttributes(block.clientId, { className: '' });
     });
-    await expect(canvas.locator('.wp-block-post-date time').first()).not.toContainText('Stardate');
+    await expect(canvas.locator('.wp-block-post-date time').first()).not.toContainText('Mission date');
     await expect(canvas.locator('.wp-block-post-date time').first()).toHaveText(await plain.textContent() || '');
 
     await wp.php(`wp_delete_post( ${postId}, true );`);
@@ -139,16 +139,16 @@ test('The editor shows dates as stardate as well', async ({ page, wp }) => {
 test('Red alert: colors, klaxon, button and automatic end', async ({ page, wp }) => {
     await page.clock.install();
     await page.goto(`${wp.url}/`);
-    const button = page.locator('.lcars-red-alert-toggle button');
-    const pill = page.locator('nav.lcars-nav .lcars-nav-row .wp-block-navigation-item').nth(3);
+    const button = page.locator('.starship-red-alert-toggle button');
+    const pill = page.locator('nav.starship-nav .starship-nav-row .wp-block-navigation-item').nth(3);
     const before = await pill.evaluate((element) => getComputedStyle(element).backgroundColor);
     await playedTones(page);
 
     await button.click();
-    await expect(page.locator('body')).toHaveClass(/lcars-red-alert/);
+    await expect(page.locator('body')).toHaveClass(/starship-red-alert/);
     await expect(button).toHaveText('Cancel alert');
     await expect(button).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#lcars-announcer')).toHaveText('Red alert! All hands to battle stations.');
+    await expect(page.locator('#starship-announcer')).toHaveText('Red alert! All hands to battle stations.');
     await expect.poll(() => pill.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(255, 51, 51)');
     expect(before).not.toBe('rgb(255, 51, 51)');
 
@@ -157,19 +157,19 @@ test('Red alert: colors, klaxon, button and automatic end', async ({ page, wp })
 
     // ends by itself after 8 seconds.
     await page.clock.fastForward(8500);
-    await expect(page.locator('body')).not.toHaveClass(/lcars-red-alert/);
+    await expect(page.locator('body')).not.toHaveClass(/starship-red-alert/);
     await expect(button).toHaveText('Red alert');
 
     // can be ended with the button.
     await button.click();
-    await expect(page.locator('body')).toHaveClass(/lcars-red-alert/);
+    await expect(page.locator('body')).toHaveClass(/starship-red-alert/);
     await button.click();
-    await expect(page.locator('body')).not.toHaveClass(/lcars-red-alert/);
+    await expect(page.locator('body')).not.toHaveClass(/starship-red-alert/);
 
     // switched off: no button.
     await wp.setOptions({ starship_console_red_alert: 0 });
     await page.reload();
-    await expect(page.locator('.lcars-red-alert-toggle')).toHaveCount(0);
+    await expect(page.locator('.starship-red-alert-toggle')).toHaveCount(0);
 });
 
 // @ts-ignore
@@ -177,21 +177,21 @@ test('The 404 page: yellow alert and self-destruct countdown', async ({ page, wp
     await page.clock.install();
     const response = await page.goto(`${wp.url}/unknown-coordinates/`);
     expect(response?.status()).toBe(404);
-    await expect(page.locator('body')).toHaveClass(/lcars-alert-yellow/);
+    await expect(page.locator('body')).toHaveClass(/starship-alert-yellow/);
 
-    const countdown = page.locator('.lcars-self-destruct');
+    const countdown = page.locator('.starship-self-destruct');
     await expect(countdown).toHaveText(/^Self-destruct in (10|9|8) seconds$/);
     await page.clock.fastForward(12000);
     await expect(countdown).toHaveText('Self-destruct sequence aborted.');
 
     // the button cancels the yellow alert as well.
-    await page.locator('.lcars-red-alert-toggle button').click();
-    await page.locator('.lcars-red-alert-toggle button').click();
-    await expect(page.locator('body')).not.toHaveClass(/lcars-alert-yellow|lcars-red-alert/);
+    await page.locator('.starship-red-alert-toggle button').click();
+    await page.locator('.starship-red-alert-toggle button').click();
+    await expect(page.locator('body')).not.toHaveClass(/starship-alert-yellow|starship-red-alert/);
 
     await wp.setOptions({ starship_console_alert_404: 0, starship_console_easter_eggs: 0 });
     await page.reload();
-    await expect(page.locator('body')).not.toHaveClass(/lcars-alert/);
+    await expect(page.locator('body')).not.toHaveClass(/starship-alert/);
     await expect(countdown).toHaveCount(0);
 });
 
@@ -201,20 +201,20 @@ test('Site Health raises the alert level for administrators only, if switched on
 
     // off by default.
     await page.goto(`${wp.url}/`);
-    await expect(page.locator('body')).not.toHaveClass(/lcars-alert/);
+    await expect(page.locator('body')).not.toHaveClass(/starship-alert/);
 
     await wp.setOptions({ starship_console_alert_site_health: 1 });
     await page.goto(`${wp.url}/`);
-    await expect(page.locator('body')).toHaveClass(/lcars-alert-red/);
+    await expect(page.locator('body')).toHaveClass(/starship-alert-red/);
 
     // the button shows the active alert and cancels it.
-    const button = page.locator('.lcars-red-alert-toggle button');
+    const button = page.locator('.starship-red-alert-toggle button');
     await expect(button).toHaveText('Cancel alert');
     await expect(button).toHaveAttribute('aria-pressed', 'true');
     await button.click();
-    await expect(page.locator('body')).not.toHaveClass(/lcars-alert-red/);
+    await expect(page.locator('body')).not.toHaveClass(/starship-alert-red/);
     await expect(button).toHaveText('Red alert');
-    await expect(page.locator('#lcars-announcer')).toHaveText('Alert cancelled.');
+    await expect(page.locator('#starship-announcer')).toHaveText('Alert cancelled.');
 
     // a visitor: the Playground logs in every new browser once, so its cookies of WordPress are removed again.
     const context = await browser.newContext();
@@ -223,14 +223,14 @@ test('Site Health raises the alert level for administrators only, if switched on
     await context.clearCookies({ name: /^wordpress_/ });
     await visitor.goto(`${wp.url}/`);
     await expect(visitor.locator('body')).not.toHaveClass(/logged-in/);
-    await expect(visitor.locator('body')).not.toHaveClass(/lcars-alert/);
+    await expect(visitor.locator('body')).not.toHaveClass(/starship-alert/);
     await context.close();
 
     await wp.php("delete_transient( 'health-check-site-status-result' );");
 });
 
 // @ts-ignore
-test('“Computer, …” search leads to the results', async ({ page, wp }) => {
+test('"Computer, …" search leads to the results', async ({ page, wp }) => {
     await page.goto(`${wp.url}/unknown-coordinates/`);
     const input = page.locator('main form.wp-block-search input[type="search"]');
     await expect(input).toHaveAttribute('placeholder', 'Computer, search for …');
@@ -249,7 +249,7 @@ test('“Computer, …” search leads to the results', async ({ page, wp }) => 
 });
 
 // @ts-ignore
-test('“Computer, …” search plays the confirmation and shows “Working …”', async ({ page, wp }) => {
+test('"Computer, …" search plays the confirmation and shows "Working …"', async ({ page, wp }) => {
     await page.goto(`${wp.url}/unknown-coordinates/`);
     // keep the page: no navigation, to see the state of the button.
     await page.evaluate(() => {
@@ -273,7 +273,7 @@ test('“Computer, …” search plays the confirmation and shows “Working …
 test('Read aloud uses the speech output of the browser', async ({ page, wp }) => {
     await page.addInitScript(RECORD_SPEECH);
     await page.goto(`${wp.url}${POST}`);
-    const button = page.locator('.lcars-read-aloud button');
+    const button = page.locator('.starship-read-aloud button');
     await expect(button).toHaveText('Computer, read the log');
 
     await button.click();
@@ -282,7 +282,7 @@ test('Read aloud uses the speech output of the browser', async ({ page, wp }) =>
     // @ts-ignore
     const spoken = await page.evaluate(() => window.__spoken);
     const text = spoken.map((part: { text: string }) => part.text).join(' ');
-    expect(spoken[0].text).toContain('Log, stardate 47634.4.');
+    expect(spoken[0].text).toContain('Arrival in orbit.');
     expect(text).toContain('We have reached orbit.');
     expect(text).toContain('Mission objectives. Establish contact with the government.');
     expect(text).not.toContain('MISSION');
@@ -307,18 +307,25 @@ test('Read aloud uses the speech output of the browser', async ({ page, wp }) =>
 test('Without speech output or with the setting off there is no read aloud button', async ({ page, wp }) => {
     await page.addInitScript("Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: undefined });");
     await page.goto(`${wp.url}${POST}`);
-    await expect(page.locator('.lcars-read-aloud')).toHaveCount(0);
+    await expect(page.locator('.starship-read-aloud')).toHaveCount(0);
 
     await wp.setOptions({ starship_console_read_aloud: 0 });
     const html = await (await page.request.get(`${wp.url}${POST}`)).text();
-    expect(html).not.toContain('lcars-read-aloud');
+    expect(html).not.toContain('starship-read-aloud');
+});
+
+// @ts-ignore
+test('Without a voice of the device there is no read aloud button, online voices are never used', async ({ page, wp }) => {
+    await page.addInitScript(RECORD_SPEECH.replace(/localService: true/g, 'localService: false'));
+    await page.goto(`${wp.url}${POST}`);
+    await expect(page.locator('.starship-read-aloud')).toBeHidden();
 });
 
 // @ts-ignore
 test('Status messages change in the frame', async ({ page, wp }) => {
     await page.clock.install();
     await page.goto(`${wp.url}/`);
-    const messages = page.locator('.lcars-status-messages');
+    const messages = page.locator('.starship-status-messages');
     const first = await messages.textContent();
     expect(first).toBeTruthy();
     await page.clock.fastForward(6500);
@@ -337,9 +344,9 @@ test('The Konami code starts the warp jump', async ({ page, wp }) => {
     for (const key of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) {
         await page.keyboard.press(key);
     }
-    const warp = page.locator('.lcars-warp');
+    const warp = page.locator('.starship-warp');
     await expect(warp).toBeVisible();
-    await expect(warp).toContainText('Warp 9 – engage!');
+    await expect(warp).toContainText('Light speed – go!');
     expect(await playedTones(page)).toEqual([160]);
     await page.clock.fastForward(3000);
     await expect(warp).toHaveCount(0);
@@ -382,8 +389,8 @@ test('The bridge hum starts with the first click and stops with the sound toggle
     expect(await playedTones(page)).toContain(58);
 
     // the sound toggle switches it off, and on again.
-    await page.locator('.lcars-sound-toggle button').click();
-    await page.locator('.lcars-sound-toggle button').click();
+    await page.locator('.starship-sound-toggle button').click();
+    await page.locator('.starship-sound-toggle button').click();
     expect(await playedTones(page)).toContain(58);
 });
 
@@ -398,7 +405,7 @@ test('Page transitions are loaded only if switched on', async ({ page, wp }) => 
 });
 
 // @ts-ignore
-test('The settings page has the tabs “Ship” and “Extras”', async ({ page, wp }) => {
+test('The settings page has the tabs "Ship" and "Extras"', async ({ page, wp }) => {
     await page.goto(wp.adminUrl('themes.php?page=starship-console'));
     for (const name of ['Ship', 'Extras']) {
         await expect(page.locator('[role="tab"], a.nav-tab').filter({ hasText: new RegExp(`^${name}$`) })).toBeVisible();

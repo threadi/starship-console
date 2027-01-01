@@ -45,7 +45,7 @@ class Extras extends starshipConsoleTests {
 		Extras_Object::get_instance()->register_block_styles();
 		$style = WP_Block_Styles_Registry::get_instance()->get_registered( 'core/post-date', Extras_Object::STARDATE_STYLE );
 		$this->assertIsArray( $style );
-		$this->assertSame( 'Stardate', $style['label'] );
+		$this->assertSame( 'Mission date', $style['label'] );
 	}
 
 	/**
@@ -56,23 +56,21 @@ class Extras extends starshipConsoleTests {
 	public function test_ship_name(): void {
 		$extras = Extras_Object::get_instance();
 
-		update_option( 'blogname', 'Enterprise of Hope' );
-		$this->assertSame( 'USS Enterprise of Hope', $extras->get_default_ship_name() );
-		$this->assertSame( 'USS Enterprise of Hope', $extras->get_ship_name() );
+		update_option( 'blogname', 'Hope' );
+		$this->assertSame( 'Starship Hope', $extras->get_default_ship_name() );
+		$this->assertSame( 'Starship Hope', $extras->get_ship_name() );
 
 		// no second prefix.
-		update_option( 'blogname', 'U.S.S. Testing' );
-		$this->assertSame( 'U.S.S. Testing', $extras->get_ship_name() );
-		update_option( 'blogname', 'uss Lower' );
-		$this->assertSame( 'uss Lower', $extras->get_ship_name() );
+		update_option( 'blogname', 'starship Lower' );
+		$this->assertSame( 'starship Lower', $extras->get_ship_name() );
 
 		// without site title.
 		update_option( 'blogname', '' );
-		$this->assertSame( 'USS Starship Console', $extras->get_ship_name() );
+		$this->assertSame( 'Starship Console', $extras->get_ship_name() );
 
 		// the setting wins.
-		update_option( 'starship_console_ship_name', '  ISS Example  ' );
-		$this->assertSame( 'ISS Example', $extras->get_ship_name() );
+		update_option( 'starship_console_ship_name', '  Example  ' );
+		$this->assertSame( 'Example', $extras->get_ship_name() );
 	}
 
 	/**
@@ -83,7 +81,7 @@ class Extras extends starshipConsoleTests {
 	public function test_ship_registry(): void {
 		$extras   = Extras_Object::get_instance();
 		$registry = $extras->get_default_ship_registry();
-		$this->assertMatchesRegularExpression( '/^NCC-[1-9]\d{4}$/', $registry );
+		$this->assertMatchesRegularExpression( '/^SC-[1-9]\d{4}$/', $registry );
 
 		// always the same for the same address, another one for another address.
 		$this->assertSame( $registry, $extras->get_default_ship_registry() );
@@ -92,10 +90,10 @@ class Extras extends starshipConsoleTests {
 		remove_all_filters( 'home_url' );
 
 		$this->assertSame( $registry, $extras->get_ship_registry() );
-		update_option( 'starship_console_ship_registry', 'NX-01' );
-		$this->assertSame( 'NX-01', $extras->get_ship_registry() );
-		update_option( 'starship_console_ship_name', 'USS Example' );
-		$this->assertSame( 'USS Example · NX-01', $extras->get_ship_identity() );
+		update_option( 'starship_console_ship_registry', 'AB-01' );
+		$this->assertSame( 'AB-01', $extras->get_ship_registry() );
+		update_option( 'starship_console_ship_name', 'Example' );
+		$this->assertSame( 'Example · AB-01', $extras->get_ship_identity() );
 	}
 
 	/**
@@ -147,23 +145,23 @@ class Extras extends starshipConsoleTests {
 		// without the block style: the normal date.
 		$html = $this->render_date( $post_id );
 		$this->assertStringContainsString( '1987-01-01', $html );
-		$this->assertStringNotContainsString( 'Stardate', $html );
+		$this->assertStringNotContainsString( 'Mission date', $html );
 
 		// with the block style.
-		$html = $this->render_date( $post_id, '{"className":"is-style-lcars-stardate"}' );
-		$this->assertStringContainsString( '>Stardate 41000.0<', $html );
+		$html = $this->render_date( $post_id, '{"className":"is-style-starship-stardate"}' );
+		$this->assertStringContainsString( '>Mission date 17000.0<', $html );
 		$this->assertStringContainsString( 'title="1987-01-01"', $html );
 		$this->assertStringContainsString( 'datetime="1987-01-01T00:00:00+00:00"', $html );
-		$this->assertStringContainsString( 'lcars-stardate', $html );
+		$this->assertStringContainsString( 'starship-stardate', $html );
 
 		// with a link to the post.
-		$html = $this->render_date( $post_id, '{"className":"is-style-lcars-stardate","isLink":true}' );
+		$html = $this->render_date( $post_id, '{"className":"is-style-starship-stardate","isLink":true}' );
 		$this->assertStringContainsString( '<a ', $html );
-		$this->assertMatchesRegularExpression( '#<time [^>]*>(<a [^>]*>)?Stardate 41000\.0<#', $html );
+		$this->assertMatchesRegularExpression( '#<time [^>]*>(<a [^>]*>)?Mission date 17000\.0<#', $html );
 
 		// all dates with the setting.
 		update_option( 'starship_console_stardate_posts', 1 );
-		$this->assertStringContainsString( '>Stardate 41000.0<', $this->render_date( $post_id ) );
+		$this->assertStringContainsString( '>Mission date 17000.0<', $this->render_date( $post_id ) );
 	}
 
 	/**
@@ -186,11 +184,11 @@ class Extras extends starshipConsoleTests {
 	 * @return void
 	 */
 	public function test_stardate_clock(): void {
-		$html = do_blocks( '<!-- wp:paragraph {"className":"lcars-stardate-clock"} --><p class="lcars-stardate-clock">Stardate</p><!-- /wp:paragraph -->' );
-		$this->assertMatchesRegularExpression( '#<p[^>]*>Stardate \d{5}\.\d</p>#', $html );
+		$html = do_blocks( '<!-- wp:paragraph {"className":"starship-stardate-clock"} --><p class="starship-stardate-clock">Mission date</p><!-- /wp:paragraph -->' );
+		$this->assertMatchesRegularExpression( '#<p[^>]*>Mission date \d{5}\.\d</p>#', $html );
 
 		// other paragraphs stay as they are.
-		$this->assertMatchesRegularExpression( '#<p[^>]*>Stardate</p>#', do_blocks( '<!-- wp:paragraph --><p>Stardate</p><!-- /wp:paragraph -->' ) );
+		$this->assertMatchesRegularExpression( '#<p[^>]*>Mission date</p>#', do_blocks( '<!-- wp:paragraph --><p>Mission date</p><!-- /wp:paragraph -->' ) );
 		$this->assertSame( 'x', Extras_Object::get_instance()->fill_stardate_clock( 'x', array( 'attrs' => array( 'className' => array( 'no string' ) ) ) ) );
 	}
 
@@ -208,7 +206,7 @@ class Extras extends starshipConsoleTests {
 		$this->go_to( home_url( '/?p=999999' ) );
 		$this->assertTrue( is_404() );
 		$this->assertSame( 'yellow', $extras->get_alert_level() );
-		$this->assertContains( 'lcars-alert-yellow', get_body_class() );
+		$this->assertContains( 'starship-alert-yellow', get_body_class() );
 		update_option( 'starship_console_alert_404', 0 );
 		$this->assertSame( '', $extras->get_alert_level() );
 		$this->go_to( home_url( '/' ) );
@@ -225,7 +223,7 @@ class Extras extends starshipConsoleTests {
 		$this->assertSame( '', $extras->get_alert_level() );
 		$this->log_in();
 		$this->assertSame( 'red', $extras->get_alert_level() );
-		$this->assertSame( array( 'lcars-alert-red' ), $extras->add_alert_class( array() ) );
+		$this->assertSame( array( 'starship-alert-red' ), $extras->add_alert_class( array() ) );
 
 		set_transient( Site_Status::SITE_HEALTH_TRANSIENT, '{"good":10,"recommended":10,"critical":0}' );
 		$this->assertSame( 'yellow', $extras->get_alert_level() );
@@ -293,7 +291,7 @@ class Extras extends starshipConsoleTests {
 		$this->assertSame(
 			array(
 				'all'          => true,
-				'label'        => 'Stardate %s',
+				'label'        => 'Mission date %s',
 				'decimalPoint' => '.',
 			),
 			json_decode( $matches[1], true )

@@ -24,14 +24,14 @@ function collectErrors(page): string[] {
 }
 
 // @ts-ignore
-test('Front page shows the LCARS frame', async ({ page, wp }) => {
+test('Front page shows the console frame', async ({ page, wp }) => {
     const errors = collectErrors(page);
     await page.goto(`${wp.url}/`);
 
     // the frame: header with elbow, main frame with sidebar.
-    await expect(page.locator('.lcars-frame--header')).toBeVisible();
-    await expect(page.locator('.lcars-frame--main')).toBeVisible();
-    await expect(page.locator('.lcars-side').first()).toBeVisible();
+    await expect(page.locator('.starship-frame--header')).toBeVisible();
+    await expect(page.locator('.starship-frame--main')).toBeVisible();
+    await expect(page.locator('.starship-side').first()).toBeVisible();
     await expect(page.locator('.wp-block-site-title')).toHaveText(siteName);
     await expect(page.locator('.wp-block-site-title')).toHaveCSS('font-family', /Antonio/);
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
@@ -40,8 +40,8 @@ test('Front page shows the LCARS frame', async ({ page, wp }) => {
     await expect(page.locator('h1')).toHaveText('Bridge');
 
     // CSS and script of the theme.
-    await expect(page.locator('link#starship-console-css')).toHaveAttribute('href', /\/starship-console\/assets\/css\/lcars\.css/);
-    await expect(page.locator('script#starship-console-lcars-js-module')).toHaveAttribute('src', /\/starship-console\/assets\/js\/lcars\.js/);
+    await expect(page.locator('link#starship-console-css')).toHaveAttribute('href', /\/starship-console\/assets\/css\/console\.css/);
+    await expect(page.locator('script#starship-console-frontend-js-module')).toHaveAttribute('src', /\/starship-console\/assets\/js\/console\.js/);
 
     // no PHP error and no JavaScript error.
     await expect(page.locator('body')).not.toContainText(/Fatal error|Warning:|Notice:|Deprecated:/);
@@ -52,7 +52,7 @@ test('Front page shows the LCARS frame', async ({ page, wp }) => {
 test('Settings are passed to the script', async ({ page, wp }) => {
     await page.goto(`${wp.url}/`);
 
-    const data = JSON.parse((await page.locator('#wp-script-module-data-starship-console-lcars').textContent()) || '{}');
+    const data = JSON.parse((await page.locator('#wp-script-module-data-starship-console-frontend').textContent()) || '{}');
     expect(data).toMatchObject({
         soundEnabled: true,
         soundDefault: 'on',
@@ -66,17 +66,17 @@ test('Settings are passed to the script', async ({ page, wp }) => {
 });
 
 for (const [name, path, text] of [
-    ['single post', '/log-stardate-47634-4/', 'Log, stardate 47634.4'],
-    ['page', '/sickbay/', 'Sickbay'],
+    ['single post', '/arrival-in-orbit/', 'Arrival in orbit'],
+    ['page', '/medical-bay/', 'Medical bay'],
     ['category archive', '/category/starship-console-log/', 'Status report deck 3'],
-    ['search', '/?s=Jefferies', 'Maintenance schedule Jefferies tubes'],
+    ['search', '/?s=shafts', 'Maintenance schedule service shafts'],
 ]) {
     // @ts-ignore
     test(`Template: ${name}`, async ({ page, wp }) => {
         const errors = collectErrors(page);
         await page.goto(`${wp.url}${path}`);
 
-        await expect(page.locator('.lcars-frame--main')).toBeVisible();
+        await expect(page.locator('.starship-frame--main')).toBeVisible();
         await expect(page.locator('main, .wp-site-blocks').first()).toContainText(text);
         await expect(page.locator('body')).not.toContainText(/Fatal error|Warning:|Notice:|Deprecated:/);
         expect(errors).toEqual([]);
@@ -88,6 +88,15 @@ test('Template: 404', async ({ page, wp }) => {
     const response = await page.goto(`${wp.url}/this-page-does-not-exist/`);
 
     expect(response?.status()).toBe(404);
-    await expect(page.locator('.lcars-frame--main')).toBeVisible();
-    await expect(page.locator('.is-style-lcars-label').first()).toBeVisible();
+    await expect(page.locator('.starship-frame--main')).toBeVisible();
+    await expect(page.locator('.is-style-starship-label').first()).toBeVisible();
+});
+
+// @ts-ignore
+test('The status message in the frame is not cut off at its lower edge', async ({ page, wp }) => {
+    await page.goto(`${wp.url}/`);
+    const message = page.locator('.starship-status-messages').first();
+    await expect(message).toBeVisible();
+    await expect(message).toHaveCSS('overflow-y', 'visible');
+    await expect(message).toHaveCSS('text-overflow', 'ellipsis');
 });

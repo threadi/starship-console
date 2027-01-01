@@ -24,11 +24,11 @@ class Assets extends starshipConsoleTests {
 		do_action( 'wp_enqueue_scripts' );
 
 		$this->assertTrue( wp_style_is( Assets_Object::STYLE_HANDLE, 'enqueued' ) );
-		$this->assertStringEndsWith( '/assets/css/lcars.css', wp_styles()->registered[ Assets_Object::STYLE_HANDLE ]->src );
+		$this->assertStringEndsWith( '/assets/css/console.css', wp_styles()->registered[ Assets_Object::STYLE_HANDLE ]->src );
 
 		$html = $this->get_enqueued_script_modules_html();
 		$this->assertStringContainsString( 'id="' . Assets_Object::SCRIPT_MODULE . '-js-module"', $html );
-		$this->assertStringContainsString( '/assets/js/lcars.js', $html );
+		$this->assertStringContainsString( '/assets/js/console.js', $html );
 	}
 
 	/**
@@ -51,7 +51,7 @@ class Assets extends starshipConsoleTests {
 		$this->assertSame( 'Menu', $data['i18n']['menu'] );
 		$this->assertSame( 'Sound: on', $data['i18n']['soundOn'] );
 		$this->assertSame( 'Sound: off', $data['i18n']['soundOff'] );
-		$this->assertSame( 'Stardate %s', $data['i18n']['stardate'] );
+		$this->assertSame( 'Mission date %s', $data['i18n']['stardate'] );
 		$this->assertSame( 'Self-destruct in %d seconds', $data['i18n']['selfDestruct'] );
 		$this->assertCount( 10, $data['i18n']['statusMessages'] );
 		$this->assertSame( '.', $data['decimalPoint'] );
@@ -111,11 +111,11 @@ class Assets extends starshipConsoleTests {
 	 */
 	public function test_hide_sound_toggle(): void {
 		// test 1: sounds enabled (default).
-		$this->assertStringContainsString( 'lcars-sound-toggle', $this->render_button( 'lcars-sound-toggle' ) );
+		$this->assertStringContainsString( 'starship-sound-toggle', $this->render_button( 'starship-sound-toggle' ) );
 
 		// test 2: sounds disabled: the toggle disappears, other buttons stay.
 		update_option( 'starship_console_sound_enabled', 0 );
-		$this->assertSame( '', trim( $this->render_button( 'lcars-sound-toggle' ) ) );
+		$this->assertSame( '', trim( $this->render_button( 'starship-sound-toggle' ) ) );
 		$this->assertStringContainsString( 'other-button', $this->render_button( 'other-button' ) );
 	}
 
@@ -131,8 +131,8 @@ class Assets extends starshipConsoleTests {
 
 		// only whole class names count.
 		update_option( 'starship_console_read_aloud', 0 );
-		$this->assertSame( '<p>x</p>', $assets->hide_disabled_elements( '<p>x</p>', array( 'attrs' => array( 'className' => 'lcars-read-aloud-extra' ) ) ) );
-		$this->assertSame( '', $assets->hide_disabled_elements( '<p>x</p>', array( 'attrs' => array( 'className' => 'one lcars-read-aloud two' ) ) ) );
+		$this->assertSame( '<p>x</p>', $assets->hide_disabled_elements( '<p>x</p>', array( 'attrs' => array( 'className' => 'starship-read-aloud-extra' ) ) ) );
+		$this->assertSame( '', $assets->hide_disabled_elements( '<p>x</p>', array( 'attrs' => array( 'className' => 'one starship-read-aloud two' ) ) ) );
 	}
 
 	/**
@@ -142,13 +142,13 @@ class Assets extends starshipConsoleTests {
 	 */
 	public function test_hide_disabled_elements(): void {
 		$options = array(
-			'lcars-ship'             => 'starship_console_ship_show',
-			'lcars-stardate-clock'   => 'starship_console_stardate_clock',
-			'lcars-red-alert-toggle' => 'starship_console_red_alert',
-			'lcars-read-aloud'       => 'starship_console_read_aloud',
-			'lcars-status-messages'  => 'starship_console_status_messages',
-			'lcars-self-destruct'    => 'starship_console_easter_eggs',
-			'lcars-sound-toggle'     => 'starship_console_sound_enabled',
+			'starship-ship'             => 'starship_console_ship_show',
+			'starship-stardate-clock'   => 'starship_console_stardate_clock',
+			'starship-red-alert-toggle' => 'starship_console_red_alert',
+			'starship-read-aloud'       => 'starship_console_read_aloud',
+			'starship-status-messages'  => 'starship_console_status_messages',
+			'starship-self-destruct'    => 'starship_console_easter_eggs',
+			'starship-sound-toggle'     => 'starship_console_sound_enabled',
 		);
 		$this->assertSame( array_keys( $options ), array_values( array_intersect( array_keys( $options ), array_keys( Assets_Object::get_instance()->get_switchable_elements() ) ) ) );
 		$this->assertCount( count( $options ), Assets_Object::get_instance()->get_switchable_elements() );
@@ -179,7 +179,7 @@ class Assets extends starshipConsoleTests {
 		$assets->print_script_module_data();
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'type="application/json"', $html );
-		$this->assertStringContainsString( 'id="wp-script-module-data-starship-console-lcars"', $html );
+		$this->assertStringContainsString( 'id="wp-script-module-data-starship-console-frontend"', $html );
 		$this->assertSame( 1, preg_match( '#<script[^>]*>(.*)</script>#s', $html, $matches ) );
 		$data = json_decode( $matches[1], true );
 		$this->assertIsArray( $data );

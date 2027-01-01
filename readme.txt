@@ -1,161 +1,94 @@
 === Starship Console ===
 Contributors: threadi
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: @@VersionNumber@@
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Block theme in the style of the LCARS interfaces.
+Block theme that shows every page as a spaceship console, with a look known from popular science fiction series.
 
 == Description ==
 
-Starship Console shows every page as a console screen in the LCARS style:
-a header frame with an elbow, a number block and pill-shaped navigation, and
-below it a main frame with a sidebar, bars at the top and bottom and the content.
+Starship Console shows every page as the screen of a spaceship console: a header frame with an elbow, a number block and pill-shaped navigation, and below it a main frame with a sidebar, bars at the top and bottom and the content.
 
-The frame is built entirely from core blocks (Group with flex layout,
-background colors, border radii, minimum heights and gradients for the inner
-curves). Additional CSS (assets/css/lcars.css) is only used for:
-
-* The pill style of the navigation items (the Navigation block has no settings for this).
-* Width and height of the sidebar template part in the main frame.
-* The rearranged navigation and dark form fields.
-
-The sizes of the frame (column width, bar height, radii) are defined centrally
-in theme.json under settings.custom.lcars.
-
-= Installation =
-
-1. Download starship-console.zip from the latest release:
-   https://github.com/threadi/starship-console/releases
-2. Upload it under Appearance → Themes → Add New → Upload Theme.
-3. Activate the theme. Settings: Appearance → Starship Console.
-
-For the development (from the repository with “composer install”) see readme.md.
-Without the Composer packages the theme works with its default values; a notice
-is shown in the admin area.
-
-= Updates =
-
-The theme is distributed via GitHub. While it is active, WordPress checks the
-latest release there and shows updates like for any other theme, including
-auto-updates. The check requests the public GitHub API without any data of your
-website; its result is cached for six hours.
-
-= Settings =
-
-The settings page uses the Composer package threadi/easy-settings-for-wordpress
-(DataView from WordPress 7.0, the classic settings page before). Tabs: Sound (on/off, default for visitors, volume, delay), Navigation
-(rearrange or dropdown, animation), Display (random numbers), Ship (name and
-registry number), Extras (see below), Demo content and
-About & licenses (what LCARS is, note on trademarks, the font Antonio, licenses).
-The values are passed to assets/js/lcars.js via “script_module_data” (printed
-by the theme itself before WordPress 6.7).
-
-= Demo content =
-
-Appearance → Starship Console → Demo content creates sample pages (with
-sub-pages), four posts in the category “Log” and a menu with a submenu, and sets
-“Bridge” as the front page and “Log” as the posts page. Everything that is
-created or changed is recorded in the option starship_console_demo. “Remove”
-deletes exactly this content (even if it was edited) and restores the front
-page and the posts page. Your own content stays untouched.
+The frame is built entirely from core blocks and can be edited in the Site Editor. The sizes of the frame are defined centrally in theme.json under settings.custom.starship. Additional CSS is only used for what blocks cannot do.
 
 = Navigation =
 
-Instead of dropdowns, the row of buttons rearranges itself: clicking a menu
-item with sub-items shows “Back”, the parent item (as a link) and the sub-items.
-Escape goes back one level. On sub-pages the row starts at the matching level.
-Without JavaScript, regular submenus are shown (on a black background).
-
-= Random numbers =
-
-Paragraphs with the CSS class lcars-random (sidebar codes, number block in the
-header) get new digits on every page view. The format and a leading panel number
-such as “03-” are kept. The class can be added to other blocks in the editor
-under Block → Advanced → Additional CSS class(es).
-
-= Sounds =
-
-Clicks on controls play short signal tones. They are generated in the browser
-with the Web Audio API; there are no audio files. The “Sound: on/off” toggle in
-the header (a button with the CSS class lcars-sound-toggle) stores the choice in
-the browser. To switch sounds off for the whole site or change the default:
-Appearance → Starship Console → Sound. With sound on, links open with a short
-delay (default 110 ms) so that the tone is not cut off.
-
-= Translations =
-
-All texts are in English and translatable (text domain starship-console).
-A German translation is included in languages/ (de_DE). The template POT file
-is languages/starship-console.pot.
+Instead of dropdowns, the row of buttons rearranges itself: clicking a menu item with sub-items shows "Back", the parent item (as a link) and the sub-items. Escape goes back one level. Without JavaScript, regular submenus are shown. Dropdowns can be chosen in the settings.
 
 = Building blocks =
 
 * Template parts: Header, Sidebar, Frame top, Frame bottom.
-* Block styles: LCARS Bracket and LCARS Panel (Group), LCARS Label (Heading/Paragraph), LCARS Block (Button).
-* Style variations: Default (TNG), Blue, Red Alert.
-* Block styles: Stardate (Post Date).
-* Patterns: LCARS status panel, LCARS status panel (live), LCARS buttons, LCARS info panel,
-  LCARS red alert button, LCARS read aloud button.
+* Block styles: Console Bracket and Console Panel (Group), Console Label (Heading/Paragraph), Console Block (Button), Mission date (Post Date).
+* Style variations: Default, Blue, Red Alert.
+* Patterns: status panel, status panel (live), buttons, info panel, red alert button, read aloud button.
 
 = Extras =
 
-Every extra can be switched off under Appearance → Starship Console → Ship and
-Extras. Sounds are generated by the browser, animations respect “reduced motion”.
+Every extra can be switched off under Appearance → Starship Console. Animations respect "reduced motion".
 
-* Ship identity: every website is its own ship, with name and registry number in
-  the header (default: “USS” and the site title, a registry number generated from
-  the address of the website).
-* Stardate: a stardate clock in the frame and dates as stardate (block style
-  “Stardate” or all dates). Fan formula: 1000 units per year, 1987 (the first
-  season of TNG) starts at stardate 41000.
-* Red alert: a button in the header switches the console to red alert for eight
-  seconds, with a klaxon; while an alert is active, the button cancels it. The
-  404 page is shown as yellow alert. Optionally (off by default), administrators
-  see a yellow or red alert if Site Health should be improved or found critical
-  issues.
-* Page transitions: the content is wiped out and in (View Transitions).
-* “Computer, …” search: confirmation tone and “Working …” on the search button.
-* Read aloud: a button above posts reads the post with the speech output of the
-  browser (Web Speech API). Voices installed on the device are preferred; some
-  browsers (e.g. Chrome) also offer online voices which send the text to their
-  vendor.
-* Bridge hum: a quiet hum generated by the browser (off by default).
-* Status messages: changing ship messages in the frame.
-* Easter eggs: a warp jump after the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) and a
-  self-destruct countdown on the 404 page.
+* Sounds: clicks on controls play short signal tones, generated in the browser with the Web Audio API. There are no audio files. Visitors can switch them off with the toggle in the header.
+* Random numbers: paragraphs with the CSS class starship-random get new digits on every page view.
+* Ship identity: every website is its own ship, with name and registry number in the header.
+* Mission date: a running clock in the frame and dates as mission date. Every year has 1000 units, counted from 1970.
+* Alerts: a button switches the console to red alert for eight seconds; the 404 page is shown as yellow alert. Optionally, administrators see an alert if Site Health found issues.
+* Page transitions, a quiet background hum (off by default), changing status messages and easter eggs.
+* Read aloud: a button above posts reads the post with the speech output of the browser.
 
 = Live status values =
 
-The pattern “LCARS status panel (live)” shows current values of the website:
-WordPress and PHP version, available updates, Site Health status, the date the
-website was commissioned, the number of posts, pages and comments and the
-stardate of the latest post. The values come from the block bindings source
-“starship-console/site-status” and can also be connected to any paragraph,
-heading or button in the panel “Attributes” of the block (WordPress 6.9 and
-later). Versions and updates are only shown to users who can manage the options
-of the website; everyone else sees “Access denied”. A page cache must not store
-pages for logged-in users (the default of common caching plugins); otherwise
-visitors could get the values an administrator has seen.
+The pattern "Console status panel (live)" shows current values of the website. They come from the block bindings source "starship-console/site-status" and can be connected to any paragraph, heading or button. Versions and updates are only shown to users who can manage the options of the website. A page cache must not store pages for logged-in users (the default of common caching plugins).
 
-Unofficial fan design. Star Trek and LCARS are trademarks or works of
-Paramount/CBS; this theme contains no original graphics or logos.
+= Privacy =
 
-== Copyright ==
+The theme does not collect any data and does not connect to external servers. Fonts are loaded from your own website. The choice of a visitor for the sound is stored only in their browser (local storage, key "starshipConsoleSound"). Read aloud uses only voices installed on the device of the visitor, so the text does not leave it.
 
-Starship Console, (C) 2026 Thomas Zwirner, GPLv3 or later.
+This theme is an independent work. It contains no graphics, logos, fonts or sound recordings of films or series.
 
-Uses the Composer packages threadi/easy-settings-for-wordpress and
-threadi/easy-dialog-for-wordpress (GPLv3 or later).
+== Installation ==
 
-Antonio (font), Copyright 2013 The Antonio Project Authors,
-SIL Open Font License 1.1, see assets/fonts/OFL.txt.
-Source: https://github.com/googlefonts/antonioFont
+1. Go to Appearance → Themes → Add New and search for "Starship Console", or upload the ZIP file there.
+2. Activate the theme.
+3. Change the settings under Appearance → Starship Console, if you like.
+
+== Frequently Asked Questions ==
+
+= How do I switch off the sounds? =
+
+Under Appearance → Starship Console → Sound, for the whole website or only as default for new visitors.
+
+= Is there a translation? =
+
+All texts are translatable. Translations are managed on translate.wordpress.org, WordPress installs the available ones automatically.
 
 == Changelog ==
 
 = @@VersionNumber@@ =
-- Initial release
+See changelog.md in the repository: https://github.com/threadi/starship-console/blob/master/changelog.md
+
+== Resources ==
+
+Starship Console, Copyright 2027 Thomas Zwirner
+License: GPL-3.0-or-later, https://www.gnu.org/licenses/gpl-3.0.html
+
+Antonio (font), Copyright 2013 The Antonio Project Authors
+License: SIL Open Font License 1.1, see assets/fonts/OFL.txt
+Source: https://github.com/googlefonts/antonioFont
+
+Easy Settings for WordPress, Copyright Thomas Zwirner
+License: GPL-3.0-or-later
+Source: https://github.com/threadi/easy-settings-for-wordpress
+
+Easy Dialog for WordPress, Copyright Thomas Zwirner
+License: GPL-3.0-or-later
+Source: https://github.com/threadi/easy-dialog-for-wordpress
+
+Composer autoloader, Copyright Nils Adermann, Jordi Boggiano
+License: MIT, see vendor/composer/LICENSE
+Source: https://github.com/composer/composer
+
+screenshot.png shows the theme itself with its own demo texts, Copyright 2027 Thomas Zwirner
+License: GPL-3.0-or-later

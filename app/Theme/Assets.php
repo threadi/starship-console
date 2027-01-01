@@ -23,7 +23,7 @@ class Assets {
 	/**
 	 * The ID of the script module.
 	 */
-	public const SCRIPT_MODULE = 'starship-console-lcars';
+	public const SCRIPT_MODULE = 'starship-console-frontend';
 
 	/**
 	 * Instance of actual object.
@@ -118,14 +118,14 @@ class Assets {
 	public function enqueue(): void {
 		wp_enqueue_style(
 			self::STYLE_HANDLE,
-			Helper::get_url( 'assets/css/lcars.css' ),
+			Helper::get_url( 'assets/css/console.css' ),
 			array(),
 			Helper::get_version()
 		);
 
 		wp_enqueue_script_module(
 			self::SCRIPT_MODULE,
-			Helper::get_url( 'assets/js/lcars.js' ),
+			Helper::get_url( 'assets/js/console.js' ),
 			array(),
 			Helper::get_version()
 		);
@@ -134,7 +134,7 @@ class Assets {
 	/**
 	 * Pass the settings and the translated texts to the script module.
 	 *
-	 * The script reads them from the JSON block "wp-script-module-data-starship-console-lcars".
+	 * The script reads them from the JSON block "wp-script-module-data-starship-console-frontend".
 	 *
 	 * @param array<string,mixed> $data Existing data.
 	 *
@@ -149,8 +149,8 @@ class Assets {
 			'menu'               => __( 'Menu', 'starship-console' ),
 			'soundOn'            => __( 'Sound: on', 'starship-console' ),
 			'soundOff'           => __( 'Sound: off', 'starship-console' ),
-			/* translators: %s: a stardate, e.g. 47634.4 */
-			'stardate'           => __( 'Stardate %s', 'starship-console' ),
+			/* translators: %s: a stardate, e.g. 23634.4 */
+			'stardate'           => __( 'Mission date %s', 'starship-console' ),
 			'redAlert'           => __( 'Red alert', 'starship-console' ),
 			'cancelAlert'        => __( 'Cancel alert', 'starship-console' ),
 			'redAlertActive'     => __( 'Red alert! All hands to battle stations.', 'starship-console' ),
@@ -163,18 +163,18 @@ class Assets {
 			/* translators: %d: seconds until the self-destruct */
 			'selfDestruct'       => __( 'Self-destruct in %d seconds', 'starship-console' ),
 			'selfDestructCancel' => __( 'Self-destruct sequence aborted.', 'starship-console' ),
-			'engage'             => __( 'Warp 9 – engage!', 'starship-console' ),
+			'engage'             => __( 'Light speed – go!', 'starship-console' ),
 			'statusMessages'     => array(
-				__( 'Deflector array calibrated', 'starship-console' ),
-				__( 'Inertial dampers nominal', 'starship-console' ),
+				__( 'Navigation array calibrated', 'starship-console' ),
+				__( 'Gravity control nominal', 'starship-console' ),
 				__( 'Long-range sensors: no anomalies', 'starship-console' ),
-				__( 'Subspace relay online', 'starship-console' ),
+				__( 'Long-range relay online', 'starship-console' ),
 				__( 'Structural integrity at 100 %', 'starship-console' ),
-				__( 'Replicator queue empty', 'starship-console' ),
-				__( 'Plasma conduits stable', 'starship-console' ),
-				__( 'Library computer synchronized', 'starship-console' ),
-				__( 'Holodeck program saved', 'starship-console' ),
-				__( 'Shuttle bay doors sealed', 'starship-console' ),
+				__( 'Galley queue empty', 'starship-console' ),
+				__( 'Power lines stable', 'starship-console' ),
+				__( 'Ship’s archive synchronized', 'starship-console' ),
+				__( 'Simulation program saved', 'starship-console' ),
+				__( 'Hangar doors sealed', 'starship-console' ),
 			),
 		);
 		return $data;
@@ -188,13 +188,13 @@ class Assets {
 	public function get_switchable_elements(): array {
 		$settings = Settings::get_instance();
 		return array(
-			'lcars-sound-toggle'     => static fn(): bool => $settings->get_frontend_config()['soundEnabled'],
-			'lcars-ship'             => static fn(): bool => $settings->is_enabled( 'ship_show' ),
-			'lcars-stardate-clock'   => static fn(): bool => $settings->is_enabled( 'stardate_clock' ),
-			'lcars-red-alert-toggle' => static fn(): bool => $settings->is_enabled( 'red_alert' ),
-			'lcars-read-aloud'       => static fn(): bool => $settings->is_enabled( 'read_aloud' ),
-			'lcars-status-messages'  => static fn(): bool => $settings->is_enabled( 'status_messages' ),
-			'lcars-self-destruct'    => static fn(): bool => $settings->is_enabled( 'easter_eggs' ),
+			'starship-sound-toggle'     => static fn(): bool => $settings->get_frontend_config()['soundEnabled'],
+			'starship-ship'             => static fn(): bool => $settings->is_enabled( 'ship_show' ),
+			'starship-stardate-clock'   => static fn(): bool => $settings->is_enabled( 'stardate_clock' ),
+			'starship-red-alert-toggle' => static fn(): bool => $settings->is_enabled( 'red_alert' ),
+			'starship-read-aloud'       => static fn(): bool => $settings->is_enabled( 'read_aloud' ),
+			'starship-status-messages'  => static fn(): bool => $settings->is_enabled( 'status_messages' ),
+			'starship-self-destruct'    => static fn(): bool => $settings->is_enabled( 'easter_eggs' ),
 		);
 	}
 
@@ -209,7 +209,7 @@ class Assets {
 	 */
 	public function hide_disabled_elements( string $block_content, array $block ): string {
 		$class_name = is_array( $block['attrs'] ?? null ) ? ( $block['attrs']['className'] ?? '' ) : '';
-		if ( ! is_string( $class_name ) || ! str_contains( $class_name, 'lcars-' ) ) {
+		if ( ! is_string( $class_name ) || ! str_contains( $class_name, 'starship-' ) ) {
 			return $block_content;
 		}
 

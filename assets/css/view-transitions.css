@@ -9,8 +9,8 @@
 		navigation: auto;
 	}
 
-	.lcars-frame--main main {
-		view-transition-name: lcars-content;
+	.starship-frame--main main {
+		view-transition-name: starship-content;
 	}
 
 	::view-transition-old(root),
@@ -18,22 +18,22 @@
 		animation: none;
 	}
 
-	::view-transition-old(lcars-content) {
-		animation: 0.28s steps(5, end) both lcars-wipe-out;
+	::view-transition-old(starship-content) {
+		animation: 0.28s steps(5, end) both starship-wipe-out;
 	}
 
-	::view-transition-new(lcars-content) {
-		animation: 0.42s steps(8, end) 0.05s both lcars-wipe-in;
+	::view-transition-new(starship-content) {
+		animation: 0.42s steps(8, end) 0.05s both starship-wipe-in;
 	}
 }
 
-@keyframes lcars-wipe-out {
+@keyframes starship-wipe-out {
 	to {
 		clip-path: inset(0 0 100% 0);
 	}
 }
 
-@keyframes lcars-wipe-in {
+@keyframes starship-wipe-in {
 	from {
 		clip-path: inset(0 0 100% 0);
 	}

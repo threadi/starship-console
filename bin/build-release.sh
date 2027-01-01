@@ -37,6 +37,22 @@ prepare() {
   "$COMPOSER_CMD" dump-autoload -oa --no-dev
 }
 
+# add files of a package, which are missing in its Composer archive, to the collected release.
+# usage: add_sources <package of threadi> <path> [<path> ...]
+add_sources() {
+  local package="$1" reference temp
+  shift
+  reference="$(php -r 'foreach ( json_decode( file_get_contents( "vendor/composer/installed.json" ), true )["packages"] as $p ) { if ( $p["name"] === "threadi/" . $argv[1] ) { echo $p["source"]["reference"]; } }' "$package")"
+  [[ "$reference" =~ ^[0-9a-f]{40}$ ]] || error "The installed version of threadi/$package is unknown."
+  temp="$(mktemp -d)"
+  # not as archive of GitHub: it leaves out the same files as the archive of Composer.
+  git -C "$temp" init -q
+  git -C "$temp" fetch -q --depth 1 "https://github.com/threadi/${package}.git" "$reference"
+  git -C "$temp" checkout -q FETCH_HEAD
+  (cd "$temp" && rsync -aR "$@" "$ROOT/$DIST/vendor/threadi/$package/")
+  rm -rf "${temp:?}"
+}
+
 collect() {
   local version="${1:-}"
   if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
@@ -49,13 +65,20 @@ collect() {
 
   # only what is listed here ends up in the zip. Nothing is deleted from the theme directory.
   # rsync stops with an error if one of these paths does not exist.
+  # vendor/bin is the directory of Composer for command line tools: empty without the dev packages.
   # vendor/composer/tmp-* are leftovers of interrupted downloads of composer, *~ are backup files.
+  # languages is missing on purpose: WordPress.org provides the translations as language packs.
   # vendor contains the package for the settings (threadi/easy-settings-for-wordpress).
-  rsync -aR --exclude='.*' --exclude='node_modules/' --exclude='/vendor/composer/tmp-*' --exclude='*~' \
+  rsync -aR --exclude='.*' --exclude='node_modules/' --exclude='/vendor/composer/tmp-*' --exclude='/vendor/bin/' --exclude='*~' \
     style.css functions.php theme.json screenshot.png readme.txt LICENSE composer.json \
-    app assets languages parts patterns styles templates \
+    app assets parts patterns styles templates \
     vendor \
     "$DIST/"
+
+  # the theme directory requires the sources of all minified files. The packages do not ship theirs,
+  # so they are taken from their repositories, in exactly the installed version.
+  add_sources easy-settings-for-wordpress assets/js package.json webpack.config.js
+  add_sources easy-dialog-for-wordpress src package.json
 
   # the package for the settings must be in the release.
   if [ ! -f "$DIST/vendor/threadi/easy-settings-for-wordpress/composer.json" ]; then

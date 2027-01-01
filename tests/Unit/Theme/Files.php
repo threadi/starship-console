@@ -25,10 +25,12 @@ class Files extends starshipConsoleTests {
 		$this->assertSame( 'Starship Console', $theme->get( 'Name' ) );
 		$this->assertSame( '@@VersionNumber@@', $theme->get( 'Version' ) );
 		$this->assertSame( 'starship-console', $theme->get( 'TextDomain' ) );
-		$this->assertSame( '/languages', $theme->get( 'DomainPath' ) );
+		// not set: the release contains no language files, and /languages is the default of WordPress.
+		$this->assertEmpty( $theme->get( 'DomainPath' ) );
 		$this->assertSame( 'https://github.com/threadi/starship-console', $theme->get( 'ThemeURI' ) );
 		$this->assertSame( '6.6', $theme->get( 'RequiresWP' ) );
 		$this->assertSame( '8.2', $theme->get( 'RequiresPHP' ) );
+		$this->assertSame( '', (string) $theme->get( 'UpdateURI' ) );
 		$this->assertFalse( $theme->errors() );
 
 		$headers = get_file_data( TESTS_THEME_DIR . '/style.css', array( 'license' => 'License' ) );
@@ -95,7 +97,7 @@ class Files extends starshipConsoleTests {
 	public function test_theme_json_settings(): void {
 		$settings = wp_get_global_settings();
 
-		$this->assertIsArray( $settings['custom']['lcars'] ?? null );
+		$this->assertIsArray( $settings['custom']['starship'] ?? null );
 		$slugs = array_column( $settings['color']['palette']['theme'] ?? array(), 'slug' );
 		$this->assertNotEmpty( $slugs );
 
@@ -169,13 +171,38 @@ class Files extends starshipConsoleTests {
 	}
 
 	/**
+	 * Test that no brand names are used outside of "About & licenses".
+	 *
+	 * @return void
+	 */
+	public function test_no_brand_names(): void {
+		$files = array( 'style.css', 'readme.txt', 'theme.json' );
+		foreach ( array( 'app/Theme/*.php', 'patterns/*.php', 'parts/*.html', 'templates/*.html', 'styles/*.json', 'styles/blocks/*.json', 'assets/css/*.css', 'assets/js/*.js' ) as $pattern ) {
+			foreach ( (array) glob( TESTS_THEME_DIR . '/' . $pattern ) as $file ) {
+				$files[] = substr( (string) $file, strlen( TESTS_THEME_DIR ) + 1 );
+			}
+		}
+		foreach ( $files as $file ) {
+			// the class for content of version 1.0.0 has to know its CSS classes.
+			if ( 'app/Theme/Legacy_Markup.php' === $file ) {
+				continue;
+			}
+			$content = (string) file_get_contents( TESTS_THEME_DIR . '/' . $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			if ( 'app/Theme/Settings.php' === $file ) {
+				$content = (string) preg_replace( '/Tab: About & licenses\..*?Must be called last\./s', '', $content );
+			}
+			$this->assertDoesNotMatchRegularExpression( '/star ?trek|lcars|paramount|\bCBS\b|starfleet|okuda|\bTNG\b|\bNCC\b|holodeck|jefferies/i', $content, $file );
+		}
+	}
+
+	/**
 	 * Test the assets of the theme.
 	 *
 	 * @return void
 	 */
 	public function test_assets(): void {
-		$this->assertFileExists( TESTS_THEME_DIR . '/assets/css/lcars.css' );
-		$this->assertStringContainsString( 'AudioContext', (string) file_get_contents( TESTS_THEME_DIR . '/assets/js/lcars.js' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$this->assertFileExists( TESTS_THEME_DIR . '/assets/css/console.css' );
+		$this->assertStringContainsString( 'AudioContext', (string) file_get_contents( TESTS_THEME_DIR . '/assets/js/console.js' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$this->assertFileExists( TESTS_THEME_DIR . '/assets/fonts/Antonio-Variable.woff2' );
 		$this->assertStringContainsString( 'SIL OPEN FONT LICENSE', strtoupper( (string) file_get_contents( TESTS_THEME_DIR . '/assets/fonts/OFL.txt' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$this->assertFileExists( TESTS_THEME_DIR . '/screenshot.png' );

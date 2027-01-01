@@ -1,6 +1,6 @@
 {
     "name": "threadi/starship-console",
-    "description": "WordPress block theme in the style of the LCARS interfaces.",
+    "description": "WordPress block theme with a look known from popular science fiction series.",
     "type": "wordpress-theme",
     "license": "GPL-3.0-or-later",
     "authors": [
@@ -58,6 +58,6 @@
     },
     "require": {
         "php": ">=8.2",
-        "threadi/easy-settings-for-wordpress": "^3.11"
+        "threadi/easy-settings-for-wordpress": "^3.12"
     }
 }

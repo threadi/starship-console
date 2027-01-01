@@ -25,7 +25,7 @@ class Patterns extends starshipConsoleTests {
 	public function test_category(): void {
 		$category = WP_Block_Pattern_Categories_Registry::get_instance()->get_registered( Patterns_Object::CATEGORY );
 		$this->assertIsArray( $category );
-		$this->assertSame( 'LCARS', $category['label'] );
+		$this->assertSame( 'Starship Console', $category['label'] );
 	}
 
 	/**
@@ -81,6 +81,40 @@ class Patterns extends starshipConsoleTests {
 
 		$category = WP_Block_Pattern_Categories_Registry::get_instance()->get_registered( Patterns_Object::CATEGORY );
 		$this->assertIsArray( $category );
-		$this->assertSame( 'LCARS', $category['label'] );
+		$this->assertSame( 'Starship Console', $category['label'] );
+	}
+
+	/**
+	 * Test the starter content: only in a preview, with existing patterns and the pages used in the options.
+	 *
+	 * @return void
+	 */
+	public function test_starter_content(): void {
+		// test 1: nothing without a preview.
+		remove_theme_support( 'starter-content' );
+		Patterns_Object::get_instance()->add_starter_content();
+		$this->assertFalse( current_theme_supports( 'starter-content' ) );
+
+		// test 2: a front page and a page for the posts in the preview.
+		require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
+		$previous = $GLOBALS['wp_customize'] ?? null;
+		$manager  = new \WP_Customize_Manager();
+		$manager->start_previewing_theme();
+		$GLOBALS['wp_customize'] = $manager;
+		Patterns_Object::get_instance()->add_starter_content();
+		$manager->stop_previewing_theme();
+		$GLOBALS['wp_customize'] = $previous;
+
+		$content = get_theme_starter_content();
+		$this->assertSame( array( 'bridge', 'log' ), array_keys( $content['posts'] ) );
+		$this->assertSame( '{{bridge}}', $content['options']['page_on_front'] );
+		$this->assertSame( '{{log}}', $content['options']['page_for_posts'] );
+
+		$this->assertSame( 3, preg_match_all( '/"slug":"([^"]+)"/', $content['posts']['bridge']['post_content'], $slugs ) );
+		foreach ( $slugs[1] as $slug ) {
+			$this->assertTrue( WP_Block_Patterns_Registry::get_instance()->is_registered( $slug ), $slug );
+		}
+
+		remove_theme_support( 'starter-content' );
 	}
 }

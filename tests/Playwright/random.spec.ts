@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures';
 
 /**
- * Return the texts of the elements with the class "lcars-random", as the server sends them and as the visitor sees them.
+ * Return the texts of the elements with the class "starship-random", as the server sends them and as the visitor sees them.
  *
  * @param page The page.
  * @param url  The URL.
@@ -10,10 +10,10 @@ import { test, expect } from './fixtures';
 async function randomTexts(page, url: string): Promise<{ server: string[]; browser: string[] }> {
     const html = await (await page.request.get(url)).text();
     await page.goto(url);
-    const browser = (await page.locator('.lcars-random').allTextContents()).map((text: string) => text.trim());
+    const browser = (await page.locator('.starship-random').allTextContents()).map((text: string) => text.trim());
     const server = await page.evaluate((source: string) => {
         const doc = new DOMParser().parseFromString(source, 'text/html');
-        return Array.from(doc.querySelectorAll('.lcars-random')).map((el) => (el.textContent || '').trim());
+        return Array.from(doc.querySelectorAll('.starship-random')).map((el) => (el.textContent || '').trim());
     }, html);
     return { server, browser };
 }

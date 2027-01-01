@@ -93,9 +93,7 @@ jobs:
             exit 1
           fi
 
-          # the theme is distributed via GitHub and updates itself from its releases there (header "Update URI",
-          # app/Theme/Updates.php). The WordPress theme directory does not allow this, so this requirement is not used.
-          grep -v -e '^THEME_CHECK_DONE$' -e '^REQUIRED Update URI:' "$RESULT/result.txt" > "$RESULT/findings.txt" || true
+          grep -v '^THEME_CHECK_DONE$' "$RESULT/result.txt" > "$RESULT/findings.txt" || true
 
           while IFS= read -r LINE; do
             case "$LINE" in
@@ -178,7 +176,7 @@ jobs:
             release-notes.md
           if-no-files-found: error
 
-  # browser tests with the zip of this release (including the update check, which only runs in a release).
+  # browser tests with the zip of this release.
   e2e:
     name: E2E tests with the release zip
     needs: [build]

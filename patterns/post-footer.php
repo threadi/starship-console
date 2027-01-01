@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Post footer (LCARS)
+ * Title: Post footer
  * Slug: starship-console/post-footer
  * Inserter: no
  *

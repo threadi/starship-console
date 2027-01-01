@@ -206,7 +206,7 @@ class Settings extends starshipConsoleTests {
 			$this->assertNotFalse( $page );
 			$tabs = array_map( static fn( $tab ) => $tab->get_name(), $page->get_tabs() );
 			$this->assertSame(
-				array( 'starship_console_sound', 'starship_console_navigation', 'starship_console_display', 'starship_console_ship', 'starship_console_extras', 'starship_console_demo', 'starship_console_about' ),
+				array( 'starship_console_sound', 'starship_console_navigation', 'starship_console_display', 'starship_console_ship', 'starship_console_extras', 'starship_console_about' ),
 				array_values( $tabs )
 			);
 
@@ -239,5 +239,48 @@ class Settings extends starshipConsoleTests {
 
 		// unknown switches are off.
 		$this->assertFalse( $settings->is_enabled( 'unknown' ) );
+	}
+
+	/**
+	 * Test that all settings are saved in one option.
+	 *
+	 * @return void
+	 */
+	public function test_single_option(): void {
+		update_option( 'starship_console_sound_volume', 70 );
+		update_option( 'starship_console_ship_name', 'Example' );
+
+		$this->assertSame( 70, get_option( Settings_Object::OPTION )['starship_console_sound_volume'] );
+		$this->assertSame( 70, Settings_Object::get_instance()->get( 'sound_volume' ) );
+		$this->assertSame( 'Example', Settings_Object::get_instance()->get( 'ship_name' ) );
+
+		global $wpdb;
+		$this->assertSame( array( Settings_Object::OPTION ), $wpdb->get_col( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE 'starship\\_console\\_%' OR option_name LIKE 'esfw\\_%'" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+
+	/**
+	 * Test that the single options of version 1.0.0 are taken over.
+	 *
+	 * @return void
+	 */
+	public function test_merge_single_options(): void {
+		global $wpdb;
+		foreach ( array( 'starship_console_sound_volume' => '25', 'starship_console_nav_mode' => 'dropdown', 'starship_console_red_alert' => '0', 'starship_console_other' => 'x' ) as $name => $value ) {
+			$wpdb->insert( $wpdb->options, array( 'option_name' => $name, 'option_value' => $value, 'autoload' => 'on' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		wp_cache_flush();
+
+		// on a website this runs before the package registers its filters.
+		remove_all_filters( 'pre_update_option_' . Settings_Object::OPTION );
+		Settings_Object::get_instance()->merge_single_options();
+
+		$config = Settings_Object::get_instance()->get_frontend_config();
+		$this->assertSame( 25, $config['volume'] );
+		$this->assertSame( 'dropdown', $config['navMode'] );
+		$this->assertFalse( $config['redAlert'] );
+		$this->assertTrue( $config['soundEnabled'] );
+
+		// only the settings of the theme are removed.
+		$this->assertSame( array( 'starship_console_other', Settings_Object::OPTION ), $wpdb->get_col( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE 'starship\\_console\\_%' ORDER BY option_name" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 }
